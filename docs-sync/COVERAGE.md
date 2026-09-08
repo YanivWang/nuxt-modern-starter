@@ -10,7 +10,7 @@ find app server config docker scripts nuxt.config.ts vitest.config.ts playwright
 
 **Source file count:** 157
 
-**Documentation file count:** 33
+**Documentation file count:** 34
 
 ## Batch distribution
 

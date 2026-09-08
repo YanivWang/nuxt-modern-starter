@@ -723,10 +723,26 @@
       "symbols": ["docs:sync:check"],
       "sourceFiles": ["package.json"],
       "evidenceHint": "package.json:30 (docs:sync:check)"
+    },
+    {
+      "id": "code-placement-001",
+      "docFile": "docs/code-placement.md",
+      "claim": "feature 只留门面，真正的请求实现在共享的 app/api：features/editor/api.ts 的 fetchEditorDocument / saveEditorDocument 经 app/api/clients.ts 的客户端工厂发请求",
+      "symbols": ["fetchEditorDocument", "saveEditorDocument"],
+      "sourceFiles": ["app/features/editor/api.ts"],
+      "evidenceHint": "app/features/editor/api.ts:33 (fetchEditorDocument); app/features/editor/api.ts:41 (saveEditorDocument)"
+    },
+    {
+      "id": "code-placement-002",
+      "docFile": "docs/code-placement.md",
+      "claim": "feature 的 index.ts 是对外唯一出口且只放视图级入口：workspace 的 barrel 导出 WorkspaceDashboard 供路由壳挂载",
+      "symbols": ["WorkspaceDashboard"],
+      "sourceFiles": ["app/features/workspace/index.ts"],
+      "evidenceHint": "app/features/workspace/index.ts:23 (WorkspaceDashboard)"
     }
   ],
   "requiredClaimsPerDoc": 2,
-  "claimCount": 88,
+  "claimCount": 90,
   "docCoverage": {
     "total": 33,
     "covered": 33,

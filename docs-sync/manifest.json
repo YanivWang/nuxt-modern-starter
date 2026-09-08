@@ -1,7 +1,7 @@
 {
   "findCommand": "find app server config docker scripts nuxt.config.ts vitest.config.ts playwright.config.ts -type f \\( -name \"*.ts\" -o -name \"*.vue\" -o -name \"*.js\" -o -name \"*.mjs\" -o -name \"*.scss\" -o -name \"*.yaml\" -o -name \"*.conf\" \\) 2>/dev/null | sort",
   "sourceFileCount": 157,
-  "docFileCount": 33,
+  "docFileCount": 34,
   "sourceFiles": [
     {
       "path": "app/api/auth.ts",
@@ -1218,6 +1218,10 @@
     },
     {
       "path": "docs/architecture.md",
+      "type": "md"
+    },
+    {
+      "path": "docs/code-placement.md",
       "type": "md"
     },
     {

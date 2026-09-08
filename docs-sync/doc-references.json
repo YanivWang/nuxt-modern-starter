@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-09-05T11:48:38.171Z",
-  "docFileCount": 33,
-  "referenceCount": 1326,
+  "generatedAt": "2026-09-08T17:53:06.586Z",
+  "docFileCount": 34,
+  "referenceCount": 1339,
   "pathAllowlist": [
     "app/features/my-feature/",
     "app/features/my-feature/components/",
@@ -7012,6 +7012,97 @@
       "type": "symbol",
       "value": "AccountShell",
       "context": "- Logged-in product pages mount feature modules under `app/features/*`. `/workspace` and `/workspace/templates` use the "
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 4,
+      "type": "file-path",
+      "value": "docs/architecture.md",
+      "context": "> 便于三边逐条对照；`docs/architecture.md` 与 `docs/conventions.md` 仍是英文的目录级描述。"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 4,
+      "type": "file-path",
+      "value": "docs/conventions.md",
+      "context": "> 便于三边逐条对照；`docs/architecture.md` 与 `docs/conventions.md` 仍是英文的目录级描述。"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 34,
+      "type": "script",
+      "value": "depcruise",
+      "context": "feature 之间不互相 import。`pnpm depcruise` 守。"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 38,
+      "type": "file-path",
+      "value": "app/api/",
+      "context": "- **请求实现** → 一律 `app/api/`（客户端工厂在 `app/api/clients.ts`）"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 38,
+      "type": "file-path",
+      "value": "app/api/clients.ts",
+      "context": "- **请求实现** → 一律 `app/api/`（客户端工厂在 `app/api/clients.ts`）"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 39,
+      "type": "path-pattern",
+      "value": "app/features/<域>/api.ts",
+      "context": "- **feature 里只留门面** → `app/features/<域>/api.ts`。样本："
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 40,
+      "type": "file-path",
+      "value": "app/features/editor/api.ts",
+      "context": "  `app/features/editor/api.ts` 的 `fetchEditorDocument` / `saveEditorDocument`"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 40,
+      "type": "symbol",
+      "value": "fetchEditorDocument",
+      "context": "  `app/features/editor/api.ts` 的 `fetchEditorDocument` / `saveEditorDocument`"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 40,
+      "type": "symbol",
+      "value": "saveEditorDocument",
+      "context": "  `app/features/editor/api.ts` 的 `fetchEditorDocument` / `saveEditorDocument`"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 76,
+      "type": "file-path",
+      "value": "app/stores",
+      "context": "> `app/stores`，那才是真正的错位。消费方仓库的 ppt 产品线正是这么退回去过。"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 101,
+      "type": "file-path",
+      "value": "app/features/workspace/index.ts",
+      "context": "│   │                             （样本：`app/features/workspace/index.ts` 的 `WorkspaceDashboard`）"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 101,
+      "type": "symbol",
+      "value": "WorkspaceDashboard",
+      "context": "│   │                             （样本：`app/features/workspace/index.ts` 的 `WorkspaceDashboard`）"
+    },
+    {
+      "docFile": "docs/code-placement.md",
+      "line": 150,
+      "type": "path-pattern",
+      "value": "app/features/**",
+      "context": "  嵌套在 `app/features/**` 里的同名目录不会被自动导入，所以一律显式 import；"
     },
     {
       "docFile": "docs/conventions.md",

@@ -32,6 +32,17 @@ module.exports = {
       }
     },
     {
+      name: 'primitives-must-not-depend-on-features',
+      comment:
+        '基础层（api / lib / stores / utils / composables / types 与 components/base）不得依赖 app/features/**：' +
+        '它们是不认识业务的通用能力，一旦引了 feature，这份能力就被关进那个 feature，' +
+        '别处要用只能反向 import。外壳层（components/layout）不在此列——' +
+        '把各 feature 组装进页面正是它的职责。判据见 docs/code-placement.md。',
+      severity: 'error',
+      from: { path: '^app/(api|lib|stores|utils|composables|types|components/base)/' },
+      to: { path: '^app/features/' }
+    },
+    {
       name: 'pages-use-feature-barrels',
       comment:
         '页面只能 import feature 的 barrel（app/features/<name>/index.ts），不得深引内部实现。',
