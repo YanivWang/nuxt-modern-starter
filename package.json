@@ -76,7 +76,7 @@
     "@tiptap/pm": "^3.35.3",
     "@tiptap/starter-kit": "^3.35.3",
     "@tiptap/vue-3": "^3.35.3",
-    "@yanivjs/yaniv-editor": "^0.5.4",
+    "@yanivjs/yaniv-editor": "^0.5.5",
     "ant-design-vue": "^4.2.6",
     "h3": "^1.15.11",
     "nuxt": "^4.4.8",
@@ -117,7 +117,7 @@
   },
   "privateRegistry": {
     "allow": [
-      "@yanivjs/yaniv-editor@0.5.4"
+      "@yanivjs/yaniv-editor@0.5.5"
     ]
   }
 }
