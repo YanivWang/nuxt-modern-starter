@@ -11,8 +11,7 @@
 
   【依赖关系】
     - 依赖：config/theme.ts、useThemeStore
-    - 被引用：app/app.vue、app/components/layout/ThemeSwitch.vue、
-      app/features/editor/components/EditorWorkspace.vue（按 resolvedMode 同步编辑器色板）
+    - 被引用：app/app.vue、app/components/layout/ThemeSwitch.vue
 
   【渲染 / 数据】
     SSR 默认 light；client onMounted 读 THEME_STORAGE_KEY 并应用 dataset.theme。

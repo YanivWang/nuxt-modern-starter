@@ -42,14 +42,7 @@ const resolveVendorChunk = (id: string) => {
     id.includes('@yanivjs/yaniv-editor') ||
     id.includes('@tiptap/') ||
     id.includes('/prosemirror-') ||
-    id.includes('/rope-sequence/') ||
-    id.includes('/docx/') ||
-    id.includes('/file-saver/') ||
-    id.includes('/hotkeys-js/') ||
-    id.includes('/katex/') ||
-    id.includes('/linkifyjs/') ||
-    id.includes('/lowlight/') ||
-    id.includes('/mammoth/')
+    id.includes('/reka-ui/')
   ) {
     return 'vendor-editor-document'
   }

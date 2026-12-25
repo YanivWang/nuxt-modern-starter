@@ -14,17 +14,19 @@
 
   【渲染 / 数据】
     CSR；业务逻辑见 composables/useEditorWorkspace.ts；图片/视频上传见 useEditorMediaUpload。
+    明暗主题通过 color-mode="auto" 原生跟随 <html data-theme>，仅订阅 @update-html 避免多余 getJSON()。
 -->
 <script setup lang="ts">
 import '@yanivjs/yaniv-editor/style.css'
 import { defineAsyncComponent } from 'vue'
 import type { WorkspaceProject } from '~/types/workspace-project'
-import { EDITOR_Z_INDEX_BASE, editorCustomAppearanceVars } from '../editor-appearance'
+import { editorCustomAppearanceVars } from '../editor-appearance'
 import { useEditorMediaUpload } from '../composables/useEditorMediaUpload'
 import { useEditorWorkspace } from '../composables/useEditorWorkspace'
 import type { EditorProjectContext } from '../types'
 import EditorWorkspaceHeader from './EditorWorkspaceHeader.vue'
 
+// 编辑器仅在文档页 CSR 挂载，按需异步加载避免进入公开页首屏
 const YanivEditor = defineAsyncComponent(() =>
   import('@yanivjs/yaniv-editor').then((module) => module.YanivEditor)
 )
@@ -39,7 +41,6 @@ const emit = defineEmits<{
   'project-updated': [project: Pick<WorkspaceProject, 'id' | 'title'>]
 }>()
 
-const { resolvedMode } = useTheme()
 const languageStore = useLanguageStore()
 
 const {
@@ -59,7 +60,7 @@ const {
   commitTitleEdit,
   cancelTitleEdit,
   onTitleKeydown,
-  onEditorUpdate,
+  onEditorHtmlUpdate,
   bindEditorLifecycle
 } = useEditorWorkspace({
   documentId: computed(() => props.documentId),
@@ -71,11 +72,6 @@ const {
 bindEditorLifecycle()
 
 const { handleUploadImage, handleUploadVideo } = useEditorMediaUpload()
-
-// YanivEditor 固定 edit/full/custom；appearance 映射 --app-* → --ye-*
-const EDITOR_MODE = 'edit' as const
-const EDITOR_PRESET = 'full' as const
-const EDITOR_APPEARANCE = 'custom' as const
 </script>
 
 <template>
@@ -104,17 +100,16 @@ const EDITOR_APPEARANCE = 'custom' as const
         <YanivEditor
           v-if="!pending || editorReady"
           ref="editorRef"
-          :mode="EDITOR_MODE"
-          :preset="EDITOR_PRESET"
-          :appearance="EDITOR_APPEARANCE"
+          mode="edit"
+          preset="full"
+          appearance="custom"
+          color-mode="auto"
           :custom-appearance-vars="editorCustomAppearanceVars"
-          :z-index-base="EDITOR_Z_INDEX_BASE"
-          :color-mode="resolvedMode"
           :locale="languageStore.currentLanguage"
           :initial-content="editorInitialContent"
           :upload-image="handleUploadImage"
           :upload-video="handleUploadVideo"
-          @update="onEditorUpdate"
+          @update-html="onEditorHtmlUpdate"
         />
       </div>
     </main>

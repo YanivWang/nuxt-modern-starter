@@ -615,10 +615,10 @@
     {
       "id": "ts-ov-001",
       "docFile": "docs-site/tech-stack/overview.md",
-      "claim": "Nuxt 4.4.8 + @yanivjs/yaniv-editor 0.3.0",
+      "claim": "Nuxt 4.4.8 + @yanivjs/yaniv-editor 0.5.2",
       "symbols": ["nuxt", "@yanivjs/yaniv-editor"],
       "sourceFiles": ["package.json"],
-      "evidenceHint": "package.json:2 (nuxt); package.json:72 (@yanivjs/yaniv-editor)"
+      "evidenceHint": "package.json:82 (nuxt); package.json:79 (@yanivjs/yaniv-editor)"
     },
     {
       "id": "ts-ov-002",

@@ -14,6 +14,18 @@ importers:
       '@pinia/nuxt':
         specifier: ^0.11.3
         version: 0.11.3(magicast@0.5.3)(pinia@3.0.4(typescript@5.9.3)(vue@3.5.39(typescript@5.9.3)))
+      '@tiptap/core':
+        specifier: ^3.35.3
+        version: 3.35.3(@tiptap/pm@3.35.3)
+      '@tiptap/pm':
+        specifier: ^3.35.3
+        version: 3.35.3
+      '@tiptap/starter-kit':
+        specifier: ^3.35.3
+        version: 3.35.3
+      '@tiptap/vue-3':
+        specifier: ^3.35.3
+        version: 3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.39(typescript@5.9.3))
       '@yanivjs/yaniv-editor':
         specifier: ^0.5.2
         version: 0.5.2(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(@tiptap/starter-kit@3.35.3)(@tiptap/vue-3@3.35.3(@floating-ui/dom@1.8.1)(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))(@tiptap/pm@3.35.3)(vue@3.5.39(typescript@5.9.3)))(docx@9.7.1)(file-saver@2.0.5)(katex@0.16.47)(mammoth@1.12.0)(vue@3.5.39(typescript@5.9.3))

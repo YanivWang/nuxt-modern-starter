@@ -16,11 +16,12 @@
     CSR 编辑器会话；documentId 可能来自路由，也可能由 /docs/new 首次保存后产生。
 
   【边界与注意】
-    editorRef 暴露的是第三方 YanivEditor 实例，只依赖 getHTML 这个最小契约。
+    editorRef 直接使用 @yanivjs/yaniv-editor 导出的 YanivEditorExpose 类型。
     路由离开前会 flush autosave；若正在 saving，保持放行，避免阻塞导航。
 */
+import type { YanivEditorExpose } from '@yanivjs/yaniv-editor'
 import { message } from 'ant-design-vue'
-import { computed, ref, type ComponentPublicInstance, type Ref } from 'vue'
+import { computed, ref, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   createWorkspaceProject,
@@ -43,11 +44,6 @@ export type UseEditorWorkspaceOptions = {
   onProjectUpdated: (project: Pick<WorkspaceProject, 'id' | 'title'>) => void
 }
 
-type EditorInstance = ComponentPublicInstance & {
-  // YanivEditor 未在本项目声明完整实例类型；这里只绑定 autosave 需要的最小方法。
-  getHTML?: () => string
-}
-
 export const useEditorWorkspace = ({
   documentId,
   project,
@@ -58,7 +54,7 @@ export const useEditorWorkspace = ({
   const { localePath } = useLocalePath()
   const router = useRouter()
 
-  const editorRef = ref<EditorInstance | null>(null)
+  const editorRef = ref<YanivEditorExpose | null>(null)
   const draftDocumentId = ref<string | null>(null)
 
   const effectiveDocumentId = computed(() => documentId.value ?? draftDocumentId.value)
@@ -67,7 +63,7 @@ export const useEditorWorkspace = ({
     useEditorDocument(effectiveDocumentId)
 
   const defaultTitleText = computed(() => t('workspace.defaultTitle'))
-  const getEditorContentHtml = () => editorRef.value?.getHTML?.()?.trim() ?? ''
+  const getEditorContentHtml = () => editorRef.value?.getHTML().trim() ?? ''
 
   const {
     localTitle,
@@ -134,7 +130,7 @@ export const useEditorWorkspace = ({
 
   bindDocumentToEditor(editorReady)
 
-  const onEditorUpdate = () => {
+  const onEditorHtmlUpdate = () => {
     scheduleAutosave()
   }
 
@@ -181,7 +177,7 @@ export const useEditorWorkspace = ({
     commitTitleEdit,
     cancelTitleEdit,
     onTitleKeydown,
-    onEditorUpdate,
+    onEditorHtmlUpdate,
     bindEditorLifecycle
   }
 }
