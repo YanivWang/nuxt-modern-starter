@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-08T17:53:06.586Z",
+  "generatedAt": "2026-12-25T05:43:08.742Z",
   "docFileCount": 34,
   "referenceCount": 1339,
   "pathAllowlist": [
@@ -5043,8 +5043,8 @@
       "docFile": "docs-site/tech-stack/overview.md",
       "line": 13,
       "type": "version",
-      "value": "@yanivjs/yaniv-editor=0.3.2",
-      "context": "| `@yanivjs/yaniv-editor`                       | 0.3.2 | PPT/幻灯片编辑器（`mode: edit`, `preset: full`） |"
+      "value": "@yanivjs/yaniv-editor=0.5.2",
+      "context": "| `@yanivjs/yaniv-editor`                       | 0.5.2 | PPT/幻灯片编辑器（`mode: edit`, `preset: full`） |"
     },
     {
       "docFile": "docs-site/tech-stack/overview.md",
@@ -9264,8 +9264,8 @@
       "docFile": "README.md",
       "line": 28,
       "type": "version",
-      "value": "@yanivjs/yaniv-editor=0.3.2",
-      "context": "| @yanivjs/yaniv-editor | 0.3.2   |"
+      "value": "@yanivjs/yaniv-editor=0.5.2",
+      "context": "| @yanivjs/yaniv-editor | 0.5.2   |"
     },
     {
       "docFile": "README.md",
