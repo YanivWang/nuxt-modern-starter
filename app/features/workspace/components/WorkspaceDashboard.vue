@@ -12,7 +12,7 @@ const { localePath } = useLocalePath()
       }}</NuxtLink>
     </template>
     <a-card class="app-data-panel" :bordered="false">
-      <h2 class="app-product-page__title">{{ $t('workspace.welcome', { name: displayName }) }}</h2>
+      <h2 class="app-data-panel__title">{{ $t('workspace.welcome', { name: displayName }) }}</h2>
       <slot />
     </a-card>
   </WorkspacePanel>

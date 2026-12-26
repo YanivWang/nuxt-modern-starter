@@ -120,6 +120,7 @@
 .app-data-panel__title {
   margin: 0 0 var(--app-spacing-sm);
   padding: 0 28px;
+  overflow-wrap: anywhere;
   color: var(--app-color-text-strong);
   font-size: var(--app-text-2xl);
   font-weight: var(--app-weight-bold);

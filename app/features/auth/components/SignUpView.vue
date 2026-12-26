@@ -23,6 +23,11 @@ const form = reactive({
   password: '',
   confirmPassword: ''
 })
+// SSR 渲染后到 Vue 绑定输入事件前，避免用户输入被初始表单值覆盖。
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+})
 const loading = ref(false)
 
 // 长度取自 config/auth.ts，与后端 registerSchema 同源：
@@ -92,7 +97,7 @@ const handleSubmit = async () => {
       <a-card class="auth-card" :bordered="false">
         <h1 class="auth-card__title">{{ $t('auth.register.title') }}</h1>
 
-        <a-form :model="form" layout="vertical" @finish="handleSubmit">
+        <a-form :model="form" :disabled="!mounted" layout="vertical" @finish="handleSubmit">
           <a-form-item name="username" :label="$t('auth.form.username')" :rules="usernameRules">
             <a-input v-model:value="form.username" autocomplete="username" size="large" />
           </a-form-item>

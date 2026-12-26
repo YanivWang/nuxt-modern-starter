@@ -18,6 +18,11 @@ const form = reactive({
   username: typeof route.query.username === 'string' ? route.query.username : '',
   password: ''
 })
+// SSR 渲染后到 Vue 绑定输入事件前，避免用户输入被初始表单值覆盖。
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+})
 const loading = ref(false)
 const session = useAuthSession()
 let disposed = false
@@ -52,7 +57,7 @@ const handleSubmit = async () => {
       <a-card class="auth-card" :bordered="false">
         <h1 class="auth-card__title">{{ $t('auth.login.title') }}</h1>
 
-        <a-form :model="form" layout="vertical" @finish="handleSubmit">
+        <a-form :model="form" :disabled="!mounted" layout="vertical" @finish="handleSubmit">
           <a-form-item
             name="username"
             :label="$t('auth.form.username')"

@@ -305,3 +305,47 @@ test('keeps the welcome workspace useful without product APIs', async ({ page, r
   for (const retired of ['/docs/new', '/workspace/templates'])
     expect((await request.get(retired)).status()).toBe(404)
 })
+
+for (const path of ['/sign-in?redirect=https%3A%2F%2Fevil.example.com', '/sign-up']) {
+  test('protects early input until the form is mounted on ' + path, async ({ page }) => {
+    let release!: () => void
+    const paused = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    await page.route('**/_nuxt/*.js', async (route) => {
+      await paused
+      await route.continue()
+    })
+    const username = page.locator('input[autocomplete="username"]')
+    try {
+      await page.goto(path, { waitUntil: 'commit' })
+      await expect(username).toBeVisible()
+      await expect(username).toBeDisabled()
+      await expect(page.locator('input[type="password"]').first()).toBeDisabled()
+      await expect(page.locator('form button[type="submit"]')).toBeDisabled()
+    } finally {
+      release()
+    }
+    await expect(username).toBeEnabled()
+    await username.fill('firstinput')
+    await page.locator('input[type="password"]').first().focus()
+    await expect(username).toHaveValue('firstinput')
+  })
+}
+
+test('wraps a long saved nickname inside the welcome card on mobile', async ({ page, request }) => {
+  await resetStub(request)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await signIn(page)
+  await page.locator('.workspace-dashboard a[href="/account"]').click()
+  await page.getByTestId('edit').click()
+  const field = page.locator('.account-settings input')
+  const name = 'W'.repeat(64)
+  await field.fill(name)
+  await field.press('Enter')
+  await expect(page.locator('.user-account-menu__trigger')).toHaveAttribute('aria-label', name)
+  await page.goto('/workspace')
+  const greeting = page.locator('.workspace-dashboard h2')
+  await expect(greeting).toContainText(name)
+  expect(await greeting.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+})
