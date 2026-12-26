@@ -20,3 +20,16 @@ it('resolves the configured default messages and excludes unpublished locale pre
   expect(localizedPath('/sign-in', 'en-US')).toBe('/sign-in')
   expect(localizedPath('/sign-in', 'zh-CN')).toBe('/zh/sign-in')
 })
+
+it('loads the English default for a missing key before English is selected', async () => {
+  const { i18n, loadLocaleMessages } = createAppI18n()
+  expect(i18n.global.availableLocales).not.toContain('en-US')
+  await loadLocaleMessages('zh-CN')
+  expect(i18n.global.availableLocales).toContain('en-US')
+  // 模拟当前语言缺少词条，只替换本实例的数据，保留真实的英文懒加载包。
+  i18n.global.setLocaleMessage('zh-CN', {})
+  expect(i18n.global.te('common.retry', 'zh-CN')).toBe(false)
+  expect(i18n.global.t('common.retry')).toBe(english.common.retry)
+  await loadLocaleMessages('en-US')
+  expect(i18n.global.t('common.retry')).toBe(english.common.retry)
+})

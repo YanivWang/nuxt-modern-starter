@@ -20,12 +20,9 @@
   【边界与注意】
     切换语言必须同时改 store 与（公开页）URL；产品区 URL 不变的分支由 locale-path 单测覆盖。
 
-    点击后必须 flushPromises：trigger('click') 只等一个 nextTick，而 handler 是 async 的，
-    里面还有 i18n 文案加载与路由跳转。不等它结束，这条链会挂在用例边界之外继续跑，
-    之后无论出什么问题都会记到「当时正好在跑的那个用例」头上。
+    store 先更新，随后才异步加载文案并跳转。等待真实路由到达目标，防止测试结束时还在加载词包。
 */
 import { beforeEach, describe, expect, it } from 'vitest'
-import { flushPromises } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import LanguageSwitcher from '../../app/components/layout/LanguageSwitcher.vue'
 import { SITE_LOCALE_OPTIONS, ACTIVE_LOCALES } from '../../config/site'
@@ -52,10 +49,11 @@ describe('LanguageSwitcher', () => {
   it('switches the UI locale when an option is chosen', async () => {
     const wrapper = await mountSuspended(LanguageSwitcher)
     const languageStore = useLanguageStore()
+    const router = useRouter()
     const englishIndex = ACTIVE_LOCALES.indexOf('en-US')
 
     await wrapper.findAll('.language-option-list__item')[englishIndex]?.trigger('click')
-    await flushPromises()
+    await expect.poll(() => router.currentRoute.value.path, { timeout: 5000 }).toBe('/en')
 
     expect(languageStore.currentLanguage).toBe('en-US')
   })

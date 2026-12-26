@@ -1,6 +1,7 @@
 // 【文件职责】提供账户和可选内容桩。独立启动时仅开放测试配置指定的接口。
 import { createServer } from 'node:http'
 import { resolve } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 
 const PORT = Number(process.env.STUB_API_PORT || 2127)
@@ -231,6 +232,7 @@ const routes = [
         return send(res, 200, envelope(null, 401, 'Invalid username or password'))
       }
 
+      if (process.env.E2E_AUTH_LATENCY === '1') await delay(690)
       send(res, 200, envelope(tokenPair(account.profile.id)))
     }
   },

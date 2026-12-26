@@ -33,6 +33,7 @@ const STUB_API_PORT = process.env.STUB_API_PORT || '2127'
 
 const env = {
   ...process.env,
+  E2E_AUTH_LATENCY: '0',
   E2E_APP_PORT: APP_PORT,
   STUB_API_PORT,
   // dotenv 不覆盖已存在的 env，所以这里设好的值对 .env.e2e 有优先权
@@ -56,3 +57,9 @@ const run = (command, args) => {
 // 构建与执行必须用同一份 env，否则预渲染产物里的 siteUrl 会和运行端口对不上
 run('corepack', ['pnpm', 'run', 'build:e2e'])
 run('corepack', ['pnpm', 'exec', 'playwright', 'test'])
+
+// 复用同一预渲染产物和端口，另起桩服务，避免把正常组的缓存或状态带入延迟组。
+if (process.argv.includes('--with-latency')) {
+  env.E2E_AUTH_LATENCY = '1'
+  run('corepack', ['pnpm', 'exec', 'playwright', 'test', '--grep', '@auth-latency', '--retries=0'])
+}

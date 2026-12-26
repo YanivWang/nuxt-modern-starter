@@ -71,7 +71,9 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm build
       # 产物预算断言必须在 build 之后跑，它读的是 .output 里的真实文件
-      - run: pnpm exec vitest run tests/unit/build-config.test.ts
+      - run: pnpm exec vitest run tests/unit/build-config.test.ts tests/unit/server-imports.test.ts
+        env:
+          REQUIRE_BUILD_OUTPUT: '1'
 
   e2e:
     name: End-to-end

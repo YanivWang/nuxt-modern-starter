@@ -49,22 +49,26 @@ export const waitForHydration = (page: Page) =>
 export const resetStub = (request: APIRequestContext) => request.post(`${STUB_API_ORIGIN}/__reset`)
 
 /**
- * 走真实登录表单，落到 /workspace。
+ * 只提交登录表单。错误提示和自定义跳转由调用者断言。
  *
  * 提交按钮用 form 内的 submit 定位，不要按可访问名匹配文案：
  * Ant Design Vue 会在两个汉字之间插入空格（「登录」实际渲染成「登 录」），
  * 而且顶栏还有一个同名的「登录」链接，按名字匹配既不稳也有歧义。
  */
-export const signIn = async (page: Page, target = '/sign-in') => {
+export const signIn = async (page: Page, target = '/sign-in', password = CREDENTIALS.password) => {
   await page.goto(target)
   await waitForHydration(page)
   await page.locator('input[autocomplete="username"]').fill(CREDENTIALS.username)
-  await page.locator('input[autocomplete="current-password"]').fill(CREDENTIALS.password)
-  await page.locator('form button[type="submit"]').click()
+  await page.locator('input[autocomplete="current-password"]').fill(password)
+  const submit = page.locator('form button[type="submit"]')
+  await expect(submit).toBeEnabled()
+  await submit.click()
 }
 
-/** 登录并确认已进入工作台，供以工作台为起点的用例复用 */
+/** 使用桩账号登录并确认工作台已就绪，再允许整页跳转。 */
 export const signInToWorkspace = async (page: Page) => {
   await signIn(page)
-  await expect(page).toHaveURL(/\/workspace$/)
+  await expect(page).toHaveURL(APP_ORIGIN + '/workspace')
+  await expect(page.locator('.user-account-menu__trigger')).toHaveAttribute('aria-label', 'Alice')
+  await expect(page.locator('.workspace-dashboard h2')).toBeVisible()
 }

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T10:19:34.423Z",
+  "generatedAt": "2026-12-26T11:00:33.091Z",
   "docFileCount": 34,
-  "referenceCount": 1226,
+  "referenceCount": 1228,
   "pathAllowlist": [
     "app/features/my-feature/",
     "app/features/my-feature/components/",
@@ -3580,7 +3580,7 @@
       "docFile": "docs-site/guide/overview.md",
       "line": 91,
       "type": "test-count",
-      "value": "50/352",
+      "value": "50/354",
       "context": "| 测试   | Vitest 4.1.12 + @nuxt/test-utils 4.5.0；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
     },
     {
@@ -7120,98 +7120,112 @@
     },
     {
       "docFile": "docs/conventions.md",
+      "line": 110,
+      "type": "script",
+      "value": "test:e2e",
+      "context": "Use `pnpm test:e2e --with-latency` to run the full suite and repeat the five `@auth-latency` cases with a fresh stub on "
+    },
+    {
+      "docFile": "docs/conventions.md",
       "line": 112,
+      "type": "script",
+      "value": "test",
+      "context": "After a production build, run `REQUIRE_BUILD_OUTPUT=1 pnpm test tests/unit/build-config.test.ts tests/unit/server-import"
+    },
+    {
+      "docFile": "docs/conventions.md",
+      "line": 116,
       "type": "symbol",
       "value": "hookTimeout",
       "context": "`hookTimeout` must stay explicitly raised. `setupNuxt()` runs inside `beforeAll` and its cold start exceeds Vitest's 10s"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 112,
+      "line": 116,
       "type": "symbol",
       "value": "beforeAll",
       "context": "`hookTimeout` must stay explicitly raised. `setupNuxt()` runs inside `beforeAll` and its cold start exceeds Vitest's 10s"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 114,
+      "line": 118,
       "type": "file-path",
       "value": "server/plugins",
       "context": "Coverage thresholds in `vitest.config.ts` are a ratchet: raise them, never lower them to make CI green. Thin Nitro entry"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 114,
+      "line": 118,
       "type": "file-path",
       "value": "server/middleware",
       "context": "Coverage thresholds in `vitest.config.ts` are a ratchet: raise them, never lower them to make CI green. Thin Nitro entry"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 114,
+      "line": 118,
       "type": "file-path",
       "value": "server/routes",
       "context": "Coverage thresholds in `vitest.config.ts` are a ratchet: raise them, never lower them to make CI green. Thin Nitro entry"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 114,
+      "line": 118,
       "type": "file-path",
       "value": "server/utils",
       "context": "Coverage thresholds in `vitest.config.ts` are a ratchet: raise them, never lower them to make CI green. Thin Nitro entry"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 114,
+      "line": 118,
       "type": "file-path",
       "value": "vitest.config.ts",
       "context": "Coverage thresholds in `vitest.config.ts` are a ratchet: raise them, never lower them to make CI green. Thin Nitro entry"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 116,
+      "line": 120,
       "type": "file-path",
       "value": "tests/unit/page-structure.test.ts",
       "context": "Architecture boundaries are enforced by `pnpm depcruise` on the real dependency graph, and by `tests/unit/page-structure"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 116,
+      "line": 120,
       "type": "script",
       "value": "depcruise",
       "context": "Architecture boundaries are enforced by `pnpm depcruise` on the real dependency graph, and by `tests/unit/page-structure"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 128,
+      "line": 132,
       "type": "script",
       "value": "quality",
       "context": "| `pnpm quality` | Release gate: adds `format:check`, `i18n:check`, and `build` before `test` so tests can inspect build"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 139,
+      "line": 143,
       "type": "script",
       "value": "lint",
       "context": "`pnpm lint` runs with `--max-warnings 0`. Fix or align rules instead of ignoring formatting warnings in Vue templates."
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 143,
+      "line": 147,
       "type": "file-path",
       "value": "server/utils/logger.ts",
       "context": "Do not log secrets, tokens, or cookies. Server-side logging goes through `server/utils/logger.ts`, never `console.*` dir"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 143,
+      "line": 147,
       "type": "file-path",
       "value": "config/observability.ts",
       "context": "Do not log secrets, tokens, or cookies. Server-side logging goes through `server/utils/logger.ts`, never `console.*` dir"
     },
     {
       "docFile": "docs/conventions.md",
-      "line": 143,
+      "line": 147,
       "type": "symbol",
       "value": "SENSITIVE_KEY_PATTERNS",
       "context": "Do not log secrets, tokens, or cookies. Server-side logging goes through `server/utils/logger.ts`, never `console.*` dir"

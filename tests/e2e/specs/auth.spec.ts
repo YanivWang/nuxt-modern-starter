@@ -14,7 +14,15 @@
     不能只看首个响应的状态码。
 */
 import { expect, test } from '../fixtures'
-import { APP_ORIGIN, CREDENTIALS, resetStub, signIn, waitForHydration } from '../support'
+import {
+  APP_ORIGIN,
+  STUB_API_ORIGIN,
+  CREDENTIALS,
+  resetStub,
+  signIn,
+  signInToWorkspace,
+  waitForHydration
+} from '../support'
 
 test.describe('authentication', () => {
   test.beforeEach(async ({ request }) => {
@@ -45,8 +53,7 @@ test.describe('authentication', () => {
     await page.goto('/sign-up')
     await waitForHydration(page)
     const other = await context.newPage()
-    await signIn(other)
-    await expect(other).toHaveURL(/\/workspace$/)
+    await signInToWorkspace(other)
     await page.bringToFront()
     await page.locator('input[autocomplete=username]').fill('another-user')
     for (const input of await page.locator('input[autocomplete=new-password]').all())
@@ -136,64 +143,80 @@ test.describe('authentication', () => {
   })
 
   test('rejects bad credentials without creating a session', async ({ page }) => {
-    await page.goto('/sign-in')
-    await page.locator('input[autocomplete="username"]').fill(CREDENTIALS.username)
-    await page.locator('input[autocomplete="current-password"]').fill('wrong')
-    await page.locator('form button[type="submit"]').click()
-
+    const login = page.waitForResponse(
+      (res) => res.request().method() === 'POST' && res.url() === STUB_API_ORIGIN + '/login'
+    )
+    await signIn(page, '/sign-in', 'wrong')
+    expect((await (await login).json()).code).toBe(401)
     await expect(page).toHaveURL(/\/sign-in/)
     await page.goto('/workspace')
     await expect(page).toHaveURL(/\/sign-in\?redirect=/)
   })
 
-  test('restores the session across a full page reload', async ({ page }) => {
-    await signIn(page)
-    await expect(page).toHaveURL(/\/workspace$/)
+  test(
+    'restores the session across a full page reload',
+    { tag: '@auth-latency' },
+    async ({ page }) => {
+      await signInToWorkspace(page)
 
-    // 令牌只存在 cookie 里，重载后由 auth.client.ts 的 bootstrap 恢复
-    await page.reload()
-    await expect(page).toHaveURL(/\/workspace$/)
-    await expect(page.locator('.user-account-menu__trigger')).toHaveAttribute('aria-label', 'Alice')
-  })
+      // 令牌只存在 cookie 里，重载后由 auth.client.ts 的 bootstrap 恢复
+      await page.reload()
+      await expect(page).toHaveURL(/\/workspace$/)
+      await expect(page.locator('.user-account-menu__trigger')).toHaveAttribute(
+        'aria-label',
+        'Alice'
+      )
+    }
+  )
 
-  test('redirects localized product URLs to the language-neutral canonical path', async ({
-    page
-  }) => {
-    await signIn(page)
-    await page.goto('/en/workspace')
+  test(
+    'redirects localized product URLs to the language-neutral canonical path',
+    { tag: '@auth-latency' },
+    async ({ page }) => {
+      await signInToWorkspace(page)
+      await page.goto('/en/workspace')
 
-    await expect(page).toHaveURL(`${APP_ORIGIN}/workspace`)
-  })
+      await expect(page).toHaveURL(`${APP_ORIGIN}/workspace`)
+    }
+  )
 
-  test('keeps the public header anonymous for cache safety while signed in', async ({ page }) => {
-    await signIn(page)
-    await page.goto('/')
+  test(
+    'keeps the public header anonymous for cache safety while signed in',
+    { tag: '@auth-latency' },
+    async ({ page }) => {
+      await signInToWorkspace(page)
+      await page.goto('/')
 
-    // 客户端渲染后应显示进入工作台的 CTA
-    await expect(page.locator('.app-header__workspace')).toBeVisible()
+      // 客户端渲染后应显示进入工作台的 CTA
+      await expect(page.locator('.app-header__workspace')).toBeVisible()
 
-    // 但服务端返回的 HTML（缓存的那一份）必须是匿名形态
-    const html = await (await page.request.get('/')).text()
-    expect(html).toContain('app-header__sign-in')
-    expect(html).not.toContain('app-header__workspace')
-  })
+      // 但服务端返回的 HTML（缓存的那一份）必须是匿名形态
+      const html = await (await page.request.get('/')).text()
+      expect(html).toContain('app-header__sign-in')
+      expect(html).not.toContain('app-header__workspace')
+    }
+  )
 
-  test('signs out from the user menu and returns to the public home page', async ({ page }) => {
-    await signIn(page)
-    await page.goto('/account')
+  test(
+    'signs out from the user menu and returns to the public home page',
+    { tag: '@auth-latency' },
+    async ({ page }) => {
+      await signInToWorkspace(page)
+      await page.goto('/account')
 
-    await waitForHydration(page)
-    await page.locator('.user-account-menu__trigger').click()
-    // 账户页正文里也有一个「退出登录」按钮，必须限定在用户菜单内，否则命中两个元素
-    await page
-      .locator('.user-account-menu__flyout')
-      .getByText(/退出登录|Sign out/i)
-      .click()
+      await waitForHydration(page)
+      await page.locator('.user-account-menu__trigger').click()
+      // 账户页正文里也有一个「退出登录」按钮，必须限定在用户菜单内，否则命中两个元素
+      await page
+        .locator('.user-account-menu__flyout')
+        .getByText(/退出登录|Sign out/i)
+        .click()
 
-    await expect(page).toHaveURL(`${APP_ORIGIN}/`)
-    await page.goto('/workspace')
-    await expect(page).toHaveURL(/\/sign-in\?redirect=/)
-  })
+      await expect(page).toHaveURL(`${APP_ORIGIN}/`)
+      await page.goto('/workspace')
+      await expect(page).toHaveURL(/\/sign-in\?redirect=/)
+    }
+  )
 })
 
 for (const width of [1440, 1024, 390]) {
@@ -270,57 +293,58 @@ test.describe('session boundaries', () => {
     await resetStub(request)
   })
 
-  test('two tabs rotate once and both keep the same signed-in identity', async ({
-    context,
-    page
-  }) => {
-    await signIn(page)
-    await expect(page).toHaveURL(/\/workspace$/)
-    const second = await context.newPage()
-    const before = (await context.cookies()).find((c) => c.name.endsWith('-session-id'))?.value
-    expect(before).toBeTruthy()
-    expect(await page.evaluate(() => !!navigator.locks)).toBe(true)
-    let seen = 0
-    let release!: () => void
-    const both = new Promise<void>((resolve) => {
-      release = resolve
-    })
-    await context.route('**/api/v1/me', async (route) => {
-      if (route.request().headers().authorization === 'Bearer ' + rotated.accessToken) {
-        await route.fulfill(
-          ok({ user: { id: 1, username: 'alice', nickname: 'Alice', avatar: null } })
-        )
-        return
+  test(
+    'two tabs rotate once and both keep the same signed-in identity',
+    { tag: '@auth-latency' },
+    async ({ context, page }) => {
+      await signInToWorkspace(page)
+      const second = await context.newPage()
+      const before = (await context.cookies()).find((c) => c.name.endsWith('-session-id'))?.value
+      expect(before).toBeTruthy()
+      expect(await page.evaluate(() => !!navigator.locks)).toBe(true)
+      let seen = 0
+      let release!: () => void
+      const both = new Promise<void>((resolve) => {
+        release = resolve
+      })
+      await context.route('**/api/v1/me', async (route) => {
+        if (route.request().headers().authorization === 'Bearer ' + rotated.accessToken) {
+          await route.fulfill(
+            ok({ user: { id: 1, username: 'alice', nickname: 'Alice', avatar: null } })
+          )
+          return
+        }
+        if (++seen === 2) release()
+        await both
+        await route.fulfill({ json: { code: 401, message: 'expired', data: null } })
+      })
+      await context.route('**/api/v1/me/profile', (route) => route.fulfill(ok({ profile: null })))
+      let rotations = 0
+      await context.route('**/api/v1/refresh', async (route) => {
+        rotations++
+        await route.fulfill(ok(rotated))
+      })
+      await Promise.all([page.goto('/account'), second.goto('/account')])
+      for (const tab of [page, second]) {
+        await expect(tab.locator('.user-account-menu__trigger')).toBeVisible()
+        await expect(tab).toHaveURL(/\/account$/)
       }
-      if (++seen === 2) release()
-      await both
-      await route.fulfill({ json: { code: 401, message: 'expired', data: null } })
-    })
-    await context.route('**/api/v1/me/profile', (route) => route.fulfill(ok({ profile: null })))
-    let rotations = 0
-    await context.route('**/api/v1/refresh', async (route) => {
-      rotations++
-      await route.fulfill(ok(rotated))
-    })
-    await Promise.all([page.goto('/account'), second.goto('/account')])
-    for (const tab of [page, second]) {
-      await expect(tab.locator('.user-account-menu__trigger')).toBeVisible()
-      await expect(tab).toHaveURL(/\/account$/)
+      expect(seen).toBe(2)
+      expect(rotations).toBe(1)
+      const cookies = await context.cookies()
+      expect(cookies.find((c) => c.name.endsWith('-refresh-token'))?.value).toBe(
+        rotated.refreshToken
+      )
+      expect(cookies.find((c) => c.name.endsWith('-session-id'))?.value).toBe(before)
     }
-    expect(seen).toBe(2)
-    expect(rotations).toBe(1)
-    const cookies = await context.cookies()
-    expect(cookies.find((c) => c.name.endsWith('-refresh-token'))?.value).toBe(rotated.refreshToken)
-    expect(cookies.find((c) => c.name.endsWith('-session-id'))?.value).toBe(before)
-  })
+  )
 
   test('a remote logout failure still returns home and explains the local sign-out', async ({
     page,
     allowFailure
   }) => {
     allowFailure('/api/v1/logout', 503, 'POST')
-    await signIn(page)
-    await expect(page).toHaveURL(/\/workspace$/)
+    await signInToWorkspace(page)
     await page.route('**/api/v1/logout', (route) =>
       route.fulfill({ status: 503, json: { code: 503, message: 'unavailable', data: null } })
     )

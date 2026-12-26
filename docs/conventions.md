@@ -107,6 +107,10 @@ Tests are layered, and the environment is opt-in per file rather than global:
 | `tests/component` | nuxt        | Real mounting via mountSuspended from @nuxt/test-utils; rendering and interaction assertions |
 | `tests/e2e`       | Playwright  | Real browser against the production build, backed by `tests/e2e/stub-api`                    |
 
+Use `pnpm test:e2e --with-latency` to run the full suite and repeat the five `@auth-latency` cases with a fresh stub on the same build. The stub delays login responses by 690 ms. The second run disables retries.
+
+After a production build, run `REQUIRE_BUILD_OUTPUT=1 pnpm test tests/unit/build-config.test.ts tests/unit/server-imports.test.ts` to check both the client output and Nitro dependencies. The CI build job sets this flag so a missing server entry fails the check.
+
 Files needing the Nuxt runtime declare it on their first line with `// @vitest-environment nuxt`. Do not switch the global default back to `nuxt`: every such file builds a full Nuxt instance in its own worker, and running a dozen of them in parallel starves the pure-function tests into timeouts — which shows up as "green individually, randomly red in full runs".
 
 `hookTimeout` must stay explicitly raised. `setupNuxt()` runs inside `beforeAll` and its cold start exceeds Vitest's 10s default, which fails the whole file with `Hook timed out` and silently marks every case in it as skipped.
