@@ -57,6 +57,7 @@
         "app/utils/auth-session.ts",
         "app/utils/error-report.ts",
         "app/utils/formatDate.ts",
+        "app/utils/language-preference.ts",
         "app/utils/load-script.ts",
         "app/utils/navigate-safely.ts",
         "app/utils/safe-redirect.ts"
@@ -210,5 +211,5 @@
       ]
     }
   ],
-  "totalFiles": 161
+  "totalFiles": 162
 }

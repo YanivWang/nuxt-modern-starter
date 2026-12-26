@@ -46,7 +46,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       method: 'POST',
       keepalive: true,
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(report)
+      body: JSON.stringify({ ...report, release: runtimeConfig.app.buildId })
       // 上报链路自身的失败必须静默，否则会递归触发 unhandledrejection
     }).catch(() => {})
   }

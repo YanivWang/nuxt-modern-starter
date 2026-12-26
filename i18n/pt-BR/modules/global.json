@@ -20,7 +20,9 @@
     "backHome": "Voltar ao início",
     "error": "Algo deu errado. Tente novamente.",
     "loadFailed": "Falha ao carregar os dados. Tente novamente.",
-    "retry": "Tentar novamente"
+    "retry": "Tentar novamente",
+    "rateLimit": "Muitas solicitações. Tente novamente mais tarde.",
+    "timeout": "Tempo limite esgotado"
   },
   "productNav": {
     "workspace": "Área de trabalho",

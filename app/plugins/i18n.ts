@@ -19,13 +19,13 @@
   【边界与注意】
     产品页无 language 路由参数时，优先读取持久化语言 cookie。
 */
-import { createAppI18n, resolvePreferredLocale, STORAGE_KEY_LANGUAGE } from '../../i18n'
+import { createAppI18n, resolvePreferredLocale } from '../../i18n'
 
 export default defineNuxtPlugin(async (nuxtApp) => {
   const route = useRoute()
-  const languageCookie = useCookie<string | undefined>(STORAGE_KEY_LANGUAGE)
+  const preferred = useLanguagePreference().read()
   // 产品页无 language 路由参数时，优先读 cookie 中的 UI locale
-  const locale = resolvePreferredLocale(route.path, languageCookie.value)
+  const locale = resolvePreferredLocale(route.path, preferred)
   const i18nContext = createAppI18n()
 
   await i18nContext.loadLocaleMessages(locale)

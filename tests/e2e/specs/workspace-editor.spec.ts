@@ -14,7 +14,7 @@
     编辑器是第三方组件（@yanivjs/yaniv-editor），断言只依赖「可编辑区域」与自身的 header，
     不依赖它的内部 DOM 结构，否则升级编辑器版本就会误报。
 */
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../fixtures'
 import { resetStub, signInToWorkspace as signIn } from '../support'
 
 test.describe('workspace and editor', () => {

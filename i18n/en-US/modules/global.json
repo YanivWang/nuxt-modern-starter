@@ -20,7 +20,9 @@
     "backHome": "Back home",
     "error": "Something went wrong. Please try again.",
     "loadFailed": "Failed to load data. Please try again.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "rateLimit": "Too many requests. Try again later.",
+    "timeout": "Request timed out"
   },
   "productNav": {
     "workspace": "Workspace",

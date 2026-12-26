@@ -43,6 +43,9 @@ const readString = (...values: unknown[]) =>
 
 export class ApiError extends Error {
   readonly statusCode: number
+  operationId?: string
+  apiRequestId?: string
+  attempt?: 'initial' | 'retry' | 'refresh'
 
   constructor({ statusCode = 500, message = 'Request failed', cause }: ApiErrorInput = {}) {
     super(message, { cause })
@@ -69,7 +72,11 @@ export const normalizeApiError = (error: unknown) => {
 
   return createApiError({
     statusCode:
-      readNumber(errorData.code, response.status, fetchError.statusCode, fetchError.status) ?? 500,
+      readNumber(errorData.code, response.status, fetchError.statusCode, fetchError.status) ??
+      (fetchError.name === 'TimeoutError' ||
+      (isRecord(fetchError.cause) && fetchError.cause.name === 'TimeoutError')
+        ? 504
+        : 500),
     message:
       readString(errorData.message, fetchError.statusMessage, response.statusText) ??
       'Request failed',
@@ -101,9 +108,28 @@ export const getApiErrorMessage = (error: unknown, defaultMessage: string) =>
  * 入参可能是 useAsyncData 包装过的 NuxtError，真实错误在 cause 上。
  */
 export const resolveUpstreamPageStatus = (error: unknown): 404 | 503 => {
+  if (isRecord(error) && error.statusCode === 404) return 404
   const cause = (error as { cause?: unknown } | null)?.cause ?? error
 
   return (cause as { statusCode?: number } | null)?.statusCode === 404 ? 404 : 503
+}
+
+export const failureMessageKey = (error: unknown) => {
+  const cause = isRecord(error) && isRecord(error.cause) ? error.cause : {}
+  const status = readNumber(isRecord(error) && error.statusCode, cause.statusCode)
+  switch (status) {
+    case 403:
+      return 'error.forbidden'
+    case 404:
+      return 'error.title'
+    case 429:
+      return 'common.rateLimit'
+    case 408:
+    case 504:
+      return 'common.timeout'
+    default:
+      return 'common.loadFailed'
+  }
 }
 
 /** 鉴权层只识别规范化后的 ApiError，不再兼容 raw ofetch 或普通对象 */

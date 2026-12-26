@@ -20,6 +20,7 @@
     退出时由 useSignOut 统一处理远端失败提示和安全跳转。
 -->
 <script setup lang="ts">
+import { failureMessageKey } from '~/lib/http/error'
 import { fetchProfileApi, updateProfileApi } from '~/api/auth'
 import type { UserProfile } from '~/types/user-profile'
 import { useAuthSession } from '~/utils/auth-session'
@@ -55,7 +56,7 @@ const {
 const nickname = computed(() => (profile.value ? profile.value.nickname : authStore.user?.nickname))
 const editing = ref(false)
 const saving = ref(false)
-const failed = ref(false)
+const failed = ref<unknown>()
 const draft = ref('')
 const tooLong = computed(() => draft.value.trim().length > 100)
 const editor = ref<{ focus: () => void }>()
@@ -82,8 +83,8 @@ async function save() {
     profile.value = confirmed
     authStore.user.nickname = confirmed.nickname
     toggleEdit(false)
-  } catch {
-    if (owner.current()) failed.value = true
+  } catch (error) {
+    if (owner.current()) failed.value = error
   } finally {
     saving.value = false
   }
@@ -99,7 +100,7 @@ async function save() {
         v-if="error"
         type="error"
         show-icon
-        :message="$t('common.loadFailed')"
+        :message="$t(failureMessageKey(error))"
         class="account-settings__alert app-data-panel__alert"
       >
         <template #action>
@@ -149,7 +150,7 @@ async function save() {
                 v-if="tooLong || failed"
                 role="alert"
                 type="error"
-                :message="tooLong ? $t('auth.account.tooLong') : $t('common.error')"
+                :message="tooLong ? $t('auth.account.tooLong') : $t(failureMessageKey(failed))"
               />
             </template>
             <template v-else>{{ nickname || '-' }}</template>

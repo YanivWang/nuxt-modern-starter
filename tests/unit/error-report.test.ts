@@ -50,6 +50,28 @@ describe('buildClientErrorReport', () => {
     )
   })
 
+  it('redacts before deduplication and rechecks untrusted reports', () => {
+    const reported = (email: string, value: string) => {
+      const error = new Error('failure ' + email + ' /search?q=' + value + ' Bearer secret')
+      error.stack = 'error\n at run (/users/' + email + '?id=' + value + ')'
+      return buildClientErrorReport('vue', error, '/users/' + email + '?token=' + value)
+    }
+    const a = reported('one@site.org', 'private1'),
+      b = reported('two@site.org', 'private2')
+    expect(a.fingerprint).toBe(b.fingerprint)
+    const server = normalizeClientErrorReport({
+      ...a,
+      message: 'password=private1',
+      path: '/user/one%40site.org?x=private2',
+      stack: 'Bearer secret',
+      fingerprint: 'two@site.org',
+      release: 'bad@site.org',
+      attempt: 'retry',
+      operationId: 'op-1'
+    })
+    expect(server).toMatchObject({ attempt: 'retry', operationId: 'op-1' })
+    expect(JSON.stringify([a, b, server])).not.toMatch(/site.org|private|secret/)
+  })
   it('collapses repeats of the same throw site onto one fingerprint', () => {
     // 同一抛出点重复触发（渲染循环里的典型形态）必须收敛成一条
     const raise = () => new Error('same')

@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "key": "common.rateLimit",
+    "de-DE": "Zu viele Anfragen. Bitte warten.",
+    "en-US": "Too many requests. Try again later.",
+    "es-ES": "Demasiadas solicitudes. Inténtalo más tarde.",
+    "fr-FR": "Trop de requêtes. Réessayez plus tard.",
+    "id-ID": "Terlalu banyak permintaan. Coba lagi nanti.",
+    "ja-JP": "リクエストが多すぎます。後でお試しください。",
+    "ko-KR": "요청이 너무 많습니다. 잠시 후 다시 시도하세요.",
+    "ms-MY": "Terlalu banyak permintaan. Cuba sebentar lagi.",
+    "ph-PH": "Napakaraming kahilingan. Subukan ulit mamaya.",
+    "pt-BR": "Muitas solicitações. Tente novamente mais tarde.",
+    "pt-PT": "Demasiados pedidos. Tente novamente mais tarde.",
+    "ru-RU": "Слишком много запросов. Повторите позже.",
+    "th-TH": "คำขอมากเกินไป โปรดลองใหม่ภายหลัง",
+    "zh-CN": "请求过于频繁，请稍后再试",
+    "zh-HK": "請求過於頻繁，請稍後再試"
+  },
+  {
+    "key": "common.timeout",
+    "de-DE": "Zeitüberschreitung",
+    "en-US": "Request timed out",
+    "es-ES": "Tiempo de espera agotado",
+    "fr-FR": "Délai dépassé",
+    "id-ID": "Waktu permintaan habis",
+    "ja-JP": "タイムアウトしました",
+    "ko-KR": "요청 시간이 초과되었습니다",
+    "ms-MY": "Permintaan tamat masa",
+    "ph-PH": "Nag-time out ang kahilingan",
+    "pt-BR": "Tempo limite esgotado",
+    "pt-PT": "Tempo limite excedido",
+    "ru-RU": "Время ожидания истекло",
+    "th-TH": "คำขอหมดเวลา",
+    "zh-CN": "请求超时，请重试",
+    "zh-HK": "請求逾時，請重試"
+  }
+]

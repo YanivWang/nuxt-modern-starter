@@ -27,18 +27,11 @@ import {
   SUPPORTED_LOCALES,
   type SupportedLocale
 } from '../../config/site'
-import { LANGUAGE_COOKIE_MAX_AGE, resolveStoredLocale, STORAGE_KEY_LANGUAGE } from '../../i18n'
+import { useLanguagePreference } from '../utils/language-preference'
 
 export const useLanguageStore = defineStore('language', () => {
-  const languageCookie = useCookie<SupportedLocale | undefined>(STORAGE_KEY_LANGUAGE, {
-    default: () => DEFAULT_LOCALE,
-    maxAge: LANGUAGE_COOKIE_MAX_AGE,
-    path: '/',
-    sameSite: 'lax'
-  })
-  const currentLanguage = ref<SupportedLocale>(
-    resolveStoredLocale(languageCookie.value) || DEFAULT_LOCALE
-  )
+  const preference = useLanguagePreference()
+  const currentLanguage = ref<SupportedLocale>(preference.read() || DEFAULT_LOCALE)
   const currentLanguageId = computed(() => SITE_LOCALE_OPTIONS[currentLanguage.value].id)
   const languages = SUPPORTED_LOCALES.map((locale) => ({
     locale,
@@ -51,7 +44,7 @@ export const useLanguageStore = defineStore('language', () => {
 
     currentLanguage.value = locale
     // cookie 持久化 UI 语言；产品区刷新 /workspace 等仍保持上次选择
-    languageCookie.value = locale
+    preference.write(locale)
 
     await $i18nContext.loadLocaleMessages(locale)
   }

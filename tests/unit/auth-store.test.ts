@@ -83,7 +83,12 @@ const session = () => useAuthSession()
 const tokenPair = (name: string) => ({
   code: 200,
   message: 'ok',
-  data: { accessToken: name + '-access', refreshToken: name + '-refresh' }
+  data: {
+    accessToken: name + '-access',
+    refreshToken: name + '-refresh',
+    accessTokenExpiresIn: 900,
+    refreshTokenExpiresIn: 3600
+  }
 })
 const me = (username: string, nickname = username) => ({
   code: 200,
@@ -466,7 +471,9 @@ describe('auth store', () => {
       message: 'ok',
       data: {
         accessToken: 'next-access-token',
-        refreshToken: 'next-refresh-token'
+        refreshToken: 'next-refresh-token',
+        accessTokenExpiresIn: 900,
+        refreshTokenExpiresIn: 3600
       }
     })
 
@@ -556,7 +563,9 @@ describe('auth store', () => {
       message: 'ok',
       data: {
         accessToken: 'next-access-token',
-        refreshToken: 'next-refresh-token'
+        refreshToken: 'next-refresh-token',
+        accessTokenExpiresIn: 900,
+        refreshTokenExpiresIn: 3600
       }
     })
 
@@ -689,7 +698,10 @@ describe('auth store', () => {
     expect(session().syncExternal()).toBe(true)
     expect(scope.signal.aborted).toBe(true)
     expect(store.user).toBeNull()
-    expect(session().readPersisted()).toEqual(tokenPair('other').data)
+    expect(session().readPersisted()).toEqual({
+      accessToken: 'other-access',
+      refreshToken: 'other-refresh'
+    })
     expect(session().syncExternal()).toBe(false)
   })
 

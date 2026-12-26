@@ -20,7 +20,9 @@
     "backHome": "Retour à l'accueil",
     "error": "Une erreur est survenue. Veuillez réessayer.",
     "loadFailed": "Échec du chargement des données. Veuillez réessayer.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "rateLimit": "Trop de requêtes. Réessayez plus tard.",
+    "timeout": "Délai dépassé"
   },
   "productNav": {
     "workspace": "Espace de travail",

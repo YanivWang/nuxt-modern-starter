@@ -29,6 +29,8 @@
 */
 import { createError, defineEventHandler, getHeader, readRawBody, setResponseStatus } from 'h3'
 import {
+  redactDiagnostic,
+  diagnosticContext,
   CLIENT_ERROR_FIELD_MAX_BYTES,
   CLIENT_ERROR_MAX_BODY_BYTES,
   CLIENT_ERROR_MAX_PER_MINUTE
@@ -55,10 +57,11 @@ const asString = (value: unknown, maxBytes: number) => {
     return undefined
   }
 
-  const bytes = Buffer.from(value, 'utf8')
+  const cleaned = redactDiagnostic(value)
+  const bytes = Buffer.from(cleaned, 'utf8')
 
   if (bytes.length <= maxBytes) {
-    return value
+    return cleaned
   }
 
   let end = maxBytes
@@ -78,7 +81,7 @@ export const normalizeClientErrorReport = (body: unknown) => {
   }
 
   const payload = body as Record<string, unknown>
-  const kind = asString(payload.kind, CLIENT_ERROR_FIELD_MAX_BYTES.kind)
+  const kind = typeof payload.kind === 'string' ? payload.kind : undefined
   const message = asString(payload.message, CLIENT_ERROR_FIELD_MAX_BYTES.message)
 
   if (!kind || !KINDS.has(kind) || !message) {
@@ -86,6 +89,7 @@ export const normalizeClientErrorReport = (body: unknown) => {
   }
 
   return {
+    ...diagnosticContext(payload),
     kind,
     message,
     stack: asString(payload.stack, CLIENT_ERROR_FIELD_MAX_BYTES.stack),

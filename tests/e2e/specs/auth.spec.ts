@@ -13,7 +13,7 @@
     产品区是 CSR（ssr: false），首屏是空壳 + 客户端鉴权，因此断言必须等客户端跳转完成，
     不能只看首个响应的状态码。
 */
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../fixtures'
 import { APP_ORIGIN, CREDENTIALS, resetStub, signIn, waitForHydration } from '../support'
 
 test.describe('authentication', () => {
@@ -45,6 +45,7 @@ test.describe('authentication', () => {
     await page.locator('.account-settings input').fill('  Nora  ')
     await page.getByTestId('save').click()
     await expect(page.locator('.account-settings')).toContainText('Nora')
+    await expect(page.locator('.user-account-menu__trigger')).toHaveAttribute('aria-label', 'Nora')
     await page.reload()
     await expect(page.locator('.account-settings')).toContainText('Nora')
     await page.locator('.account-settings__logout').click()
@@ -288,8 +289,10 @@ test.describe('session boundaries', () => {
   })
 
   test('a remote logout failure still returns home and explains the local sign-out', async ({
-    page
+    page,
+    allowFailure
   }) => {
+    allowFailure('/api/v1/logout', 503)
     await signIn(page)
     await expect(page).toHaveURL(/\/workspace$/)
     await page.route('**/api/v1/logout', (route) =>

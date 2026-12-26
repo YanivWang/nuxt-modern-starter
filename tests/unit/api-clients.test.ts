@@ -55,6 +55,26 @@ describe('api clients', () => {
     expect(headers.get('x-request-id')).toBe('req_public')
   })
 
+  it('cannot restore credentials in public per-request options or retry 401', async () => {
+    const fetcher = vi.fn().mockRejectedValue({ status: 401 })
+    const api = createPublicApiClient({ fetcher })
+    await expect(
+      api.request('/news', {
+        credentials: 'include',
+        headers: {
+          Authorization: 'Basic leak',
+          cookie: 'session',
+          'Proxy-Authorization': 'x',
+          'x-api-key': 'secret'
+        }
+      })
+    ).rejects.toMatchObject({ statusCode: 401 })
+    expect(fetcher).toHaveBeenCalledOnce()
+    const options = fetcher.mock.calls[0]![1]
+    expect(options.credentials).toBe('omit')
+    for (const key of ['authorization', 'cookie', 'proxy-authorization', 'x-api-key'])
+      expect(options.headers.has(key)).toBe(false)
+  })
   it('creates an authenticated client that refreshes and retries once on 401', async () => {
     const fetcher = vi
       .fn()

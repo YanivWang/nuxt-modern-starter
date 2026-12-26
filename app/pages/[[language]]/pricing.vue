@@ -36,6 +36,7 @@
     usePageSeo 完整 hreflang；动态 title/description 来自 API 响应。
 -->
 <script setup lang="ts">
+import { resolveUpstreamPageStatus } from '~/lib/http/error'
 import { CheckOutlined } from '~/utils/antdIcon'
 import { fetchPricingPage } from '~/api/public'
 
@@ -43,7 +44,7 @@ const languageStore = useLanguageStore()
 const { localePath } = useLocalePath()
 const nuxtApp = useNuxtApp()
 
-const { data: pricing } = await useAsyncData(
+const { data: pricing, error } = await useAsyncData(
   () => `pricing-page:${languageStore.currentLanguage}`,
   () => fetchPricingPage(languageStore.currentLanguage).then((response) => response.data.pricing),
   {
@@ -54,6 +55,13 @@ const { data: pricing } = await useAsyncData(
     }
   }
 )
+
+if (error.value || !pricing.value)
+  throw createError({
+    statusCode: resolveUpstreamPageStatus(error.value),
+    statusMessage: 'common.loadFailed',
+    fatal: true
+  })
 
 usePageSeo({
   path: '/pricing',

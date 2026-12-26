@@ -60,6 +60,24 @@ describe('auth api', () => {
   })
 
   afterEach(() => vi.unstubAllGlobals())
+  it('rejects malformed account data before persistence', async () => {
+    const { loginApi, refreshAccessTokenOnce, fetchMeApi, fetchProfileApi, updateProfileApi } =
+      await import('../../app/api/auth')
+    for (const [call, data] of [
+      [
+        () => loginApi({ username: 'alice', password: 'x' }),
+        { accessToken: 'access', refreshToken: 'refresh' }
+      ],
+      [() => refreshAccessTokenOnce(), { refreshToken: 'only' }],
+      [() => fetchMeApi('access'), { user: { id: 1 } }],
+      [() => fetchProfileApi('access'), { profile: { nickname: 'unsafe' } }],
+      [() => updateProfileApi('access', { nickname: null }), { profile: null }]
+    ] as const) {
+      clientMocks.request.mockResolvedValueOnce({ code: 200, message: 'ok', data })
+      await expect(call()).rejects.toMatchObject({ statusCode: 502 })
+      expect(sessionMocks.write).not.toHaveBeenCalled()
+    }
+  })
   it.each(['waiting', 'running'])(
     'never starts a competing refresh after timeout while %s',
     async (where) => {
@@ -97,7 +115,9 @@ describe('auth api', () => {
       message: 'ok',
       data: {
         accessToken: 'next-access-token',
-        refreshToken: 'next-refresh-token'
+        refreshToken: 'next-refresh-token',
+        accessTokenExpiresIn: 900,
+        refreshTokenExpiresIn: 3600
       }
     })
 
@@ -153,7 +173,12 @@ describe('auth api', () => {
     clientMocks.request.mockResolvedValue({
       code: 200,
       message: 'ok',
-      data: { accessToken: 'next-access-token', refreshToken: 'next-refresh-token' }
+      data: {
+        accessToken: 'next-access-token',
+        refreshToken: 'next-refresh-token',
+        accessTokenExpiresIn: 900,
+        refreshTokenExpiresIn: 3600
+      }
     })
 
     const { refreshAccessTokenOnce } = await import('../../app/api/auth')

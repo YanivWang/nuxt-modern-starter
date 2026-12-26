@@ -35,8 +35,6 @@ export const createPublicApiClient = (options: PublicApiClientOptions = {}) => {
   const headers = createHeaders(options.headers)
 
   // Public 请求不得携带 session token，避免 SSR/prerender 泄露
-  headers.delete('authorization')
-  headers.delete('cookie')
 
   if (!headers.has('accept-language')) {
     headers.set('accept-language', options.locale || DEFAULT_LOCALE)
@@ -44,6 +42,7 @@ export const createPublicApiClient = (options: PublicApiClientOptions = {}) => {
 
   return createApiClient({
     baseURL: runtimeConfig.public.apiBase,
+    anonymous: true,
     headers,
     fetcher: options.fetcher
   })

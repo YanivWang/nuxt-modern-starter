@@ -31,12 +31,7 @@ import {
   localizedProductPathToCanonical,
   withoutTrailingSlash
 } from '../../config/routes'
-import {
-  localeFromPrefix,
-  resolvePreferredLocale,
-  resolveStoredLocale,
-  STORAGE_KEY_LANGUAGE
-} from '../../i18n'
+import { localeFromPrefix, resolvePreferredLocale } from '../../i18n'
 
 const DEFAULT_PREFIX = SITE_LOCALE_PREFIX_MAP[DEFAULT_LOCALE]
 
@@ -125,8 +120,8 @@ export const resolveLocaleRouteDecision = (
 }
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  const languageCookie = useCookie<string | undefined>(STORAGE_KEY_LANGUAGE)
-  const persistedLocale = resolveStoredLocale(languageCookie.value)
+  const preferred = useLanguagePreference().read()
+  const persistedLocale = preferred
   const decision = resolveLocaleRouteDecision(to.path, persistedLocale)
 
   if (decision.type === 'redirect') {

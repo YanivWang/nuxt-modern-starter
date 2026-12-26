@@ -13,7 +13,7 @@
   【边界与注意】
     产品区 URL 语言中性，公开页带语言前缀；两条规则的分界由本文件与 auth.spec.ts 共同守住。
 */
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../fixtures'
 import { APP_ORIGIN } from '../support'
 
 test.describe('public site', () => {
@@ -90,7 +90,10 @@ test.describe('public site', () => {
     await expect(page).toHaveURL('/en/news')
   })
 
-  test('returns 404 for archive pages that do not exist', async ({ page }) => {
+  test('returns 404 for archive pages that do not exist', async ({ page, allowFailure }) => {
+    allowFailure('/news/page/9999', 404)
+    allowFailure('/news/page/abc', 404)
+
     // 夹到最近一页会让任意 /news/page/9999 都返回 200，等于制造无限份重复内容
     const beyondEnd = await page.goto('/news/page/9999')
     expect(beyondEnd?.status()).toBe(404)
@@ -135,7 +138,12 @@ test.describe('public site', () => {
     expect(await ready.json()).toMatchObject({ status: 'ready', missing: [] })
   })
 
-  test('returns 404 for a locale-shaped prefix that is not supported', async ({ page }) => {
+  test('returns 404 for a locale-shaped prefix that is not supported', async ({
+    page,
+    allowFailure
+  }) => {
+    allowFailure('/xx/pricing', 404)
+
     await page.goto('/xx/pricing')
 
     await expect(page.locator('.page-eyebrow')).toHaveText('404')

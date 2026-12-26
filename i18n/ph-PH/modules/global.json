@@ -20,7 +20,9 @@
     "backHome": "Bumalik sa home",
     "error": "May naganap na error. Pakisubukang muli.",
     "loadFailed": "Hindi ma-load ang data. Pakisubukang muli.",
-    "retry": "Subukang muli"
+    "retry": "Subukang muli",
+    "rateLimit": "Napakaraming kahilingan. Subukan ulit mamaya.",
+    "timeout": "Nag-time out ang kahilingan"
   },
   "productNav": {
     "workspace": "Workspace",

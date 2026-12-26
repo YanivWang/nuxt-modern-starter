@@ -20,7 +20,9 @@
     "backHome": "Kembali ke laman utama",
     "error": "Sesuatu tidak kena. Sila cuba lagi.",
     "loadFailed": "Gagal memuatkan data. Sila cuba lagi.",
-    "retry": "Cuba lagi"
+    "retry": "Cuba lagi",
+    "rateLimit": "Terlalu banyak permintaan. Cuba sebentar lagi.",
+    "timeout": "Permintaan tamat masa"
   },
   "productNav": {
     "workspace": "Ruang kerja",

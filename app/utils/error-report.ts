@@ -25,6 +25,8 @@
     与服务端 /api/telemetry/errors 共用同一份预算；本模块不再自己算一套。
 */
 import {
+  redactDiagnostic,
+  diagnosticContext,
   CLIENT_ERROR_DEDUPE_WINDOW_MS,
   CLIENT_ERROR_FIELD_MAX_BYTES
 } from '../../config/observability'
@@ -86,7 +88,7 @@ const toMessage = (error: unknown) => {
 
 const toStack = (error: unknown) =>
   error instanceof Error && error.stack
-    ? truncate(error.stack, CLIENT_ERROR_FIELD_MAX_BYTES.stack)
+    ? truncate(redactDiagnostic(error.stack), CLIENT_ERROR_FIELD_MAX_BYTES.stack)
     : undefined
 
 /**
@@ -105,15 +107,16 @@ export const buildClientErrorReport = (
   error: unknown,
   path: string
 ): ClientErrorReport => {
-  const message = truncate(toMessage(error), CLIENT_ERROR_FIELD_MAX_BYTES.message)
+  const message = truncate(redactDiagnostic(toMessage(error)), CLIENT_ERROR_FIELD_MAX_BYTES.message)
   const stack = toStack(error)
 
   return {
+    ...diagnosticContext(error),
     kind,
     message,
     stack,
     // path 同样要裁：它来自 location.pathname，长度不受本模块控制
-    path: truncate(path, CLIENT_ERROR_FIELD_MAX_BYTES.path),
+    path: truncate(redactDiagnostic(path), CLIENT_ERROR_FIELD_MAX_BYTES.path),
     fingerprint: toFingerprint(kind, message, stack)
   }
 }

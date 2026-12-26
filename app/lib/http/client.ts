@@ -53,12 +53,15 @@ const toFetchOptions = (options: ApiRequestOptions & { baseURL: string; headers:
 export const createApiClient = ({
   baseURL,
   headers: baseHeaders,
+  anonymous = false,
   fetcher = $fetch,
   onUnauthorized
 }: ApiClientOptions) => {
   const execute = async <T>(
     path: FetchRequest,
-    fetchOptions: ApiRequestOptions & { baseURL: string; headers: Headers }
+    fetchOptions: ApiRequestOptions & { baseURL: string; headers: Headers },
+    operationId: string | undefined,
+    attempt: 'initial' | 'retry'
   ) => {
     try {
       const result = await fetcher<T>(path, toFetchOptions(fetchOptions))
@@ -68,7 +71,11 @@ export const createApiClient = ({
       return result
     } catch (error) {
       // HTTP 边界统一收口；边界外不泄漏 ofetch/raw object 错误形状。
-      throw normalizeApiError(error)
+      const failure = normalizeApiError(error)
+      failure.operationId = operationId
+      failure.attempt = attempt
+      failure.apiRequestId = fetchOptions.headers.get('x-request-id') ?? undefined
+      throw failure
     }
   }
 
@@ -81,18 +88,27 @@ export const createApiClient = ({
       headers.set(key, value)
     })
 
+    const operationId = globalThis.crypto?.randomUUID?.()
+    if (operationId && !headers.has('x-request-id')) headers.set('x-request-id', operationId)
+    if (anonymous) {
+      for (const key of ['authorization', 'cookie', 'proxy-authorization', 'x-api-key'])
+        headers.delete(key)
+    }
     const fetchOptions = {
+      retry: 0,
+      timeout: 15000,
       ...options,
+      ...(anonymous && { credentials: 'omit' as const, onRequest: undefined }),
       baseURL,
       method: options.method || 'GET',
       headers
     }
 
     try {
-      return await execute<T>(path, fetchOptions)
+      return await execute<T>(path, fetchOptions, operationId, 'initial')
     } catch (error) {
       // execute 保证此处只会收到 ApiError；业务 code=401 与 HTTP 401 走同一条重试链。
-      if (!onUnauthorized || !isUnauthorizedError(error)) {
+      if (anonymous || !onUnauthorized || !isUnauthorizedError(error)) {
         throw error
       }
 
@@ -101,7 +117,10 @@ export const createApiClient = ({
       try {
         nextHeaders = await onUnauthorized()
       } catch (refreshError) {
-        throw normalizeApiError(refreshError)
+        const failure = normalizeApiError(refreshError)
+        failure.attempt = 'refresh'
+        failure.operationId = operationId
+        throw failure
       }
 
       // refresh 失败（返回 null/undefined）时放弃重试，向上抛出原始 401
@@ -116,10 +135,17 @@ export const createApiClient = ({
         retryHeaders.set(key, value)
       })
 
-      return execute<T>(path, {
-        ...fetchOptions,
-        headers: retryHeaders
-      })
+      const retryId = globalThis.crypto?.randomUUID?.()
+      if (retryId) retryHeaders.set('x-request-id', retryId)
+      return execute<T>(
+        path,
+        {
+          ...fetchOptions,
+          headers: retryHeaders
+        },
+        operationId,
+        'retry'
+      )
     }
   }
 

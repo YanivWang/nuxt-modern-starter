@@ -20,7 +20,9 @@
     "backHome": "返回首頁",
     "error": "操作失敗，請稍後重試",
     "loadFailed": "載入失敗，請稍後重試",
-    "retry": "重試"
+    "retry": "重試",
+    "rateLimit": "請求過於頻繁，請稍後再試",
+    "timeout": "請求逾時，請重試"
   },
   "productNav": {
     "workspace": "工作台",

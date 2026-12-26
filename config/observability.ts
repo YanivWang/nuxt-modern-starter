@@ -129,3 +129,41 @@ export const CLIENT_ERROR_MAX_BODY_BYTES = 32 * 1024
 
 /** 同一指纹在该窗口内只上报一次，避免渲染循环里的同一错误刷屏 */
 export const CLIENT_ERROR_DEDUPE_WINDOW_MS = 10_000
+
+// 两端共享清洗顺序，先剥查询、凭据与个人标识，再截断和计算指纹。
+export function redactDiagnostic(input: string) {
+  let text = input
+  for (let i = 0; i < 2 && /%[\da-f]{2}/i.test(text); i++) {
+    try {
+      text = decodeURIComponent(text)
+    } catch {
+      break
+    }
+  }
+  return text
+    .replace(/[?#][^\s)]*/g, '')
+    .replace(/\b(Bearer|Basic)\s+[^\s"']+/gi, '$1 [redacted]')
+    .replace(
+      /(["']?(?:password|passwd|authorization|cookie|(?:access|refresh)[_-]?token|token|secret|api[_-]?key|session(?:id)?|email)["']?\s*[:=]\s*)(?:"[^"\n]*"|'[^'\n]*'|[^\s,}]+)/gi,
+      '$1[redacted]'
+    )
+    .replace(/[^\s/"'<>:]+@[^\s/"'<>:]+/g, '[redacted]')
+    .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+/g, '[redacted]')
+    .replace(/(\/(?:users?|accounts?|reset|invite|token|docs)\/)[^/\s)]+/gi, '$1[redacted]')
+    .replace(/(\/(?:Users|home)\/)[^/\s]+/g, '$1[redacted]')
+}
+
+export function diagnosticContext(input: unknown) {
+  const fields = typeof input === 'object' && input ? (input as Record<string, unknown>) : {}
+  const safe: Record<string, string> = {}
+  for (const key of ['operationId', 'apiRequestId', 'release']) {
+    const value = fields[key]
+    if (typeof value === 'string' && /^[\w.-]{1,64}$/.test(value)) safe[key] = value
+  }
+  if (
+    typeof fields.attempt === 'string' &&
+    ['initial', 'refresh', 'retry'].includes(fields.attempt)
+  )
+    safe.attempt = fields.attempt
+  return safe
+}

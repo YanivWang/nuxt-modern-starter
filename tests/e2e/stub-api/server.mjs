@@ -161,7 +161,7 @@ const send = (res, status, payload) => {
     'content-length': Buffer.byteLength(body),
     // 前端与桩后端跨端口，CSR 请求需要 CORS
     'access-control-allow-origin': '*',
-    'access-control-allow-headers': 'authorization,content-type,accept-language',
+    'access-control-allow-headers': 'authorization,content-type,accept-language,x-request-id',
     'access-control-allow-methods': 'GET,POST,PATCH,DELETE,OPTIONS'
   })
   res.end(body)

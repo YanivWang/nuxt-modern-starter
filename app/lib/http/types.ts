@@ -52,6 +52,7 @@ export type ApiRequestOptions = Omit<FetchOptions<'json'>, 'baseURL' | 'headers'
 export type ApiClientOptions = {
   baseURL: string
   headers?: HeadersInit
+  anonymous?: boolean
   fetcher?: typeof $fetch
   /** 401 时由调用方 refresh token；返回新 Headers 后 client 仅重试原请求一次 */
   onUnauthorized?: () => Promise<HeadersInit | null | undefined>

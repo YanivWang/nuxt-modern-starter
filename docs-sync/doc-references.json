@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T07:25:01.919Z",
+  "generatedAt": "2026-12-26T07:27:57.281Z",
   "docFileCount": 34,
   "referenceCount": 1339,
   "pathAllowlist": [
@@ -3776,7 +3776,7 @@
       "docFile": "docs-site/guide/overview.md",
       "line": 92,
       "type": "test-count",
-      "value": "55/362",
+      "value": "55/365",
       "context": "| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
     },
     {

@@ -34,7 +34,7 @@ import type { ApiRequestOptions, ApiResponse } from '../lib/http/types'
 import type { UserProfile, WritableUserProfileFields } from '../types/user-profile'
 import { createAuthApiClient, type AuthApiClientOptions } from './clients'
 import { useAuthSession } from '../utils/auth-session'
-import { isUnauthorizedError } from '../lib/http/error'
+import { createApiError, isUnauthorizedError } from '../lib/http/error'
 
 export { createAuthApiClient, type AuthApiClientOptions } from './clients'
 
@@ -225,12 +225,77 @@ const sendAuthApiRequest = async <T>(
     ? createProductApiClient({ accessToken: options.accessToken })
     : createAuthApiClient({ accessToken: options.accessToken })
 
-  return client.request<T>(path, {
+  const response = await client.request<T>(path, {
     method: options.method || 'GET',
     ...(options.signal && { signal: options.signal }),
     ...(options.timeout && { timeout: options.timeout }),
     body: options.body as BodyInit | Record<string, unknown> | null | undefined
   })
+  validateIdentityResponse(
+    path,
+    (response as ApiResponse<unknown>).data,
+    options.method === 'PATCH'
+  )
+  return response
+}
+
+const record = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === 'object' && !Array.isArray(value)
+const text = (value: unknown) => typeof value === 'string' && value.trim().length > 0
+const nullableText = (value: unknown) => value === null || typeof value === 'string'
+const positive = (v: unknown) => typeof v === 'number' && Number.isSafeInteger(v) && v > 0
+
+function validateIdentityResponse(path: string, data: unknown, updated: boolean) {
+  const { login, refresh, me, profile } = AUTH_API_ENDPOINTS
+  if (path === login || path === refresh) {
+    if (
+      record(data) &&
+      text(data.accessToken) &&
+      text(data.refreshToken) &&
+      positive(data.accessTokenExpiresIn) &&
+      positive(data.refreshTokenExpiresIn)
+    )
+      return
+  } else if (path === me) {
+    const user = record(data) && data.user
+    if (
+      record(user) &&
+      Number.isSafeInteger(user.id) &&
+      text(user.username) &&
+      nullableText(user.nickname) &&
+      nullableText(user.avatar) &&
+      [user.roles, user.permissions].every(
+        (list) => list === undefined || (Array.isArray(list) && list.every(text))
+      )
+    )
+      return
+  } else if (path === profile) {
+    const value = record(data) && data.profile
+    if (!updated && value === null) return
+    if (
+      record(value) &&
+      Number.isSafeInteger(value.id) &&
+      Number.isSafeInteger(value.userId) &&
+      text(value.createdAt) &&
+      text(value.updatedAt) &&
+      (value.isMarried === null || typeof value.isMarried === 'boolean') &&
+      [
+        'nickname',
+        'avatar',
+        'gender',
+        'birthday',
+        'bio',
+        'address',
+        'company',
+        'jobTitle',
+        'mom',
+        'father',
+        'university'
+      ].every((key) => nullableText(value[key]))
+    )
+      return
+  } else return
+  throw createApiError({ statusCode: 502, message: 'Invalid account response' })
 }
 
 export const normalizeAuthUser = (user: BackendUser): AuthUser => ({

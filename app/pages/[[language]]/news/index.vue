@@ -35,6 +35,7 @@
     否则同一份内容有两个可收录 URL。
 -->
 <script setup lang="ts">
+import { resolveUpstreamPageStatus } from '~/lib/http/error'
 import { useI18n } from 'vue-i18n'
 import { fetchNewsArticles } from '~/api/public'
 import { NEWS_PAGE_SIZE } from '../../../../config/routes'
@@ -43,7 +44,7 @@ const languageStore = useLanguageStore()
 const { t } = useI18n()
 const nuxtApp = useNuxtApp()
 
-const { data: newsList } = await useAsyncData(
+const { data: newsList, error } = await useAsyncData(
   () => `news-articles:${languageStore.currentLanguage}:1`,
   () =>
     fetchNewsArticles(languageStore.currentLanguage, {
@@ -58,6 +59,13 @@ const { data: newsList } = await useAsyncData(
     }
   }
 )
+
+if (error.value || !newsList.value)
+  throw createError({
+    statusCode: resolveUpstreamPageStatus(error.value),
+    statusMessage: 'common.loadFailed',
+    fatal: true
+  })
 
 usePageSeo({
   path: '/news',

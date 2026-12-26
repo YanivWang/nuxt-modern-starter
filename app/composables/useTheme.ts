@@ -59,7 +59,11 @@ export const useTheme = () => {
     store.setMode(mode)
 
     if (import.meta.client) {
-      localStorage.setItem(THEME_STORAGE_KEY, mode)
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, mode)
+      } catch {
+        // 隐私模式下仍保留内存主题。
+      }
     }
 
     const nextResolvedMode = resolveMode(mode)
@@ -74,7 +78,13 @@ export const useTheme = () => {
 
   onMounted(() => {
     // client 首屏从 localStorage 恢复用户偏好，覆盖 store 初始值
-    const savedMode = localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode | null
+    let savedMode: ThemeMode | null = null
+    try {
+      const value = localStorage.getItem(THEME_STORAGE_KEY)
+      if (value === 'system' || value === 'dark' || value === 'light') savedMode = value
+    } catch {
+      // 本次会话继续使用 store。
+    }
     const initialMode = savedMode || store.mode
     setThemeMode(initialMode)
 
