@@ -32,9 +32,11 @@
       "lead": "이 페이지는 named auth 미들웨어로 보호되며 현재 사용자 프로필을 표시합니다.",
       "avatar": "프로필 사진",
       "sessionTitle": "세션",
-      "profileTitle": "확장 프로필",
       "nickname": "닉네임",
-      "emptyProfile": "확장 프로필 없음"
+      "edit": "편집",
+      "save": "저장",
+      "cancel": "취소",
+      "tooLong": "100자 이내로 입력하세요"
     },
     "validation": {
       "usernameRequired": "사용자 이름을 입력하세요",

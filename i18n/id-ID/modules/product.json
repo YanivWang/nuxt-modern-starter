@@ -32,9 +32,11 @@
       "lead": "Halaman ini dilindungi middleware auth bernama dan menampilkan profil pengguna saat ini.",
       "avatar": "Foto profil",
       "sessionTitle": "Sesi",
-      "profileTitle": "Profil lanjutan",
       "nickname": "Nama panggilan",
-      "emptyProfile": "Belum ada profil lanjutan"
+      "edit": "Edit",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "tooLong": "Maksimal 100 karakter"
     },
     "validation": {
       "usernameRequired": "Masukkan nama pengguna",

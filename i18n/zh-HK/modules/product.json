@@ -32,9 +32,11 @@
       "lead": "此頁面通過命名 auth 中間件保護，展示當前登入用戶和擴展資料。",
       "avatar": "頭像",
       "sessionTitle": "登入態",
-      "profileTitle": "擴展資料",
       "nickname": "暱稱",
-      "emptyProfile": "暫無擴展資料"
+      "edit": "編輯",
+      "save": "儲存",
+      "cancel": "取消",
+      "tooLong": "暱稱最多 100 個字元"
     },
     "validation": {
       "usernameRequired": "請輸入用戶名",

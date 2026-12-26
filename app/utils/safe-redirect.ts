@@ -20,7 +20,7 @@
   【边界与注意】
     修改规则需同步 tests/unit/safe-redirect.test.ts。
 */
-const ENCODED_SLASH_OR_BACKSLASH_PATTERN = /%(?:2f|5c)/i
+const ENCODED_SLASH_OR_BACKSLASH_PATTERN = /%(?:25|2f|5c|3f|23)/i
 
 const hasControlOrSpace = (path: string) => {
   for (const char of path) {
@@ -48,12 +48,21 @@ export const isSafeRedirectPath = (path: string) => {
   if (
     path.includes('\\') ||
     hasControlOrSpace(path) ||
-    ENCODED_SLASH_OR_BACKSLASH_PATTERN.test(path)
+    ENCODED_SLASH_OR_BACKSLASH_PATTERN.test(path.split(/[?#]/, 1)[0]!)
   ) {
     return false
   }
 
-  return !getFirstPathSegment(path).includes(':')
+  try {
+    const decoded = decodeURIComponent(path.split(/[?#]/, 1)[0]!)
+    return (
+      !hasControlOrSpace(decoded) &&
+      !decoded.split('/').some((segment) => segment === '.' || segment === '..') &&
+      !getFirstPathSegment(decoded).includes(':')
+    )
+  } catch {
+    return false
+  }
 }
 
 export const resolveSafeRedirectPath = (redirect: string | undefined, fallback: string) => {

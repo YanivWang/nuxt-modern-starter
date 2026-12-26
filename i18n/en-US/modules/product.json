@@ -32,9 +32,11 @@
       "lead": "This page is protected by the named auth middleware and shows the current user profile.",
       "avatar": "Profile photo",
       "sessionTitle": "Session",
-      "profileTitle": "Extended profile",
       "nickname": "Nickname",
-      "emptyProfile": "No extended profile yet"
+      "edit": "Edit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "tooLong": "Use 100 characters or fewer"
     },
     "validation": {
       "usernameRequired": "Please enter a username",

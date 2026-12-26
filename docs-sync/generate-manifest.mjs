@@ -29,11 +29,7 @@ const moduleOf = (p) => {
   if (p.startsWith('app/stores/')) return 'stores'
   if (p.startsWith('app/layouts/')) return 'layouts'
   if (p.startsWith('app/pages/')) return 'pages'
-  if (p.startsWith('app/features/workspace/')) return 'feature-workspace'
-  if (p.startsWith('app/features/editor/')) return 'feature-editor'
-  if (p.startsWith('app/features/account')) return 'feature-account'
-  if (p.startsWith('app/features/product-shell/')) return 'feature-product-shell'
-  if (p.startsWith('app/features/templates/')) return 'feature-templates'
+  if (p.startsWith('app/features/')) return 'feature-' + p.split('/')[2]
   if (p.startsWith('app/assets/')) return 'assets-styles'
   if (p.startsWith('app/components/')) return 'components'
   if (p.startsWith('app/utils/')) return 'utils'
@@ -86,11 +82,8 @@ const batchRules = [
   },
   {
     id: 6,
-    name: 'feature-account + product-shell + templates',
-    match: (p) =>
-      p.startsWith('app/features/account') ||
-      p.startsWith('app/features/product-shell/') ||
-      p.startsWith('app/features/templates/')
+    name: 'account, auth, shell and other features',
+    match: (p) => p.startsWith('app/features/')
   },
   {
     id: 7,

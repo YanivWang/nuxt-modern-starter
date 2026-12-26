@@ -32,9 +32,11 @@
       "lead": "Diese Seite ist durch die benannte Auth-Middleware geschützt und zeigt das aktuelle Benutzerprofil.",
       "avatar": "Profilfoto",
       "sessionTitle": "Sitzung",
-      "profileTitle": "Erweitertes Profil",
       "nickname": "Spitzname",
-      "emptyProfile": "Noch kein erweitertes Profil"
+      "edit": "Bearbeiten",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "tooLong": "Maximal 100 Zeichen"
     },
     "validation": {
       "usernameRequired": "Bitte Benutzername eingeben",

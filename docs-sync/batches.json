@@ -142,13 +142,17 @@
     },
     {
       "id": 6,
-      "name": "feature-account + product-shell + templates",
+      "name": "account, auth, shell and other features",
       "files": [
         "app/features/account-shell/components/AccountShell.vue",
         "app/features/account-shell/config.ts",
         "app/features/account-shell/index.ts",
         "app/features/account/components/AccountPage.vue",
         "app/features/account/index.ts",
+        "app/features/auth/components/SignInView.vue",
+        "app/features/auth/components/SignUpView.vue",
+        "app/features/auth/composables/useLoginRedirect.ts",
+        "app/features/auth/index.ts",
         "app/features/product-shell/components/ProductShell.vue",
         "app/features/product-shell/config.ts",
         "app/features/product-shell/index.ts",
@@ -206,5 +210,5 @@
       ]
     }
   ],
-  "totalFiles": 157
+  "totalFiles": 161
 }

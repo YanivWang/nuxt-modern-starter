@@ -21,6 +21,38 @@ test.describe('authentication', () => {
     await resetStub(request)
   })
 
+  test('preserves a deep link through registration and persists a nickname independently of credentials', async ({
+    page
+  }) => {
+    const target = '/account?tab=profile#name'
+    await page.goto(target)
+    const switchForm = () => page.locator('.auth-card__footer a').click()
+    await switchForm()
+    await switchForm()
+    await switchForm()
+    const username = page.locator('input[autocomplete="username"]')
+    await username.fill('newuser')
+    for (const field of await page.locator('input[autocomplete="new-password"]').all())
+      await field.fill(CREDENTIALS.password)
+    const submit = () => page.locator('form button[type="submit"]').click()
+    await submit()
+    await expect(page).toHaveURL(/\/sign-in\?/)
+    await expect(username).toHaveValue('newuser')
+    await page.locator('input[autocomplete="current-password"]').fill(CREDENTIALS.password)
+    await submit()
+    await expect(page).toHaveURL(APP_ORIGIN + target)
+    await page.getByTestId('edit').click()
+    await page.locator('.account-settings input').fill('  Nora  ')
+    await page.getByTestId('save').click()
+    await expect(page.locator('.account-settings')).toContainText('Nora')
+    await page.reload()
+    await expect(page.locator('.account-settings')).toContainText('Nora')
+    await page.locator('.account-settings__logout').click()
+    await expect(page).toHaveURL(APP_ORIGIN + '/')
+    await signIn(page, '/sign-in?redirect=/account')
+    await expect(page.locator('.account-settings')).toContainText('Alice')
+    await expect(page.locator('.account-settings')).not.toContainText('Nora')
+  })
   test('sends an anonymous visitor from a protected route to sign-in with a redirect back', async ({
     page
   }) => {

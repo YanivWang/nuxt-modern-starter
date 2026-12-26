@@ -1,6 +1,6 @@
 {
   "findCommand": "find app server config docker scripts nuxt.config.ts vitest.config.ts playwright.config.ts -type f \\( -name \"*.ts\" -o -name \"*.vue\" -o -name \"*.js\" -o -name \"*.mjs\" -o -name \"*.scss\" -o -name \"*.yaml\" -o -name \"*.conf\" \\) 2>/dev/null | sort",
-  "sourceFileCount": 157,
+  "sourceFileCount": 161,
   "docFileCount": 34,
   "sourceFiles": [
     {
@@ -279,21 +279,21 @@
     {
       "path": "app/features/account-shell/components/AccountShell.vue",
       "type": "vue",
-      "module": "feature-account",
+      "module": "feature-account-shell",
       "batch": 6,
       "hasHeaderComment": true
     },
     {
       "path": "app/features/account-shell/config.ts",
       "type": "ts",
-      "module": "feature-account",
+      "module": "feature-account-shell",
       "batch": 6,
       "hasHeaderComment": true
     },
     {
       "path": "app/features/account-shell/index.ts",
       "type": "ts",
-      "module": "feature-account",
+      "module": "feature-account-shell",
       "batch": 6,
       "hasHeaderComment": true
     },
@@ -308,6 +308,34 @@
       "path": "app/features/account/index.ts",
       "type": "ts",
       "module": "feature-account",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/auth/components/SignInView.vue",
+      "type": "vue",
+      "module": "feature-auth",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/auth/components/SignUpView.vue",
+      "type": "vue",
+      "module": "feature-auth",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/auth/composables/useLoginRedirect.ts",
+      "type": "ts",
+      "module": "feature-auth",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/auth/index.ts",
+      "type": "ts",
+      "module": "feature-auth",
       "batch": 6,
       "hasHeaderComment": true
     },

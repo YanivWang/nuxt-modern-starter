@@ -1,6 +1,6 @@
 <!--
   【文件职责】
-    账户设置页 UI：展示 authStore 用户信息与 fetchProfileApi 扩展字段，提供退出按钮。
+    账户设置页 UI：仅展示账号、头像和可编辑昵称，提供退出按钮。
     handleLogout 经 useSignOut 先本地退出并回到首页。
 
   【架构位置】
@@ -20,14 +20,18 @@
     退出时由 useSignOut 统一处理远端失败提示和安全跳转。
 -->
 <script setup lang="ts">
-import { fetchProfileApi } from '~/api/auth'
+import { fetchProfileApi, updateProfileApi } from '~/api/auth'
+import type { UserProfile } from '~/types/user-profile'
 import { useAuthSession } from '~/utils/auth-session'
 
 const { authStore } = useAuth()
 const handleLogout = useSignOut()
 // 令牌读自会话模块；authStore 只提供 user 展示数据
 const session = useAuthSession()
-const { signal } = session.generation.value
+const owner = useSessionTask()
+const { signal } = owner
+let revision = 0
+let confirmed: UserProfile | null = null
 const { avatarUrl, initials } = useUserAvatar()
 
 const {
@@ -40,12 +44,50 @@ const {
     return null
   }
 
+  const readRevision = revision
   const response = await fetchProfileApi(session.accessToken.value)
-  session.assertCurrent(signal)
-  return response.data.profile
+  owner.check()
+  if (readRevision !== revision) return confirmed
+  confirmed = response.data.profile
+  return confirmed
 })
 
-const profileEntries = computed(() => Object.entries(profile.value || {}))
+const nickname = computed(() => (profile.value ? profile.value.nickname : authStore.user?.nickname))
+const editing = ref(false)
+const saving = ref(false)
+const failed = ref(false)
+const draft = ref('')
+const tooLong = computed(() => draft.value.trim().length > 100)
+const editor = ref<{ focus: () => void }>()
+const trigger = ref<{ focus: () => void }>()
+
+function toggleEdit(open: boolean) {
+  draft.value = nickname.value ?? ''
+  failed.value = false
+  editing.value = open
+  nextTick(() => (open ? editor : trigger).value?.focus?.())
+}
+
+async function save() {
+  const token = session.accessToken.value
+  if (!token || !owner.current() || !editing.value || saving.value || tooLong.value) return
+  saving.value = true
+  failed.value = false
+  try {
+    const { data } = await updateProfileApi(token, { nickname: draft.value.trim() || null })
+    owner.check()
+    if (!data.profile || !authStore.user) throw new Error('Missing profile')
+    revision++
+    confirmed = data.profile
+    profile.value = confirmed
+    authStore.user.nickname = confirmed.nickname
+    toggleEdit(false)
+  } catch {
+    if (owner.current()) failed.value = true
+  } finally {
+    saving.value = false
+  }
+}
 </script>
 
 <template>
@@ -92,11 +134,49 @@ const profileEntries = computed(() => Object.entries(profile.value || {}))
           </div>
           <div
             class="account-settings__value app-data-row__value"
-            :class="{ 'app-data-row__value--empty': !authStore.user?.nickname }"
+            :class="{ 'app-data-row__value--empty': !nickname && !editing }"
           >
-            {{ authStore.user?.nickname || '-' }}
+            <template v-if="editing">
+              <a-input
+                ref="editor"
+                v-model:value="draft"
+                :aria-label="$t('auth.account.nickname')"
+                :disabled="saving"
+                @press-enter="save"
+                @keydown.esc="toggleEdit(false)"
+              />
+              <a-alert
+                v-if="tooLong || failed"
+                role="alert"
+                type="error"
+                :message="tooLong ? $t('auth.account.tooLong') : $t('common.error')"
+              />
+            </template>
+            <template v-else>{{ nickname || '-' }}</template>
           </div>
-          <div class="account-settings__action app-data-row__action" aria-hidden="true" />
+          <div class="account-settings__action app-data-row__action">
+            <a-space v-if="editing" wrap>
+              <a-button
+                type="primary"
+                data-testid="save"
+                :loading="saving"
+                :disabled="tooLong"
+                @click="save"
+                >{{ $t('auth.account.save') }}</a-button
+              >
+              <a-button data-testid="cancel" :disabled="saving" @click="toggleEdit(false)">{{
+                $t('auth.account.cancel')
+              }}</a-button>
+            </a-space>
+            <a-button
+              v-else
+              ref="trigger"
+              data-testid="edit"
+              :disabled="!!error"
+              @click="toggleEdit(true)"
+              >{{ $t('auth.account.edit') }}</a-button
+            >
+          </div>
         </div>
 
         <div class="account-settings__row app-data-row">
@@ -105,28 +185,6 @@ const profileEntries = computed(() => Object.entries(profile.value || {}))
           </div>
           <div class="account-settings__value app-data-row__value app-data-row__value--strong">
             {{ authStore.user?.username }}
-          </div>
-          <div class="account-settings__action app-data-row__action" aria-hidden="true" />
-        </div>
-
-        <template v-if="profileEntries.length">
-          <div
-            v-for="[key, value] in profileEntries"
-            :key="key"
-            class="account-settings__row app-data-row"
-          >
-            <div class="account-settings__label app-data-row__label">{{ key }}</div>
-            <div class="account-settings__value app-data-row__value">{{ value ?? '-' }}</div>
-            <div class="account-settings__action app-data-row__action" aria-hidden="true" />
-          </div>
-        </template>
-
-        <div v-else-if="!pending" class="account-settings__row app-data-row">
-          <div class="account-settings__label app-data-row__label">
-            {{ $t('auth.account.profileTitle') }}
-          </div>
-          <div class="account-settings__value app-data-row__value app-data-row__value--muted">
-            {{ $t('auth.account.emptyProfile') }}
           </div>
           <div class="account-settings__action app-data-row__action" aria-hidden="true" />
         </div>

@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 /*
   【文件职责】
-    组件测试：AccountPage 的资料渲染、扩展字段展开与退出登录跳转分工。
+    组件测试：AccountPage 的资料渲染、扩展字段隔离与退出登录跳转分工。
 
   【架构位置】
     tests/component — mountSuspended 真实挂载，需 Nuxt 运行时。
@@ -24,10 +24,12 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { resetComponentTestState, signInTestUser } from './support'
 
 const fetchProfileApi = vi.fn()
+const updateProfileApi = vi.fn()
 const logoutApi = vi.fn()
 
 vi.mock('~/api/auth', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../app/api/auth')>()),
+  updateProfileApi: (...args: unknown[]) => updateProfileApi(...args),
   fetchProfileApi: (...args: unknown[]) => fetchProfileApi(...args),
   logoutApi: (...args: unknown[]) => logoutApi(...args)
 }))
@@ -60,16 +62,59 @@ describe('AccountPage', () => {
     expect(wrapper.find('.app-avatar-fallback img').exists()).toBe(false)
   })
 
-  it('expands extended profile fields returned by the API', async () => {
+  it('hides extended profile fields returned by the API', async () => {
     signInTestUser()
     fetchProfileApi.mockResolvedValue({ data: { profile: { company: 'Acme', plan: 'growth' } } })
     const wrapper = await mountSuspended(await importAccountPage())
 
     expect(fetchProfileApi).toHaveBeenCalledWith('access')
-    expect(wrapper.text()).toContain('Acme')
-    expect(wrapper.text()).toContain('growth')
+    expect(wrapper.text()).not.toContain('Acme')
+    expect(wrapper.text()).not.toContain('growth')
   })
 
+  it('cancels edits, checks length, retries manually and applies only the confirmed nickname', async () => {
+    const store = signInTestUser({ nickname: 'Original' })
+    const w = await mountSuspended(await importAccountPage())
+    const click = (id: string) => w.get('[data-testid="' + id + '"]').trigger('click')
+    await click('edit')
+    await w.get('input').setValue('discard')
+    await click('cancel')
+    await click('edit')
+    expect((w.get('input').element as HTMLInputElement).value).toBe('Original')
+    await w.get('input').setValue('x'.repeat(101))
+    await click('save')
+    expect(updateProfileApi).not.toHaveBeenCalled()
+    updateProfileApi
+      .mockRejectedValueOnce(new Error('failed'))
+      .mockResolvedValueOnce({ data: { profile: { nickname: 'confirmed' } } })
+    const limit = 'x'.repeat(100)
+    await w.get('input').setValue(' ' + limit + ' ')
+    await click('save')
+    await vi.waitFor(() => expect(w.find('[role=alert]').exists()).toBe(true))
+    expect((w.get('input').element as HTMLInputElement).value.trim()).toBe(limit)
+    expect(updateProfileApi).toHaveBeenCalledWith('access', { nickname: limit })
+    await click('save')
+    await vi.waitFor(() => expect(store.user?.nickname).toBe('confirmed'))
+    expect(store.user?.username).toBe('alice')
+    expect(w.text()).toContain('confirmed')
+    await click('edit')
+    await w.get('input').setValue('   ')
+    let finish!: () => void
+    updateProfileApi.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finish = () => resolve({ data: { profile: { nickname: null } } })
+      })
+    )
+    await click('save')
+    await click('save')
+    expect(updateProfileApi).toHaveBeenCalledTimes(3)
+    expect(updateProfileApi).toHaveBeenLastCalledWith('access', { nickname: null })
+    store.setTokens({ code: 200, message: 'ok', data: { accessToken: 'bob', refreshToken: 'new' } })
+    store.user = { id: 2, username: 'bob', nickname: 'Bob', roles: [], permissions: [] }
+    finish()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(store.user.nickname).toBe('Bob')
+  })
   it('clears the session and navigates home on logout', async () => {
     const authStore = signInTestUser()
     const wrapper = await mountSuspended(await importAccountPage())

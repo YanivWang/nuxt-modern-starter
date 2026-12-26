@@ -32,9 +32,11 @@
       "lead": "หน้านี้ถูกป้องกันด้วย named auth middleware และแสดงโปรไฟล์ผู้ใช้ปัจจุบัน",
       "avatar": "รูปโปรไฟล์",
       "sessionTitle": "เซสชัน",
-      "profileTitle": "โปรไฟล์เพิ่มเติม",
       "nickname": "ชื่อเล่น",
-      "emptyProfile": "ยังไม่มีโปรไฟล์เพิ่มเติม"
+      "edit": "แก้ไข",
+      "save": "บันทึก",
+      "cancel": "ยกเลิก",
+      "tooLong": "ไม่เกิน 100 ตัวอักษร"
     },
     "validation": {
       "usernameRequired": "กรุณากรอกชื่อผู้ใช้",

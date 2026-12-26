@@ -60,6 +60,7 @@ const CASES: StubCase[] = [
   { contract: 'POST /logout', path: '/logout', body: { refreshToken: REFRESH_TOKEN } },
   { contract: 'GET /me', path: '/me' },
   { contract: 'GET /me/profile', path: '/me/profile' },
+  { contract: 'PATCH /me/profile', path: '/me/profile', body: { nickname: 'Alice Smith' } },
   { contract: 'GET /projects', path: '/projects' },
   { contract: 'POST /projects', path: '/projects', body: { title: '契约项目' } },
   { contract: 'GET /projects/{projectId}', path: '/projects/project_1' },
@@ -127,6 +128,31 @@ describe('E2E stub API contract', () => {
     expect(uncovered, '这些桩路由没有契约用例，它们的响应从未被校验过').toEqual([])
   })
 
+  it('validates nickname requests, persisted identity and error envelopes', async () => {
+    const schema =
+      spec.paths[API_PREFIX + '/me/profile']!.patch!.requestBody!.content!['application/json']!
+        .schema
+    const valid = ajv.compile(schema)
+    const headers = { authorization: 'Bearer ' + ACCESS_TOKEN, 'content-type': 'application/json' }
+    for (const nickname of ['x'.repeat(100), null, 'x'.repeat(101)]) {
+      const body = { nickname }
+      const ok = nickname === null || nickname.length <= 100
+      expect(valid(body)).toBe(ok)
+      const res = await fetch(baseUrl + '/me/profile', {
+        method: 'PATCH',
+        headers,
+        body: JSON.stringify(body)
+      })
+      expect(res.status).toBe(ok ? 200 : 400)
+      const validate = ok
+        ? validatorFor('PATCH /me/profile')
+        : ajv.getSchema('contract#/components/schemas/ErrorBody')!
+      expect(validate(await res.json())).toBe(true)
+      const me = await (await fetch(baseUrl + '/me', { headers })).json()
+      expect(me.data.user.nickname).toBe(ok ? nickname : null)
+      expect(me.data.user.username).toBe('alice')
+    }
+  })
   it.each(CASES.map((item) => [item.contract, item] as const))(
     'serves %s exactly as the contract describes',
     async (contract, testCase) => {

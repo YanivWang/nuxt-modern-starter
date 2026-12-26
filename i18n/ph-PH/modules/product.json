@@ -32,9 +32,11 @@
       "lead": "Protektado ng named auth middleware ang page na ito at ipinapakita ang kasalukuyang user profile.",
       "avatar": "Profile photo",
       "sessionTitle": "Session",
-      "profileTitle": "Extended profile",
       "nickname": "Nickname",
-      "emptyProfile": "Wala pang extended profile"
+      "edit": "I-edit",
+      "save": "I-save",
+      "cancel": "Kanselahin",
+      "tooLong": "Hanggang 100 character"
     },
     "validation": {
       "usernameRequired": "Maglagay ng username",

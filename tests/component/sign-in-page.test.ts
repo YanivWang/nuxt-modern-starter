@@ -88,6 +88,13 @@ describe('sign-in page', () => {
     expect(push).toHaveBeenCalledWith('/workspace/templates')
   })
 
+  it.each(['/bad/missing', '/en/sign-up', '/sign-in', '/%252fhost', '/account/../sign-up'])(
+    'rejects %s',
+    async (target) => {
+      const { push } = await submit('/sign-in?redirect=' + encodeURIComponent(target))
+      await vi.waitFor(() => expect(push).toHaveBeenCalledWith('/workspace'))
+    }
+  )
   it('refuses an off-site redirect and falls back to the workspace', async () => {
     const { push } = await submit('/sign-in?redirect=https://evil.example.com/steal')
     await vi.waitFor(() => expect(push).toHaveBeenCalled())

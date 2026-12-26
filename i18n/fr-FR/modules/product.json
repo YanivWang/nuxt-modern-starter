@@ -32,9 +32,11 @@
       "lead": "Cette page est protégée par le middleware auth nommé et affiche le profil utilisateur actuel.",
       "avatar": "Photo de profil",
       "sessionTitle": "Session",
-      "profileTitle": "Profil étendu",
       "nickname": "Surnom",
-      "emptyProfile": "Pas encore de profil étendu"
+      "edit": "Modifier",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "tooLong": "100 caractères maximum"
     },
     "validation": {
       "usernameRequired": "Veuillez saisir un nom d'utilisateur",

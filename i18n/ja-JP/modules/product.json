@@ -32,9 +32,11 @@
       "lead": "このページは named auth ミドルウェアで保護され、現在のユーザープロフィールを表示します。",
       "avatar": "プロフィール写真",
       "sessionTitle": "セッション",
-      "profileTitle": "拡張プロフィール",
       "nickname": "ニックネーム",
-      "emptyProfile": "拡張プロフィールはまだありません"
+      "edit": "編集",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "tooLong": "100文字以内で入力してください"
     },
     "validation": {
       "usernameRequired": "ユーザー名を入力してください",

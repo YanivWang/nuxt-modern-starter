@@ -32,9 +32,11 @@
       "lead": "此页面通过命名 auth 中间件保护，展示当前登录用户和扩展资料。",
       "avatar": "头像",
       "sessionTitle": "登录态",
-      "profileTitle": "扩展资料",
       "nickname": "昵称",
-      "emptyProfile": "暂无扩展资料"
+      "edit": "编辑",
+      "save": "保存",
+      "cancel": "取消",
+      "tooLong": "昵称最多 100 个字符"
     },
     "validation": {
       "usernameRequired": "请输入用户名",

@@ -57,9 +57,9 @@ const VALID_USER = { username: 'alice', password: 'correct-horse' }
  * 真实后端的 /login 与 /refresh 一定带这两个有效期字段（秒）。
  * 桩少返回它们，前端就会在一份现实中不存在的响应上被验证。
  */
-const tokenPair = () => ({
-  accessToken: ACCESS_TOKEN,
-  refreshToken: REFRESH_TOKEN,
+const tokenPair = (id = 1) => ({
+  accessToken: id === 1 ? ACCESS_TOKEN : ACCESS_TOKEN + '-' + id,
+  refreshToken: id === 1 ? REFRESH_TOKEN : REFRESH_TOKEN + '-' + id,
   accessTokenExpiresIn: 900,
   refreshTokenExpiresIn: 2_592_000
 })
@@ -186,7 +186,11 @@ const readBody = (req) =>
     })
   })
 
-const isAuthorized = (req) => req.headers.authorization === `Bearer ${ACCESS_TOKEN}`
+const seedAccounts = () => [{ ...VALID_USER, profile: { ...userProfile }, ...tokenPair() }]
+let accounts = seedAccounts()
+const accountFor = (req) =>
+  accounts.find((a) => req.headers.authorization === 'Bearer ' + a.accessToken)
+const isAuthorized = (req) => Boolean(accountFor(req))
 
 /**
  * 新闻桩数据。
@@ -296,18 +300,33 @@ const routes = [
     handle: async (req, res) => {
       const body = await readBody(req)
 
-      if (body.username !== VALID_USER.username || body.password !== VALID_USER.password) {
+      const account = accounts.find(
+        (a) => a.username === body.username && a.password === body.password
+      )
+      if (!account) {
         return send(res, 200, envelope(null, 401, 'Invalid username or password'))
       }
 
-      send(res, 200, envelope(tokenPair()))
+      send(res, 200, envelope(tokenPair(account.profile.id)))
     }
   },
   {
     contract: 'POST /register',
     method: 'POST',
     match: (p) => p === '/register',
-    handle: (_req, res) => send(res, 200, envelope(null))
+    handle: async (req, res) => {
+      const { username, password } = await readBody(req)
+      if (!accounts.some((a) => a.username === username)) {
+        const id = accounts.length + 1
+        accounts.push({
+          username,
+          password,
+          profile: { ...userProfile, id, userId: id, nickname: null, company: null },
+          ...tokenPair(id)
+        })
+      }
+      send(res, 200, envelope(null))
+    }
   },
   {
     contract: 'POST /refresh',
@@ -316,11 +335,12 @@ const routes = [
     handle: async (req, res) => {
       const body = await readBody(req)
 
-      if (body.refreshToken !== REFRESH_TOKEN) {
+      const account = accounts.find((a) => a.refreshToken === body.refreshToken)
+      if (!account) {
         return send(res, 200, envelope(null, 401, 'Unauthorized'))
       }
 
-      send(res, 200, envelope(tokenPair()))
+      send(res, 200, envelope(tokenPair(account.profile.id)))
     }
   },
   {
@@ -342,9 +362,9 @@ const routes = [
             // 桩若发出它们，等于在一份现实中不存在的响应上验证角色链路。
             envelope({
               user: {
-                id: 1,
-                username: VALID_USER.username,
-                nickname: 'Alice',
+                id: accountFor(req).profile.id,
+                username: accountFor(req).username,
+                nickname: accountFor(req).profile.nickname,
                 avatar: null
               }
             })
@@ -352,11 +372,33 @@ const routes = [
         : unauthorized(res)
   },
   {
+    contract: 'PATCH /me/profile',
+    method: 'PATCH',
+    match: (p) => p === '/me/profile',
+    handle: async (req, res) => {
+      const account = accountFor(req)
+      if (!account) return unauthorized(res)
+      const body = await readBody(req)
+      if (
+        !body ||
+        Object.keys(body).length !== 1 ||
+        (body.nickname !== null &&
+          (typeof body.nickname !== 'string' || body.nickname.trim().length > 100))
+      ) {
+        return send(res, 400, envelope(null, 400, 'Invalid nickname'))
+      }
+      account.profile.nickname = body.nickname?.trim() || null
+      send(res, 200, envelope({ profile: account.profile }))
+    }
+  },
+  {
     contract: 'GET /me/profile',
     method: 'GET',
     match: (p) => p === '/me/profile',
     handle: (req, res) =>
-      isAuthorized(req) ? send(res, 200, envelope({ profile: userProfile })) : unauthorized(res)
+      isAuthorized(req)
+        ? send(res, 200, envelope({ profile: accountFor(req).profile }))
+        : unauthorized(res)
   },
   {
     contract: 'GET /projects',
@@ -571,6 +613,7 @@ export const stubRoutes = routes
 /** 重置进程内内存状态；POST /__reset 与单测共用同一份逻辑。 */
 export const resetStubState = (projectCount = 1) => {
   state = seed(projectCount)
+  accounts = seedAccounts()
 }
 
 /**
