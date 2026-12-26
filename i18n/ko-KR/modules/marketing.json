@@ -1,61 +1,7 @@
 {
   "home": {
-    "title": "공개 웹사이트를 위한 모던 Nuxt 스타터",
-    "lead": "Nuxt Modern Starter는 마케팅 페이지, 인증 흐름, 다국어 콘텐츠, SEO 라우트, Docker/Nginx 배포 기본값을 하나의 깔끔한 기반으로 제공합니다. SaaS 웹사이트, 제품 프론트엔드, 콘텐츠 허브를 빠르게 시작하고 성장에 맞춰 콘텐츠와 백엔드 연동을 교체하세요.",
-    "primaryCta": "구축 시작",
-    "secondaryCta": "요금 예시 보기",
-    "stats": {
-      "pages": {
-        "value": "12+",
-        "label": "재사용 가능한 페이지 및 콘텐츠 라우트"
-      },
-      "modules": {
-        "value": "6",
-        "label": "포함된 핵심 엔지니어링 모듈"
-      },
-      "deploy": {
-        "value": "4",
-        "label": "라우트별 하이브리드 렌더링 전략"
-      }
-    },
-    "featuresTitle": "공개 사이트에 필요한 구성 요소를 이미 정리",
-    "featuresLead": "Nuxt SaaS Template 정보 계층을 참고해, 히어로 이후도 제품 수준의 기능 카드로 이어집니다.",
-    "features": {
-      "design": {
-        "title": "통합 디자인 시스템",
-        "description": "Ant Design Vue와 로컬 테마 토큰으로 색상 모드, 모서리, 그림자, 간격을 일관되게 유지."
-      },
-      "i18n": {
-        "title": "로컬라이즈드 라우팅",
-        "description": "언어 접두사, 전환, 로컬라이즈드 링크를 마케팅 및 콘텐츠 페이지에 바로 사용."
-      },
-      "seo": {
-        "title": "SEO 친화적 페이지",
-        "description": "홈, 요금, 도움말, 기사 페이지에 공개 인덱싱용 확장 가능 SEO 진입점."
-      },
-      "auth": {
-        "title": "계정 흐름",
-        "description": "로그인, 회원가입, 계정 페이지가 기본 상태에 연결되어 실제 백엔드 연동 준비 완료."
-      },
-      "content": {
-        "title": "콘텐츠 허브",
-        "description": "FAQ는 typed 로컬 config, 뉴스와 요금은 Public API. 이후 CMS 또는 백엔드로 이전 가능."
-      },
-      "deploy": {
-        "title": "프로덕션 배포",
-        "description": "Docker, Nginx, SWR routeRules, 보안 헤더가 스타터에 포함."
-      }
-    },
-    "workflow": {
-      "title": "스타터에서 런칭까지 더 짧은 경로",
-      "lead": "가벼움을 유지하면서 SaaS 프론트엔드에 필요한 기능, 전환, 콘텐츠 구조를 보완합니다.",
-      "steps": {
-        "routes": "먼저 홈, 요금, 도움말, 뉴스 페이지로 공개 정보를 구성.",
-        "content": "다음으로 i18n 문구와 콘텐츠 소스 교체(요금/뉴스는 API 사용, CMS 이전 가능).",
-        "auth": "준비되면 백엔드 계정 시스템을 연결해 세션, 역할, 제품 앱을 연동."
-      }
-    },
-    "ctaTitle": "이 Nuxt 기반으로 더 빠르게 완성도 높은 제품 프론트엔드를 출시하세요."
+    "title": "환영합니다",
+    "lead": "로그인하거나 계정을 만들어 작업 공간을 여세요."
   },
   "about": {
     "title": "공개 사이트와 경량 SaaS 프론트엔드를 위해",
@@ -75,7 +21,7 @@
     "story": {
       "title": "프로젝트 배경",
       "paragraphs": {
-        "origin": "SaaS 웹사이트와 제품 프론트엔드에서 반복되던 요구—마케팅 홈, 요금, 도움말, 뉴스, 로그인/회원가입, 로그인 후 워크스페이스 및 에디터 예시—에서 출발했습니다.",
+        "origin": "로그인하거나 계정을 만들어 작업 공간을 여세요.",
         "practice": "기본 locale은 중국어, 영어는 /en. 공개 페이지는 SSR/prerender/SWR 혼합, 제품 라우트는 언어 중립 URL과 CSR.",
         "next": "Nuxt 공개 사이트 템플릿을 검토 중이라면 README 빠른 시작 후 문구, 콘텐츠, 백엔드 연동을 교체하세요."
       }
@@ -97,7 +43,7 @@
     "resources": {
       "title": "추천 자료",
       "architecture": "docs/architecture.md — 디렉터리 책임, 렌더링 전략, 기능 모듈, 런타임 흐름",
-      "usage": "docs/usage.md — 페이지, 요청, SEO, 언어, 워크스페이스/에디터/계정, 인증",
+      "usage": "계정 설정",
       "conventions": "docs/conventions.md — 설정 경계, 요청 계층, 코딩 규약",
       "deployment": "docs/deployment.md — 로컬, Docker, Nginx 배포 검증"
     }

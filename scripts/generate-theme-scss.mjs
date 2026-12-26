@@ -63,10 +63,7 @@ const cssVarMap = {
   colorDangerSubtle: '--app-color-danger-subtle',
   colorInfo: '--app-color-info',
   colorAvatarFallback: '--app-color-avatar-fallback',
-  colorAvatarFallbackText: '--app-color-avatar-fallback-text',
-  colorProjectAccentViolet: '--app-project-accent-violet',
-  colorProjectAccentCyan: '--app-project-accent-cyan',
-  colorProjectAccentRose: '--app-project-accent-rose'
+  colorAvatarFallbackText: '--app-color-avatar-fallback-text'
 }
 
 const light = colorPalettes.light
@@ -141,9 +138,6 @@ $color-avatar-fallback: ${light.colorAvatarFallback};
 $color-avatar-fallback-text: ${light.colorAvatarFallbackText};
 
 // Project accents
-$project-accent-violet: ${light.colorProjectAccentViolet};
-$project-accent-cyan: ${light.colorProjectAccentCyan};
-$project-accent-rose: ${light.colorProjectAccentRose};
 
 // Layout
 $container-max: ${layoutTokens.containerMax};

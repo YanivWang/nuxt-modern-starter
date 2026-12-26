@@ -1,6 +1,6 @@
 # Nuxt Modern Starter
 
-Nuxt Modern Starter is a general-purpose SaaS frontend foundation. Built on Nuxt 4, it provides a public website, SEO, i18n, sign-in/sign-up, user workspace, project management, account center, editor workflow, request layer, theme system, and deployment samples. It is not tied to one business domain, and can be extended into AI apps, content tools, productivity products, creator tools, or lightweight business systems.
+Nuxt Modern Starter is a Nuxt 4 foundation for multilingual SaaS applications. Its default journey covers registration, sign-in, a welcome workspace, profile editing and sign-out.
 
 ## Quick Start
 
@@ -10,23 +10,22 @@ pnpm install
 pnpm dev
 ```
 
-When pairing with `nuxt-modern-starter-api`, start the backend Docker stack from that repo first (commonly `pnpm docker:dev` there; this frontend uses `pnpm docker:up:dev` for its own Compose stack) and keep `.env.dev` pointed at `http://localhost:2027/api/v1`. Adapter paths such as `/projects` are relative to that base URL, which already includes the `/api/v1` prefix. The backend no longer serves the unversioned `/api` alias — pointing the base URL at it returns 404.
+Start the matching API for interactive development. The base uses seven endpoints for registration, login, refresh, logout, user identity and profile reads and writes. See [the setup guide](docs/usage.md) before cloning.
 
 The quick-start target is `pnpm install && pnpm dev`: a new project should be able to run locally within 30 minutes after cloning, excluding full quality gates and Docker/Nginx validation.
 
 ## Verified Versions
 
-| Tool                  | Version |
-| --------------------- | ------- |
-| Node                  | 22.22.3 |
-| pnpm                  | 11.25.0 |
-| Nuxt                  | 4.4.8   |
-| vue-i18n              | 11.4.6  |
-| @pinia/nuxt           | 0.11.3  |
-| ant-design-vue        | 4.2.6   |
-| @ant-design-vue/nuxt  | 1.4.6   |
-| @yanivjs/yaniv-editor | 0.5.5   |
-| Vitest                | 4.1.11  |
+| Tool                 | Version |
+| -------------------- | ------- |
+| Node                 | 22.22.3 |
+| pnpm                 | 11.25.0 |
+| Nuxt                 | 4.4.8   |
+| vue-i18n             | 11.4.6  |
+| @pinia/nuxt          | 0.11.3  |
+| ant-design-vue       | 4.2.6   |
+| @ant-design-vue/nuxt | 1.4.6   |
+| Vitest               | 4.1.11  |
 
 When upgrading dependencies, update this section and run at least:
 
@@ -43,19 +42,17 @@ pnpm build
 - Nuxt 4, TypeScript, pnpm, Pinia, Ant Design Vue, SCSS, and `vue-i18n`.
 - 15 built-in locales: the default language (`zh-CN`) has no URL prefix, other locales use their own prefix (`/en`, `/kr`, `/zh-hk`, …) from `SITE_LOCALE_PREFIX_MAP`.
 - Shared `useLocalePath`, `usePageSeo`, `useTheme`, and scenario-specific API clients.
-- Hybrid rendering: default SSR for unconfigured public routes, prerender for selected marketing routes, SWR for news, and CSR for product routes (`/workspace/**`, `/docs/**`, `/account`). Pricing uses default SSR.
+- Prerendered landing pages, client-rendered account and workspace, optional news with SWR.
 - On-demand SWR invalidation: `POST /api/revalidate` with `NUXT_REVALIDATE_SECRET` (webhook from the API after news changes).
-- Separate public SEO routes and logged-in product routes. Product URLs stay language-neutral; `/en/workspace`, `/en/docs/**`, and `/en/account` redirect to canonical paths without a locale prefix.
-- Feature-first product modules under `app/features/*` for workspace, editor, product shell, account shell, templates, and future SaaS workflows.
+- Language-neutral product URLs. A localized workspace link redirects to the canonical path.
+- Feature-level views, shared layout and an empty private dependency allowlist.
 - Opt-in Bearer Token auth module with sign-in, sign-up, logout, user menu, safe redirect handling, and protected-route examples.
 - Cache-safe sessions: tokens live in `app/utils/auth-session.ts` and never enter Pinia state (which is serialized into the SSR payload), auth bootstrap is client-only, and session-dependent UI stays inside `<ClientOnly>`. Prerendered and SWR-cached HTML is therefore identical for every visitor, and `tests/unit/ssr-cache-safety.test.ts` enforces both invariants.
-- Product workspace at `/workspace`: list, create (navigate to `/docs/new`), and delete projects via `nuxt-modern-starter-api` (`GET/POST/PATCH/DELETE /api/v1/projects`). Dashboard prefetches the editor route on idle.
-- Theme templates placeholder at `/workspace/templates` (6 dashed cards + empty state, no API). Templates, AI generation, export, monetization, and domain-specific workflows are optional product extensions, not default requirements for the SaaS foundation.
-- Editor at `/docs/:id` and `/docs/new` (`:id` is the project id or `new`): resolves `documentId`, loads content with `GET /api/v1/documents/:documentId`, autosaves with `PATCH /api/v1/documents/:documentId` (2s debounce, flush on route leave), and updates titles with `PATCH /api/v1/projects/:projectId` through `@yanivjs/yaniv-editor` (PPT editor, `mode: edit`, `preset: full`).
+- Welcome workspace with account access and a slot for downstream content.
 - Product account at `/account`: dedicated account layout, profile payload, and logout (via user menu).
 - Authenticated business responses use the shared `{ code, message, data }` envelope with automatic `code === 200` validation in the HTTP client.
 - The backend OpenAPI contract is vendored at `contracts/openapi.yaml` and checked by `tests/unit/api-contract.test.ts` at two levels. Paths: every environment layer must point at the versioned API prefix, every consumed endpoint must exist in the contract, and the E2E stub must serve the same prefix. Fields: every consumed response must describe a real payload shape, the top-level `data` keys must match the declared set exactly (so a new required backend field cannot be silently dropped), and every field of the frontend domain types must exist in the contract with a matching JSON type. The E2E stub is held to the same contract: `tests/unit/stub-api-contract.test.ts` boots it on an ephemeral port and validates every response against the spec with ajv, so E2E can never pass against a response shape the real backend would not produce. `contracts/SOURCE.json` records the upstream commit and a checksum, and `pnpm contract:check` verifies the checksum even when the backend repo is absent. Error responses are covered too: every consumed endpoint's declared non-2xx statuses must match a registered set exactly, and every authenticated endpoint must declare 401 so the client's refresh-and-retry path has contract backing. Run `pnpm contract:sync` after the backend changes its contract; never edit the vendored copy by hand.
-- Public pages for home, pricing, about, help, news list, news detail, sign-in, sign-up, and 404.
+- Home, sign-in, sign-up and error pages are included. About, help, news and pricing are opt-in at build time.
 - Canonical, hreflang, OG metadata, Twitter Card metadata, noindex handling, Article JSON-LD, and home-page WebPage / Organization JSON-LD opt-ins.
 - Channel attribution persistence, registration body merge, and deferred analytics plugin slot.
 - `BasePicture` renders the home hero product preview with responsive image attributes.
@@ -78,7 +75,7 @@ Source lives in `docs-site/`. Pushing changes under `docs-site/` to `main` trigg
 Repository reference docs (linked from README / help page):
 
 - `docs/architecture.md`: directory responsibilities, rendering strategy, and runtime flow.
-- `docs/usage.md`: adding pages, requests, SEO, languages, themes, workspace/editor, and auth.
+- `docs/usage.md` covers setup, requests, SEO, languages, themes and authentication.
 - `docs/conventions.md`: config boundaries, design tokens (`tokens/` + `patterns/`), request, test, safety, and accessibility conventions.
 - `docs/deployment.md`: local, Docker, Nginx deployment, and full-stack API pairing validation.
 

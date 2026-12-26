@@ -20,6 +20,11 @@ import {
   isAuthorizedRevalidateSecret,
   resetRevalidateRateLimitForTests
 } from '../../server/api/revalidate.post'
+// 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
+vi.mock('../../config/site', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../config/site')>()),
+  OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
+}))
 
 const createCacheStorage = (items: Iterable<string>) => {
   const cacheKeys = new Set(items)
@@ -47,7 +52,7 @@ describe('revalidate helpers', () => {
     expect(isRevalidatablePath('/news/starter-release')).toBe(true)
     expect(isRevalidatablePath('/en/news/starter-release')).toBe(true)
     expect(isRevalidatablePath('/workspace')).toBe(false)
-    expect(isRevalidatablePath('/docs/project_1')).toBe(false)
+    expect(isRevalidatablePath('/account')).toBe(false)
   })
 
   it('expands slug into localized news paths', () => {

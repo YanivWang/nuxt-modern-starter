@@ -17,16 +17,16 @@
 
 ### `runtimeConfig.public` 默认值（`nuxt.config.ts`）
 
-| 键                       | 默认                           | 说明                                                                |
-| ------------------------ | ------------------------------ | ------------------------------------------------------------------- |
-| `appEnv`                 | `development`                  | 与 `siteUrl` 一起决定 auth cookie 是否置 `secure`                   |
-| `apiBase`                | `http://localhost:2027/api/v1` | 已含 `/api/v1` 前缀；adapter 写 `/projects` 而非 `/api/v1/projects` |
-| `siteUrl`                | `http://localhost:3000`        | canonical / sitemap 基础 URL                                        |
-| `googleSiteVerification` | 空                             | 传入 `usePageSeo({ siteVerification })`；空值不输出 meta            |
-| `baiduSiteVerification`  | 空                             | 同上                                                                |
-| `analyticsEnabled`       | `false`                        | 启用第三方脚本需同步放宽 CSP `script-src`                           |
-| `analyticsScriptSrc`     | 空                             | 为空时 analytics 插件静默跳过                                       |
-| `analyticsDeferMs`       | `3000`                         | 无效或非数字时回退 3000                                             |
+| 键                       | 默认                           | 说明                                                                    |
+| ------------------------ | ------------------------------ | ----------------------------------------------------------------------- |
+| `appEnv`                 | `development`                  | 与 `siteUrl` 一起决定 auth cookie 是否置 `secure`                       |
+| `apiBase`                | `http://localhost:2027/api/v1` | 已含 `/api/v1` 前缀；adapter 写 `/me/profile` 而非 `/api/v1/me/profile` |
+| `siteUrl`                | `http://localhost:3000`        | canonical / sitemap 基础 URL                                            |
+| `googleSiteVerification` | 空                             | 传入 `usePageSeo({ siteVerification })`；空值不输出 meta                |
+| `baiduSiteVerification`  | 空                             | 同上                                                                    |
+| `analyticsEnabled`       | `false`                        | 启用第三方脚本需同步放宽 CSP `script-src`                               |
+| `analyticsScriptSrc`     | 空                             | 为空时 analytics 插件静默跳过                                           |
+| `analyticsDeferMs`       | `3000`                         | 无效或非数字时回退 3000                                                 |
 
 `routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`ssr: false`）。
 
@@ -75,10 +75,8 @@ AuthUser / AuthRouteMeta // 类型
 
 ## Feature 常量
 
-| 位置                           | 导出                                             | 说明                      |
-| ------------------------------ | ------------------------------------------------ | ------------------------- |
-| `app/api/workspace-project.ts` | `WORKSPACE_NEW_PROJECT_ID`                       | `'new'`，对应 `/docs/new` |
-| `app/api/workspace-project.ts` | `getWorkspaceDocPath` / `getWorkspaceNewDocPath` | 编辑器链接 helper         |
+| 位置 | 导出 | 说明 |
+| ---- | ---- | ---- |
 
 ## config/cache.ts
 
@@ -144,8 +142,7 @@ Ant Design Vue `theme.token` 映射（`getAntdThemeToken`），从 `theme-palett
 | `tokens.ts`              | `cssVarTokens`、`getCssVar`、`setCssVar`         |
 | `patterns/_page.scss`    | 公开页 `.page-*` 模式类                          |
 | `patterns/_home.scss`    | 营销首页 `.hero`、`.feature-card`、`.workflow-*` |
-| `patterns/_product.scss` | 产品区 `.app-*`、`.workspace-card` 模式类        |
-| `patterns/_editor.scss`  | 编辑器 `.editor-workspace*` 全屏布局             |
+| `patterns/_product.scss` | 产品区 `.app-*` 模式类                           |
 
 详见 [样式体系](/tech-stack/styles)（含完整 token 目录与 pattern 用法）。
 
@@ -155,10 +152,10 @@ UI 级默认（品牌、layout 开关等）。
 
 ## 产品导航 config
 
-| 文件                                   | 内容                                                                       |
-| -------------------------------------- | -------------------------------------------------------------------------- |
-| `app/features/product-shell/config.ts` | `productNavItems`（工作台、主题模板）、`productFooterNavItems`（定价链接） |
-| `app/features/account-shell/config.ts` | `accountNavItems`                                                          |
+| 文件                                   | 内容                                                             |
+| -------------------------------------- | ---------------------------------------------------------------- |
+| `app/features/product-shell/config.ts` | `productNavItems`（工作台）、`productFooterNavItems`（定价链接） |
+| `app/features/account-shell/config.ts` | `accountNavItems`                                                |
 
 ## `server/` — 服务端路由与工具
 

@@ -25,9 +25,9 @@ describe('safe redirect', () => {
   it('accepts same-origin relative paths', () => {
     expect(isSafeRedirectPath('/workspace')).toBe(true)
     expect(isSafeRedirectPath('/account?tab=profile')).toBe(true)
-    expect(isSafeRedirectPath('/docs/project_1')).toBe(true)
-    expect(isSafeRedirectPath('/docs/1?ts=10:30')).toBe(true)
-    expect(isSafeRedirectPath('/docs/1#slide=10:30')).toBe(true)
+    expect(isSafeRedirectPath('/workspace')).toBe(true)
+    expect(isSafeRedirectPath('/account?ts=10:30')).toBe(true)
+    expect(isSafeRedirectPath('/account#tab=10:30')).toBe(true)
   })
 
   it('rejects external and protocol-relative redirects', () => {
@@ -44,7 +44,7 @@ describe('safe redirect', () => {
     expect(isSafeRedirectPath('/\n//evil.com')).toBe(false)
     expect(isSafeRedirectPath('/\r//evil.com')).toBe(false)
     expect(isSafeRedirectPath('/ //evil.com')).toBe(false)
-    expect(isSafeRedirectPath('/docs/\u0000evil')).toBe(false)
+    expect(isSafeRedirectPath('/workspace/\u0000evil')).toBe(false)
   })
 
   it('falls back when redirect is missing or unsafe', () => {

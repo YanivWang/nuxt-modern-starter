@@ -20,7 +20,7 @@
   【渲染 / 数据】
     prerender：PRERENDER_BASE_PATHS × PRERENDER_LOCALES；SWR：SWR_BASE_PATHS × 全部语言，
     每条展开为「路径本身 + 子树」；/pricing 走默认 SSR；
-    CSR（ssr: false）：/workspace/**、/docs/**、/account。
+    CSR（ssr: false）：/workspace、/account。
 
   【边界与注意】
     产品 URL 永不由 localizedPath 加语言前缀；localizedProductPathToCanonical 仅对产品 path 返回 canonical。
@@ -85,8 +85,7 @@ export const pageRules: readonly Rule[] = [
   },
   { path: '/sign-in', ...auth },
   { path: '/sign-up', ...auth },
-  product('/workspace', true),
-  product('/docs', true),
+  product('/workspace'),
   product('/account')
 ]
 export function enabledRules(options: PageOptions = OPTIONAL_PAGES) {
@@ -274,7 +273,7 @@ export const SWR_BASE_PATHS = activeRules.filter((r) => r.render === 'swr').map(
  * renderer handler，请求经 h3 router 派发；而 h3 router 里 '/news/**' 不匹配裸路径
  * '/news'，只写子树会让列表页静默落到未缓存的 '/**' handler。
  * 注意这与 routeRules 自身的 matcher 语义不同 —— 后者能匹配裸路径，
- * 所以 csrRouteRules 的 '/workspace/**' 对 '/workspace' 仍然生效。
+ * 产品路由按声明路径独立匹配。
  * 见 tests/unit/seo-routes.test.ts 的 SWR 规则断言。
  */
 export const swrRouteRules = ACTIVE_LOCALES.flatMap((locale) =>

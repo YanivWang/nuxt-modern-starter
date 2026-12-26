@@ -9,11 +9,8 @@
     "terms": "服務條款",
     "privacy": "私隱政策"
   },
-  "brand": {
-    "tagline": "面向公開網站的現代 Nuxt 基礎骨架"
-  },
   "seo": {
-    "defaultDescription": "面向營銷網站、SEO 頁面與輕量 SaaS 前台的 Nuxt 4 可重用 starter。"
+    "defaultDescription": "登入或註冊帳戶，即可進入工作台並管理個人資料。"
   },
   "common": {
     "switchLanguage": "切換語言",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "工作台",
-    "themeTemplates": "主題模版",
     "pricing": "定價"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "帳戶設定"
-  },
-  "templates": {
-    "empty": "主題模版即將上線，敬請期待。"
   },
   "error": {
     "title": "頁面不存在",

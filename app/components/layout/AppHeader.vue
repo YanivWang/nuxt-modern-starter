@@ -48,7 +48,7 @@
           <NuxtLink
             v-if="authStore.isAuthenticated"
             class="app-header__workspace"
-            :to="localePath('/workspace')"
+            :to="localePath(LOGIN_DESTINATION)"
           >
             <span>{{ $t('auth.header.enterWorkspace') }}</span>
             <ArrowRightOutlined />
@@ -65,6 +65,7 @@
 
 <script setup lang="ts">
 import { ArrowRightOutlined } from '../../utils/antdIcon'
+import { LOGIN_DESTINATION } from '../../../config/site'
 import { NAV_ITEMS } from '../../../config/routes'
 const { localePath } = useLocalePath()
 const { authStore } = useAuth()

@@ -1,61 +1,7 @@
 {
   "home": {
-    "title": "Modern Nuxt starter for public websites",
-    "lead": "Nuxt Modern Starter brings marketing pages, auth flows, multilingual content, SEO routes, and Docker/Nginx deployment defaults into one clean foundation. Use it to launch a SaaS website, product frontend, or content hub, then replace content and backend integrations as your product grows.",
-    "primaryCta": "Start building",
-    "secondaryCta": "View pricing example",
-    "stats": {
-      "pages": {
-        "value": "12+",
-        "label": "Reusable pages and content routes"
-      },
-      "modules": {
-        "value": "6",
-        "label": "Core engineering modules included"
-      },
-      "deploy": {
-        "value": "4",
-        "label": "Hybrid rendering strategies by route"
-      }
-    },
-    "featuresTitle": "The usual public-site building blocks, already organized",
-    "featuresLead": "Inspired by the Nuxt SaaS Template hierarchy, the homepage now gives the hero section a stronger follow-through with product-ready feature cards.",
-    "features": {
-      "design": {
-        "title": "Unified design system",
-        "description": "Built on Ant Design Vue and local theme tokens so color mode, radius, shadows, and spacing stay consistent."
-      },
-      "i18n": {
-        "title": "Localized routing",
-        "description": "Language prefixes, switching, and localized links are ready for marketing pages and content routes."
-      },
-      "seo": {
-        "title": "SEO-friendly pages",
-        "description": "Home, pricing, help, and article pages all have extensible SEO entry points for public indexing."
-      },
-      "auth": {
-        "title": "Account flows",
-        "description": "Login, registration, and account pages are wired to basic state and ready for a real backend."
-      },
-      "content": {
-        "title": "Content hub",
-        "description": "FAQ comes from typed local config; news and pricing load through the public API and can later move to a CMS or backend."
-      },
-      "deploy": {
-        "title": "Production deployment",
-        "description": "Docker, Nginx, SWR route rules, and security headers are already part of the starter."
-      }
-    },
-    "workflow": {
-      "title": "A shorter path from starter to launch",
-      "lead": "It keeps the starter lightweight while adding the capability, conversion, and content structure a SaaS frontend needs.",
-      "steps": {
-        "routes": "Reuse home, pricing, help, and news pages to organize public information first.",
-        "content": "Replace i18n copy and content sources next (pricing/news already use the API and can move to a CMS).",
-        "auth": "Connect your backend account system when you are ready to wire sessions, roles, and the product app."
-      }
-    },
-    "ctaTitle": "Use this Nuxt foundation to launch a polished product frontend faster."
+    "title": "Welcome",
+    "lead": "Sign in or create an account to open your workspace."
   },
   "about": {
     "title": "Built for public sites and lightweight SaaS frontends",
@@ -75,7 +21,7 @@
     "story": {
       "title": "Project background",
       "paragraphs": {
-        "origin": "The starter comes from repeated needs across SaaS websites and product frontends: marketing home, pricing, help, news, sign-in/sign-up, plus logged-in workspace and editor examples.",
+        "origin": "Sign in or create an account to open your workspace.",
         "practice": "It defaults to Chinese as the primary locale with English under /en, mixes SSR/prerender/SWR for public pages, and keeps product routes language-neutral with CSR rendering.",
         "next": "If you are evaluating a Nuxt public-site template, start with the README quick start, then replace copy, content, and backend integrations for your product."
       }
@@ -97,7 +43,7 @@
     "resources": {
       "title": "Recommended reading",
       "architecture": "docs/architecture.md — directory responsibilities, rendering strategy, feature modules, and runtime flow",
-      "usage": "docs/usage.md — pages, requests, SEO, languages, workspace/editor/account flows, and auth",
+      "usage": "Account settings",
       "conventions": "docs/conventions.md — config boundaries, request layering, and coding conventions",
       "deployment": "docs/deployment.md — local, Docker, and Nginx deployment validation"
     }

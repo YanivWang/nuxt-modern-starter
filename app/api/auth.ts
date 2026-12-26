@@ -13,7 +13,7 @@
 
   【依赖关系】
     - 依赖：config/auth.ts、app/api/clients.ts、app/utils/auth-session.ts、app/types/user-profile.ts
-    - 被引用：app/stores/auth.ts、app/api/workspace-project.ts、app/features/editor/api.ts
+    - 被引用：app/stores/auth.ts、账户服务
 
   【渲染 / 数据】
     adapter 相对路径：/login、/register、/refresh、/me 等（base 已含 /api/v1）。

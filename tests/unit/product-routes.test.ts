@@ -18,7 +18,7 @@
   【边界与注意】
     不覆盖 nuxt.config routeRules 集成；修改 csrRouteRules 须同步。
 */
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   canonicalRequestPath,
   newsArchivePath,
@@ -28,17 +28,22 @@ import {
   productRoutePatterns,
   publicLocalizedPaths
 } from '../../config/routes'
+// 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
+vi.mock('../../config/site', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../config/site')>()),
+  OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
+}))
 
 describe('product route boundaries', () => {
   it('keeps authenticated product routes language-neutral', () => {
-    expect(productRoutePatterns).toEqual(['/workspace/**', '/docs/**', '/account'])
-    expect(csrRouteRules).toEqual(['/workspace/**', '/docs/**', '/account'])
+    expect(productRoutePatterns).toEqual(['/workspace', '/account'])
+    expect(csrRouteRules).toEqual(['/workspace', '/account'])
   })
 
   it('normalizes localized product paths to canonical product paths', () => {
     expect(localizedProductPathToCanonical('/en/workspace')).toBe('/workspace')
-    expect(localizedProductPathToCanonical('/en/workspace/templates')).toBe('/workspace/templates')
-    expect(localizedProductPathToCanonical('/en/docs/deck-1')).toBe('/docs/deck-1')
+    expect(localizedProductPathToCanonical('/en/workspace/templates')).toBeNull()
+    expect(localizedProductPathToCanonical('/en/docs/deck-1')).toBeNull()
     expect(localizedProductPathToCanonical('/en/account')).toBe('/account')
     expect(localizedProductPathToCanonical('/workspace')).toBeNull()
     expect(localizedProductPathToCanonical('/en/pricing')).toBeNull()
@@ -71,7 +76,7 @@ describe('canonicalRequestPath', () => {
 
   it('makes localized product URLs language-neutral', () => {
     expect(canonicalRequestPath('/en/workspace')).toBe('/workspace')
-    expect(canonicalRequestPath('/kr/docs/deck-1')).toBe('/docs/deck-1')
+    expect(canonicalRequestPath('/kr/docs/deck-1')).toBeNull()
     expect(canonicalRequestPath('/zh-hk/account')).toBe('/account')
   })
 

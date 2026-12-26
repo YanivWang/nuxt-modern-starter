@@ -6,9 +6,7 @@
       "files": [
         "app/app.config.ts",
         "app/shims.d.ts",
-        "app/types/document.ts",
         "app/types/user-profile.ts",
-        "app/types/workspace-project.ts",
         "config/antd-locale.ts",
         "config/auth.ts",
         "config/cache.ts",
@@ -27,7 +25,6 @@
         "app/api/auth.ts",
         "app/api/clients.ts",
         "app/api/public.ts",
-        "app/api/workspace-project.ts",
         "app/lib/http/client.ts",
         "app/lib/http/error.ts",
         "app/lib/http/headers.ts",
@@ -85,7 +82,6 @@
         "app/error.vue",
         "app/layouts/account.vue",
         "app/layouts/default.vue",
-        "app/layouts/editor.vue",
         "app/layouts/empty.vue",
         "app/layouts/product.vue",
         "app/stores/auth.ts",
@@ -95,36 +91,9 @@
     },
     {
       "id": 5,
-      "name": "pages + feature-workspace + feature-editor",
+      "name": "pages + feature-workspace",
       "files": [
-        "app/features/editor/api.ts",
-        "app/features/editor/components/EditorView.vue",
-        "app/features/editor/components/EditorWorkspace.vue",
-        "app/features/editor/components/EditorWorkspaceHeader.vue",
-        "app/features/editor/composables/editor-content.ts",
-        "app/features/editor/composables/useDraftProject.ts",
-        "app/features/editor/composables/useEditorAutosave.ts",
-        "app/features/editor/composables/useEditorDocument.ts",
-        "app/features/editor/composables/useEditorMediaUpload.ts",
-        "app/features/editor/composables/useEditorPage.ts",
-        "app/features/editor/composables/useEditorTitle.ts",
-        "app/features/editor/composables/useEditorWorkspace.ts",
-        "app/features/editor/editor-appearance.ts",
-        "app/features/editor/index.ts",
-        "app/features/editor/types.ts",
-        "app/features/editor/upload-api.ts",
-        "app/features/editor/upload/compute-file-md5.ts",
-        "app/features/editor/upload/compute-file-md5.worker.ts",
-        "app/features/editor/upload/constants.ts",
-        "app/features/editor/upload/large-upload-persistence.ts",
-        "app/features/editor/upload/resolve-upload-url.ts",
-        "app/features/editor/upload/types.ts",
-        "app/features/editor/upload/useLargeFileUpload.ts",
         "app/features/workspace/components/WorkspaceDashboard.vue",
-        "app/features/workspace/components/WorkspaceProjectCard.vue",
-        "app/features/workspace/composables/useWorkspaceProjects.ts",
-        "app/features/workspace/composables/workspace-project-delete.ts",
-        "app/features/workspace/composables/workspace-project-load-more.ts",
         "app/features/workspace/index.ts",
         "app/pages/[[language]]/[...slug].vue",
         "app/pages/[[language]]/about.vue",
@@ -137,9 +106,7 @@
         "app/pages/[[language]]/sign-in.vue",
         "app/pages/[[language]]/sign-up.vue",
         "app/pages/account.vue",
-        "app/pages/docs/[id].vue",
-        "app/pages/workspace/index.vue",
-        "app/pages/workspace/templates/index.vue"
+        "app/pages/workspace/index.vue"
       ]
     },
     {
@@ -159,6 +126,7 @@
         "app/features/auth/index.ts",
         "app/features/help/components/HelpView.vue",
         "app/features/help/index.ts",
+        "app/features/home/components/GuestActions.vue",
         "app/features/home/components/HomeView.vue",
         "app/features/home/index.ts",
         "app/features/news/components/NewsArchiveView.vue",
@@ -172,9 +140,7 @@
         "app/features/pricing/index.ts",
         "app/features/product-shell/components/ProductShell.vue",
         "app/features/product-shell/config.ts",
-        "app/features/product-shell/index.ts",
-        "app/features/templates/components/ThemeTemplatesPage.vue",
-        "app/features/templates/index.ts"
+        "app/features/product-shell/index.ts"
       ]
     },
     {
@@ -182,7 +148,6 @@
       "name": "server + assets/styles",
       "files": [
         "app/assets/styles/main.scss",
-        "app/assets/styles/patterns/_editor.scss",
         "app/assets/styles/patterns/_home.scss",
         "app/assets/styles/patterns/_page.scss",
         "app/assets/styles/patterns/_product.scss",
@@ -227,5 +192,5 @@
       ]
     }
   ],
-  "totalFiles": 178
+  "totalFiles": 143
 }

@@ -1,8 +1,8 @@
 # Batch 3 Report: middleware + plugins + composables + utils
 
-Generated: 2026-09-05（深度审阅 + doc-claims 证据）
+Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 
-## 已读文件（22/22）
+## 已读文件（23/23）
 
 - app/composables/useAuth.ts
 - app/composables/useCoarsePointer.ts
@@ -23,6 +23,7 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 - app/utils/auth-session.ts
 - app/utils/error-report.ts
 - app/utils/formatDate.ts
+- app/utils/language-preference.ts
 - app/utils/load-script.ts
 - app/utils/navigate-safely.ts
 - app/utils/safe-redirect.ts
@@ -69,6 +70,6 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 
 ## 完成标准
 
-- [x] 已读文件数量 = 22
+- [x] 已读文件数量 = 23
 - [x] doc-claims 关联符号可在源码定位（见上表 evidenceHint）
 - [x] `pnpm docs:sync:check --batch 3`

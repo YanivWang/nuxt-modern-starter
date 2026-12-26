@@ -74,11 +74,8 @@ const batchRules = [
   },
   {
     id: 5,
-    name: 'pages + feature-workspace + feature-editor',
-    match: (p) =>
-      p.startsWith('app/pages/') ||
-      p.startsWith('app/features/workspace/') ||
-      p.startsWith('app/features/editor/')
+    name: 'pages + feature-workspace',
+    match: (p) => p.startsWith('app/pages/') || p.startsWith('app/features/workspace/')
   },
   {
     id: 6,

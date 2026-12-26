@@ -20,7 +20,7 @@
   【渲染 / 数据】
 
   【边界与注意】
-    sitemap 不含 /workspace、/docs/**、/sign-in、/sign-up；与 usePageSeo hreflang 公开页集合一致。
+    sitemap 不含 /workspace、/sign-in、/sign-up；与 usePageSeo hreflang 公开页集合一致。
     siteUrl 来自 runtimeConfig.public.siteUrl，空值 fallback DEFAULT_SITE_URL。
 */
 import type { ApiPagination, ApiResponse } from '../../app/lib/http/types'

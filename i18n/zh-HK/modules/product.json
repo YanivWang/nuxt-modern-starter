@@ -51,40 +51,7 @@
       "registerFailed": "註冊失敗，請稍後重試"
     }
   },
-  "editor": {
-    "autosave": {
-      "saving": "保存中…",
-      "saved": "已自動保存 · {time}",
-      "failed": "自動保存失敗，將繼續重試"
-    },
-    "rename": {
-      "failed": "重命名失敗，請重試"
-    },
-    "upload": {
-      "imageFailed": "圖片上傳失敗",
-      "videoFailed": "視頻上傳失敗",
-      "videoUploading": "視頻上傳中…",
-      "videoSuccess": "視頻上傳成功",
-      "videoTypeInvalid": "僅支持視頻文件"
-    }
-  },
   "workspace": {
-    "title": "管理你的 PPT 作品",
-    "defaultTitle": "未命名作品",
-    "empty": "暫無作品，點擊右上角按鈕創建。",
-    "loadMore": "載入更多",
-    "projectNotFound": "項目不存在或無權訪問",
-    "create": "新建空白 PPT",
-    "edit": "編輯",
-    "delete": "刪除",
-    "deleteCancel": "取消",
-    "deleteConfirm": "確定刪除「{title}」嗎？此操作不可恢復。",
-    "deleteSuccess": "作品已刪除",
-    "projectName": "作品名稱",
-    "backToWorkspace": "返回工作台",
-    "browse": "瀏覽",
-    "share": "分享",
-    "download": "下載",
-    "more": "更多操作"
+    "welcome": "你好，{name}"
   }
 }

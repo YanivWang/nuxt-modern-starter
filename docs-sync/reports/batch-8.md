@@ -1,14 +1,15 @@
 # Batch 8 Report: docker + 构建脚本 + 测试配置 + doc-review
 
-Generated: 2026-09-05（深度审阅 + doc-claims 证据）
+Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 
-## 已读文件（11/11）
+## 已读文件（12/12）
 
 - docker/docker-compose.base.yaml
 - docker/docker-compose.dev.yaml
 - docker/docker-compose.yaml
 - docker/nginx/gateway.docker.conf
 - playwright.config.ts
+- scripts/check-private-registry.mjs
 - scripts/generate-theme-scss.mjs
 - scripts/i18n-manager-lib.mjs
 - scripts/i18n-manager.mjs
@@ -54,6 +55,6 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 
 ## 完成标准
 
-- [x] 已读文件数量 = 11
+- [x] 已读文件数量 = 12
 - [x] doc-claims 关联符号可在源码定位（见上表 evidenceHint）
 - [x] `pnpm docs:sync:check --batch 8`

@@ -1,61 +1,7 @@
 {
   "home": {
-    "title": "面向公開網站的現代 Nuxt 基礎骨架",
-    "lead": "Nuxt Modern Starter 把營銷首頁、登入註冊、多語言內容、SEO 路由和 Docker/Nginx 部署配置整合進同一套清爽起點。無論你是搭建 SaaS 官網、產品前台還是內容型公開站，都可以從這裡快速起步，再按業務逐步替換內容與後端能力。",
-    "primaryCta": "開始搭建",
-    "secondaryCta": "查看價格示例",
-    "stats": {
-      "pages": {
-        "value": "12+",
-        "label": "可重用頁面與內容路由"
-      },
-      "modules": {
-        "value": "6",
-        "label": "開箱即用的核心工程模組"
-      },
-      "deploy": {
-        "value": "4 種",
-        "label": "按路由分層的混合渲染策略"
-      }
-    },
-    "featuresTitle": "把公開網站常見能力一次整理好",
-    "featuresLead": "參考 Nuxt SaaS Template 的資訊層級，用更完整的功能卡片承接首屏，讓頁面從「示例」更像可直接發佈的產品站。",
-    "features": {
-      "design": {
-        "title": "統一設計系統",
-        "description": "基於 Ant Design Vue 和本地主題 token，亮暗色、圓角、陰影和間距可以集中調整。"
-      },
-      "i18n": {
-        "title": "多語言路由",
-        "description": "內置語言前綴、語言切換和本地化連結，營銷頁與內容頁都能重用同一套路由規則。"
-      },
-      "seo": {
-        "title": "SEO 友好頁面",
-        "description": "首頁、價格頁、幫助中心和新聞詳情都有可擴展的 SEO 入口，適合公開索引。"
-      },
-      "auth": {
-        "title": "帳戶流程",
-        "description": "登入、註冊和帳戶頁已經串好基礎狀態，為後續接入真實後端和權限控制留好位置。"
-      },
-      "content": {
-        "title": "內容中心",
-        "description": "FAQ 來自本地 typed config；新聞與定價經 Public API 拉取，後續可統一替換為 CMS 或後台接口。"
-      },
-      "deploy": {
-        "title": "生產部署",
-        "description": "預置 Docker、Nginx、SWR routeRules 和安全響應頭，方便從開發走到上線。"
-      }
-    },
-    "workflow": {
-      "title": "從模板到上線，路徑更短",
-      "lead": "保留 starter 的輕量感，同時補齊 SaaS 官網最需要展示的能力、轉化入口和內容結構。",
-      "steps": {
-        "routes": "先重用首頁、價格頁、幫助中心和新聞中心組織公開資訊。",
-        "content": "再替換 i18n 文案與內容數據（定價/新聞已接 API，可按業務改為 CMS）。",
-        "auth": "最後接入後端帳號體系，把登入態、權限和業務工作台串起來。"
-      }
-    },
-    "ctaTitle": "用這套 Nuxt 基礎骨架，更快搭出一個像樣的產品前台。"
+    "title": "歡迎使用工作台",
+    "lead": "登入或註冊帳戶，即可進入工作台並管理個人資料。"
   },
   "about": {
     "title": "為公開網站與輕量 SaaS 前台而生",
@@ -75,7 +21,7 @@
     "story": {
       "title": "項目背景",
       "paragraphs": {
-        "origin": "項目源於團隊在多個 SaaS 官網與產品前台中反覆搭建的共性需求：營銷首頁、定價、幫助、新聞、登入註冊，以及登入後的工作台與編輯器示例。",
+        "origin": "登入或註冊帳戶，即可進入工作台並管理個人資料。",
         "practice": "starter 預設以中文為主語言、英文掛載 /en 前綴，公開頁支援 SSR / prerender / SWR 組合策略，產品區則保持語言中性 URL 與 CSR 渲染。",
         "next": "如果你正在評估一套 Nuxt 公開網站模板，可以從 README 快速啟動，再按業務替換文案、內容與後端接口。"
       }
@@ -97,7 +43,7 @@
     "resources": {
       "title": "推薦閱讀",
       "architecture": "docs/architecture.md — 目錄職責、渲染策略、特性模組與運行時流程",
-      "usage": "docs/usage.md — 頁面、請求、SEO、語言、工作台/編輯器/帳戶與鑑權擴展",
+      "usage": "帳戶設定",
       "conventions": "docs/conventions.md — 配置邊界、請求分層與編碼約定",
       "deployment": "docs/deployment.md — 本地、Docker 與 Nginx 部署驗證"
     }

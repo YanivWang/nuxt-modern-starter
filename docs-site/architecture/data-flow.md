@@ -22,7 +22,6 @@
 Page / Store / Feature Component
         ↓
   业务适配器（命名函数）
-  ~/api/public.ts | ~/api/auth.ts | ~/api/workspace-project.ts | ~/features/*/api.ts
         ↓
   场景客户端
   createPublicApiClient | createAuthApiClient | createProductApiClient
@@ -76,12 +75,11 @@ export const loginApi = (payload) => sendAuthApiRequest('/login', { method: 'POS
 
 ### Product 客户端
 
-工作台、编辑器 API 统一使用：
+登录后业务 API 统一使用：
 
 ```ts
-// app/api/workspace-project.ts
-export const fetchWorkspaceProjects = () =>
-  createProductApiClient().request('/projects', { method: 'GET' })
+export const fetchProfileApi = () =>
+  createProductApiClient().request('/me/profile', { method: 'GET' })
 ```
 
 ## 401 单飞刷新
@@ -143,28 +141,9 @@ server/utils/revalidate.ts → purgeRouteCaches()
 | `fetchProfileApi`  | GET   | `/me/profile` |
 | `updateProfileApi` | PATCH | `/me/profile` |
 
-### 工作台（`~/api/workspace-project`）
+### 账户资料
 
-| 函数                     | 方法   | 路径            |
-| ------------------------ | ------ | --------------- |
-| `fetchWorkspaceProjects` | GET    | `/projects`     |
-| `fetchWorkspaceProject`  | GET    | `/projects/:id` |
-| `createWorkspaceProject` | POST   | `/projects`     |
-| `updateWorkspaceProject` | PATCH  | `/projects/:id` |
-| `deleteWorkspaceProject` | DELETE | `/projects/:id` |
-
-`createWorkspaceProject` 返回 `{ project, document }`；`WORKSPACE_NEW_PROJECT_ID = 'new'` 用于 `/docs/new` 路由。
-
-### 编辑器（`~/features/editor/api`）
-
-| 函数                  | 方法  | 路径                     |
-| --------------------- | ----- | ------------------------ |
-| `fetchEditorDocument` | GET   | `/documents/:documentId` |
-| `saveEditorDocument`  | PATCH | `/documents/:documentId` |
-
-::: info
-`NUXT_PUBLIC_API_BASE` 已含 `/api/v1` 前缀，适配器里写 `/projects` 而非 `/api/v1/projects`。
-:::
+`registerApi` 完成注册后由 `loginApi` 获取令牌。`fetchMeApi` 和 `fetchProfileApi` 读取用户和资料，`updateProfileApi` 仅提交发生变更的可写字段。`NUXT_PUBLIC_API_BASE` 已含版本前缀。默认登录链路只使用七项账户接口，公开内容模块另用两项新闻接口和一项定价接口。
 
 ## 错误处理约定
 

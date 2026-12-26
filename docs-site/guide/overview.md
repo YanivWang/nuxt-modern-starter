@@ -1,5 +1,7 @@
 # 项目概览
 
+> 母版默认提供首页、注册、登录、工作台及账户。以下关于、帮助、新闻和定价的说明适用于启用对应模块后的构建。
+
 ## 这是什么？
 
 **Nuxt Modern Starter** 是一个可复用的 **Nuxt 4 通用 SaaS 前端基座**，面向：
@@ -7,7 +9,7 @@
 - 营销官网、落地页
 - SEO 内容站（新闻、帮助、定价）
 - 多语言公开页面
-- SaaS 产品前台（账号、用户工作台、项目、编辑器、自动保存、后续商业化）
+- 包含账户与工作台的通用 SaaS 产品前台
 - AI 应用、内容工具、生产力工具、创作者工具或轻量业务系统
 
 它不是「全栈框架」，也不绑定某一种业务形态，而是把 **公开官网 + 登录后产品区** 的边界、渲染策略、请求分层、SEO、i18n、鉴权、主题系统和部署样例都预置好，让你专注具体 SaaS 业务。会员、额度、订单、支付等商业化能力可以后续作为产品扩展接入；组织、团队、邀请和协作权限不进入默认架构，只有在项目明确选择团队协作方向时再补。
@@ -26,9 +28,9 @@
 
 ┌─────────────────────────────────────────────────────────┐
 │  登录产品区（语言中性 URL）                               │
-│  /workspace  /workspace/templates  /docs/:id  /account  │
+│  /workspace  /account                                  │
 │  渲染：CSR（客户端）                                      │
-│  数据：Bearer Token，项目与编辑器会话感知                  │
+│  数据由当前会话隔离                                     │
 └─────────────────────────────────────────────────────────┘
 ```
 
@@ -50,11 +52,11 @@ Nuxt 页面文件（`app/pages/*`）只做：
 
 ### 3. 按场景选 API 客户端
 
-| 场景          | 入口                       | 特点                    |
-| ------------- | -------------------------- | ----------------------- |
-| 公开内容      | `createPublicApiClient()`  | 剥离 token，SSR 安全    |
-| 登录注册      | `createAuthApiClient()`    | 鉴权端点                |
-| 工作台/编辑器 | `createProductApiClient()` | 自动带 token + 401 刷新 |
+| 场景     | 入口                       | 特点                    |
+| -------- | -------------------------- | ----------------------- |
+| 公开内容 | `createPublicApiClient()`  | 剥离 token，SSR 安全    |
+| 登录注册 | `createAuthApiClient()`    | 鉴权端点                |
+| 业务     | `createProductApiClient()` | 自动带 token + 401 刷新 |
 
 页面和 Store **不直接写后端 URL**，只调 `~/api/*` 或 feature-local API 里的命名函数。
 
@@ -71,9 +73,7 @@ Nuxt 页面文件（`app/pages/*`）只做：
 | 登录     | `/sign-in`、`/en/sign-in`       | **SSR**（默认） | noindex；安全 redirect，默认进工作台               |
 | 注册     | `/sign-up`、`/en/sign-up`       | **SSR**（默认） | noindex；不自动登录，跳转登录预填用户名            |
 | 404 兜底 | 未匹配的公开路径                | **SSR**（默认） | HTTP 404 + noindex                                 |
-| 工作台   | `/workspace`                    | **CSR**         | 列表/删除；创建走 `/docs/new`；路由预加载          |
-| 模板     | `/workspace/templates`          | **CSR**         | 可选模板入口：6 张占位卡片 + 空状态                |
-| 编辑器   | `/docs/:id`、`/docs/new`        | **CSR**         | PPT 编辑器；草稿首次保存创建项目；2s 自动保存      |
+| 工作台   | `/workspace`                    | **CSR**         | 欢迎语、账户入口和业务插槽                         |
 | 账户     | `/account`                      | **CSR**         | profile 展示 + 退出回首页                          |
 
 完整页面文件路径、渲染策略与 UI 亮点见 [路由与渲染 — 各页面渲染方式](/architecture/routing#各页面渲染方式) 与 [各页面亮点](/architecture/routing#各页面亮点)。
@@ -88,8 +88,7 @@ Nuxt 页面文件（`app/pages/*`）只做：
 | UI     | Ant Design Vue 4                                                                                                                             |
 | 样式   | SCSS 分层 token（`tokens/` + `patterns/` + `--app-*`）                                                                                       |
 | i18n   | vue-i18n（自建路由，不用 @nuxtjs/i18n）                                                                                                      |
-| 编辑器 | @yanivjs/yaniv-editor 0.5.5（`mode: edit`, `preset: full`）                                                                                  |
-| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts`（56 测试文件 / 370 用例） |
+| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts`（44 测试文件 / 313 用例） |
 | 部署   | Nitro node-server + Docker + Nginx 样例                                                                                                      |
 
 详见 [技术栈总览](/tech-stack/overview)。

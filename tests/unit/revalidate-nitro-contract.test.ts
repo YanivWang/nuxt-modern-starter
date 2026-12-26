@@ -33,6 +33,11 @@ import { createStorage, prefixStorage } from 'unstorage'
 import memoryDriver from 'unstorage/drivers/memory'
 import { describe, expect, it, vi } from 'vitest'
 import { buildRouteCacheKey, purgeRouteCaches } from '../../server/utils/revalidate'
+// 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
+vi.mock('../../config/site', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../config/site')>()),
+  OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
+}))
 
 const projectRoot = resolve(__dirname, '../..')
 const readNitroSource = (fileName: string) =>

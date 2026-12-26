@@ -159,7 +159,7 @@ export const buildSourceIndex = (manifest) => {
     // 项目自有 class 前缀白名单；ant- / anticon 等第三方类不纳入索引。
     // 新增 patterns/*.scss 引入新前缀时，这里要一并补，否则文档引用该类会被误报为「不存在」。
     for (const m of content.matchAll(
-      /\.(app-[a-z0-9-]+|page-[a-z0-9-]+|workspace-[a-z0-9-]+|auth-[a-z0-9-]+|editor-[a-z0-9-]+|home-[a-z0-9-]+|hero|feature-[a-z0-9-]+|workflow-[a-z0-9-]+|theme-templates-[a-z0-9-]+)/g
+      /\.(app-[a-z0-9-]+|page-[a-z0-9-]+|workspace-[a-z0-9-]+|auth-[a-z0-9-]+|home-[a-z0-9-]+|hero|feature-[a-z0-9-]+|workflow-[a-z0-9-]+)/g
     )) {
       cssClasses.add(`.${m[1]}`)
     }
@@ -247,16 +247,9 @@ export const buildRouteIndex = ({ pageRoutes }) => {
     routes.add(`/${prefix}/sign-in`)
     routes.add(`/${prefix}/sign-up`)
     routes.add(`/${prefix}/workspace`)
-    routes.add(`/${prefix}/workspace/templates`)
-    routes.add(`/${prefix}/docs/:id`)
-    routes.add(`/${prefix}/docs/new`)
     routes.add(`/${prefix}/account`)
   }
 
-  routes.add('/docs/:id')
-  routes.add('/docs/new')
-  routes.add('/docs/*')
-  routes.add('/workspace/templates')
   routes.add('/news/*')
   routes.add('/en/*')
 
@@ -280,12 +273,11 @@ export const routeMatches = (value, routeIndex) => {
   // 它们都对应同一个真实路由 news/page/[page].vue，不是各自独立的路径
   if (NEWS_ARCHIVE_PATH.test(normalized)) return routeIndex.has('/news/page/:page')
 
-  // Localized product paths that 301 to canonical (e.g. /en/docs/** → /docs/**)
-  if (/^\/en\/(workspace|docs|account)(?:\/|$)/.test(normalized)) return true
+  if (/^\/en\/(workspace|account)$/.test(normalized)) return true
 
   if (normalized.includes('*')) {
     const base = normalized.replace(/\/\*.*$/, '').replace(/\*$/, '')
-    if (base === '/en' || base === '/docs' || base === '/news' || base === '/workspace') return true
+    if (base === '/en' || base === '/news' || base === '/workspace') return true
     return [...routeIndex].some((r) => r.startsWith(base))
   }
 
@@ -294,14 +286,6 @@ export const routeMatches = (value, routeIndex) => {
     const regex = new RegExp(`^${pattern}$`)
     if ([...routeIndex].some((r) => regex.test(r))) return true
     if (normalized.startsWith('/news/')) return routeIndex.has('/news/:slug')
-    if (normalized === '/docs/:id' && routeIndex.has('/docs/new')) return true
-  }
-
-  if (normalized === '/docs/new') {
-    return (
-      routeIndex.has('/docs/:id') ||
-      readText('app/api/workspace-project.ts')?.includes("WORKSPACE_NEW_PROJECT_ID = 'new'")
-    )
   }
 
   return (

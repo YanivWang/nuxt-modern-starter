@@ -9,11 +9,8 @@
     "terms": "ข้อกำหนด",
     "privacy": "ความเป็นส่วนตัว"
   },
-  "brand": {
-    "tagline": "Nuxt starter สมัยใหม่สำหรับเว็บไซต์สาธารณะ"
-  },
   "seo": {
-    "defaultDescription": "Nuxt 4 starter ที่ใช้ซ้ำได้สำหรับเว็บไซต์การตลาด หน้า SEO และ frontend SaaS แบบเบา"
+    "defaultDescription": "เข้าสู่ระบบหรือสร้างบัญชีเพื่อเปิดพื้นที่ทำงานของคุณ"
   },
   "common": {
     "switchLanguage": "เปลี่ยนภาษา",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "พื้นที่ทำงาน",
-    "themeTemplates": "เทมเพลตธีม",
     "pricing": "ราคา"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "การตั้งค่าบัญชี"
-  },
-  "templates": {
-    "empty": "เทมเพลตธีมจะมาเร็ว ๆ นี้"
   },
   "error": {
     "title": "ไม่พบหน้า",

@@ -17,12 +17,12 @@
     无
 
   【边界与注意】
-    tagline 来自 i18n brand.tagline。
+    品牌名来自站点配置。
 -->
 <template>
   <footer class="app-footer">
     <AppContainer class="app-footer__inner">
-      <span>{{ $t('brand.tagline') }}</span>
+      <span>{{ SITE_NAME }}</span>
       <div class="app-footer__links">
         <NuxtLink v-if="OPTIONAL_PAGES.about" :to="localePath('/about')">{{
           $t('nav.about')
@@ -38,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { OPTIONAL_PAGES, LEGAL_LINKS } from '~~/config/site'
+import { SITE_NAME, OPTIONAL_PAGES, LEGAL_LINKS } from '~~/config/site'
 const { localePath } = useLocalePath()
 // 次要导航 about/help；链接须 localePath 以支持 /en 前缀
 </script>

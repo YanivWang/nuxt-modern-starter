@@ -51,40 +51,7 @@
       "registerFailed": "Falha no registo. Tente novamente mais tarde."
     }
   },
-  "editor": {
-    "autosave": {
-      "saving": "A guardar…",
-      "saved": "Guardado automaticamente · {time}",
-      "failed": "Falha ao guardar automaticamente, nova tentativa na próxima edição"
-    },
-    "rename": {
-      "failed": "Falha ao renomear, tente novamente"
-    },
-    "upload": {
-      "imageFailed": "Falha no carregamento da imagem",
-      "videoFailed": "Falha no carregamento do vídeo",
-      "videoUploading": "A carregar vídeo…",
-      "videoSuccess": "Vídeo carregado",
-      "videoTypeInvalid": "Apenas ficheiros de vídeo são suportados"
-    }
-  },
   "workspace": {
-    "title": "Gerir os seus projetos PPT",
-    "defaultTitle": "Projeto sem título",
-    "empty": "Ainda não há projetos. Utilize o botão acima para criar um.",
-    "loadMore": "Carregar mais",
-    "projectNotFound": "Projeto não encontrado ou acesso negado",
-    "create": "Novo PPT em branco",
-    "edit": "Editar",
-    "delete": "Eliminar",
-    "deleteCancel": "Cancelar",
-    "deleteConfirm": "Eliminar «{title}»? Esta ação não pode ser anulada.",
-    "deleteSuccess": "Projeto eliminado",
-    "projectName": "Nome do projeto",
-    "backToWorkspace": "Voltar à área de trabalho",
-    "browse": "Ver",
-    "share": "Partilhar",
-    "download": "Transferir",
-    "more": "Mais ações"
+    "welcome": "Olá, {name}"
   }
 }

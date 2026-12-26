@@ -51,40 +51,7 @@
       "registerFailed": "Échec de l'inscription. Réessayez plus tard."
     }
   },
-  "editor": {
-    "autosave": {
-      "saving": "Enregistrement…",
-      "saved": "Enregistré automatiquement · {time}",
-      "failed": "Échec de l’enregistrement automatique, nouvel essai à la prochaine modification"
-    },
-    "rename": {
-      "failed": "Échec du renommage, veuillez réessayer"
-    },
-    "upload": {
-      "imageFailed": "Échec du téléversement de l'image",
-      "videoFailed": "Échec du téléversement de la vidéo",
-      "videoUploading": "Téléversement de la vidéo…",
-      "videoSuccess": "Vidéo téléversée",
-      "videoTypeInvalid": "Seuls les fichiers vidéo sont pris en charge"
-    }
-  },
   "workspace": {
-    "title": "Gérez vos projets PPT",
-    "defaultTitle": "Projet sans titre",
-    "empty": "Aucun projet pour l’instant. Utilisez le bouton ci-dessus pour en créer un.",
-    "loadMore": "Charger plus",
-    "projectNotFound": "Projet introuvable ou accès refusé",
-    "create": "Nouveau PPT vierge",
-    "edit": "Modifier",
-    "delete": "Supprimer",
-    "deleteCancel": "Annuler",
-    "deleteConfirm": "Supprimer « {title} » ? Cette action est irréversible.",
-    "deleteSuccess": "Projet supprimé",
-    "projectName": "Nom du projet",
-    "backToWorkspace": "Retour à l'espace de travail",
-    "browse": "Voir",
-    "share": "Partager",
-    "download": "Télécharger",
-    "more": "Plus d’actions"
+    "welcome": "Bienvenue, {name}"
   }
 }

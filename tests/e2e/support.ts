@@ -45,9 +45,8 @@ export const waitForHydration = (page: Page) =>
     return Boolean(root?.__vue_app__)
   })
 
-/** 重置桩后端到确定性初始状态；projects 可指定生成的项目条数 */
-export const resetStub = (request: APIRequestContext, projects = 1) =>
-  request.post(`${STUB_API_ORIGIN}/__reset`, { data: { projects } })
+/** 重置桩后端到确定性初始状态 */
+export const resetStub = (request: APIRequestContext) => request.post(`${STUB_API_ORIGIN}/__reset`)
 
 /**
  * 走真实登录表单，落到 /workspace。

@@ -77,18 +77,16 @@ pnpm docker:up       # 可选 Compose 栈
 1. 在 **`nuxt-modern-starter-api` 后端仓库** 启动栈（常见命令 `pnpm docker:dev`；前端 Compose 用 `pnpm docker:up:dev`）
 2. 前端 `NUXT_PUBLIC_API_BASE=http://localhost:2027/api/v1`
 3. 后端 CORS 包含 `http://localhost:3000`
-4. 验证：登录 → 工作台（列表/删除/创建跳转 `/docs/new`）→ 编辑器自动保存 → 账户
+4. 验证 `registerApi`、`loginApi` 与 `updateProfileApi`，修改昵称后退出，用原用户名重新登录。
 5. 新闻变更后：后端 webhook 调用 `POST /api/revalidate`（需配置 `NUXT_REVALIDATE_SECRET`）
 
 ## 产品区工作流（联调参考）
 
-| 步骤 | 路由                    | 行为                                                                                                     |
-| ---- | ----------------------- | -------------------------------------------------------------------------------------------------------- |
-| 1    | `/sign-up` → `/sign-in` | 注册不自动登录；登录写 cookie 并 fetchMe                                                                 |
-| 2    | `/workspace`            | 列表/删除项目；创建按钮跳转 `/docs/new`（预加载 editor route）                                           |
-| 3    | `/docs/new`             | 草稿模式；`WORKSPACE_NEW_PROJECT_ID` + `ensureDraftProject`；`EDITOR_AUTOSAVE_DEBOUNCE_MS`（2s）自动保存 |
-| 4    | `/docs/:id`             | 加载项目 + documentId；debounce 自动保存；标题双写 document/project                                      |
-| 5    | `/account`              | `fetchProfileApi` 展示扩展资料；UserAccountMenu 退出清归因                                               |
+| 步骤 | 路由                    | 行为                                                       |
+| ---- | ----------------------- | ---------------------------------------------------------- |
+| 1    | `/sign-up` → `/sign-in` | 注册不自动登录；登录写 cookie 并 fetchMe                   |
+| 2    | `/workspace`            | 欢迎语、导航与账户入口                                     |
+| 5    | `/account`              | `fetchProfileApi` 展示扩展资料；UserAccountMenu 退出清归因 |
 
 ## 文档站（GitHub Pages）
 

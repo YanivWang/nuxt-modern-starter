@@ -51,40 +51,7 @@
       "registerFailed": "登録に失敗しました。後でもう一度お試しください。"
     }
   },
-  "editor": {
-    "autosave": {
-      "saving": "保存中…",
-      "saved": "自動保存済み · {time}",
-      "failed": "自動保存に失敗しました。次回編集時に再試行します"
-    },
-    "rename": {
-      "failed": "名前の変更に失敗しました。もう一度お試しください"
-    },
-    "upload": {
-      "imageFailed": "画像のアップロードに失敗しました",
-      "videoFailed": "動画のアップロードに失敗しました",
-      "videoUploading": "動画をアップロード中…",
-      "videoSuccess": "動画をアップロードしました",
-      "videoTypeInvalid": "動画ファイルのみ対応しています"
-    }
-  },
   "workspace": {
-    "title": "PPT プロジェクトを管理",
-    "defaultTitle": "無題のプロジェクト",
-    "empty": "プロジェクトはまだありません。右上のボタンで作成してください。",
-    "loadMore": "もっと読み込む",
-    "projectNotFound": "プロジェクトが見つからないか、アクセス権がありません",
-    "create": "新規空白 PPT",
-    "edit": "編集",
-    "delete": "削除",
-    "deleteCancel": "キャンセル",
-    "deleteConfirm": "「{title}」を削除しますか？この操作は元に戻せません。",
-    "deleteSuccess": "プロジェクトを削除しました",
-    "projectName": "プロジェクト名",
-    "backToWorkspace": "ワークスペースに戻る",
-    "browse": "表示",
-    "share": "共有",
-    "download": "ダウンロード",
-    "more": "その他の操作"
+    "welcome": "{name} さん、ようこそ"
   }
 }

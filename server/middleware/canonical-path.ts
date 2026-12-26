@@ -10,7 +10,7 @@
     分工于 app middleware（后者兜住客户端 SPA 导航）。
 
   【主要导出 / 路由】
-    default export（defineEventHandler）；作用于 /about/、/zh/**、/en/workspace、/en/docs/**、/en/account 等。
+    default export（defineEventHandler）；作用于 /about/、/zh/**、/en/workspace、/en/account 等。
 
   【依赖关系】
     - 依赖：config/routes.ts（canonicalRequestPath）

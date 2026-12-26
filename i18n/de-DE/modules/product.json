@@ -51,40 +51,7 @@
       "registerFailed": "Registrierung fehlgeschlagen. Bitte später erneut versuchen."
     }
   },
-  "editor": {
-    "autosave": {
-      "saving": "Speichern…",
-      "saved": "Automatisch gespeichert · {time}",
-      "failed": "Automatisches Speichern fehlgeschlagen, erneuter Versuch beim nächsten Edit"
-    },
-    "rename": {
-      "failed": "Umbenennen fehlgeschlagen, bitte erneut versuchen"
-    },
-    "upload": {
-      "imageFailed": "Bild-Upload fehlgeschlagen",
-      "videoFailed": "Video-Upload fehlgeschlagen",
-      "videoUploading": "Video wird hochgeladen…",
-      "videoSuccess": "Video hochgeladen",
-      "videoTypeInvalid": "Nur Videodateien werden unterstützt"
-    }
-  },
   "workspace": {
-    "title": "Verwalten Sie Ihre PPT-Projekte",
-    "defaultTitle": "Unbenanntes Projekt",
-    "empty": "Noch keine Projekte. Nutzen Sie die Schaltfläche oben, um eines zu erstellen.",
-    "loadMore": "Mehr laden",
-    "projectNotFound": "Projekt nicht gefunden oder Zugriff verweigert",
-    "create": "Neues leeres PPT",
-    "edit": "Bearbeiten",
-    "delete": "Löschen",
-    "deleteCancel": "Abbrechen",
-    "deleteConfirm": "„{title}“ löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
-    "deleteSuccess": "Projekt gelöscht",
-    "projectName": "Projektname",
-    "backToWorkspace": "Zurück zum Arbeitsbereich",
-    "browse": "Ansehen",
-    "share": "Teilen",
-    "download": "Herunterladen",
-    "more": "Weitere Aktionen"
+    "welcome": "Willkommen, {name}"
   }
 }

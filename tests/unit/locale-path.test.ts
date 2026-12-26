@@ -18,10 +18,15 @@
   【边界与注意】
     不覆盖 useLocalePath composable；不测 middleware 301。
 */
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { createSwitchLocalePath } from '../../app/composables/useLocalePath'
 import { localizedPath } from '../../config/routes'
 import { getSwitchLanguageUrl, relativeLangPath } from '../../i18n'
+// 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
+vi.mock('../../config/site', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../config/site')>()),
+  OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
+}))
 
 describe('locale path utilities', () => {
   it('keeps default language without prefix', () => {
@@ -36,7 +41,7 @@ describe('locale path utilities', () => {
 
   it('does not add language prefixes to authenticated product paths', () => {
     expect(localizedPath('/workspace', 'en-US')).toBe('/workspace')
-    expect(localizedPath('/docs/deck-1', 'en-US')).toBe('/docs/deck-1')
+    expect(localizedPath('/account', 'en-US')).toBe('/account')
     expect(localizedPath('/account', 'en-US')).toBe('/account')
   })
 

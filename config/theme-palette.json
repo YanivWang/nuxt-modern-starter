@@ -31,9 +31,6 @@
       "colorInfo": "#1677ff",
       "colorAvatarFallback": "#10b981",
       "colorAvatarFallbackText": "#ffffff",
-      "colorProjectAccentViolet": "#4096ff",
-      "colorProjectAccentCyan": "#0891b2",
-      "colorProjectAccentRose": "#e11d48",
       "authSignInBorderHover": "#cbd5e1",
       "headerBgScrolled": "rgb(255 255 255 / 80%)",
       "borderRadius": 16,
@@ -77,9 +74,6 @@
       "colorInfo": "#69b1ff",
       "colorAvatarFallback": "#34d399",
       "colorAvatarFallbackText": "#0f172a",
-      "colorProjectAccentViolet": "#91caff",
-      "colorProjectAccentCyan": "#22d3ee",
-      "colorProjectAccentRose": "#fb7185",
       "authSignInBorderHover": "#475569",
       "headerBgScrolled": "rgb(15 23 42 / 80%)",
       "borderRadius": 16,
@@ -190,9 +184,6 @@
     "colorDangerSubtle": "--app-color-danger-subtle",
     "colorInfo": "--app-color-info",
     "colorAvatarFallback": "--app-color-avatar-fallback",
-    "colorAvatarFallbackText": "--app-color-avatar-fallback-text",
-    "colorProjectAccentViolet": "--app-project-accent-violet",
-    "colorProjectAccentCyan": "--app-project-accent-cyan",
-    "colorProjectAccentRose": "--app-project-accent-rose"
+    "colorAvatarFallbackText": "--app-color-avatar-fallback-text"
   }
 }

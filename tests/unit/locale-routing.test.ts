@@ -19,9 +19,14 @@
   【边界与注意】
     不覆盖 middleware 内 loadLocaleMessages / navigateTo；修改决策树须同步本文件。
 */
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { extractLanguagePrefixByPath, localeFromPrefix, resolvePreferredLocale } from '../../i18n'
 import { resolveLocaleRouteDecision } from '../../app/middleware/locale.global'
+// 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
+vi.mock('../../config/site', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../config/site')>()),
+  OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
+}))
 
 describe('locale routing decisions', () => {
   it('resolves default and non-default language prefixes', () => {
@@ -63,9 +68,9 @@ describe('locale routing decisions', () => {
       path: '/workspace',
       redirectCode: 301
     })
-    expect(resolveLocaleRouteDecision('/en/docs/deck-1')).toEqual({
+    expect(resolveLocaleRouteDecision('/en/account')).toEqual({
       type: 'redirect',
-      path: '/docs/deck-1',
+      path: '/account',
       redirectCode: 301
     })
     expect(resolveLocaleRouteDecision('/en/account')).toEqual({
@@ -104,7 +109,7 @@ describe('locale routing decisions', () => {
       type: 'locale',
       locale: 'en-US'
     })
-    expect(resolveLocaleRouteDecision('/docs/deck-1', 'fr-FR')).toEqual({
+    expect(resolveLocaleRouteDecision('/account', 'fr-FR')).toEqual({
       type: 'locale',
       locale: 'fr-FR'
     })

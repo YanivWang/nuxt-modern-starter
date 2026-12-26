@@ -57,9 +57,6 @@ export default defineVitestConfig({
         'app/shims.d.ts',
         'app/types/**',
         'app/lib/http/types.ts',
-        'app/features/editor/upload/types.ts',
-        // Worker 在独立线程里执行，v8 provider 采不到
-        'app/features/editor/upload/compute-file-md5.worker.ts',
         // Nitro 的插件 / 中间件 / 路由入口只在真实服务进程里执行，Vitest 永远跑不到它们。
         // 本项目刻意把逻辑下沉到 server/utils 与 config（两者阈值都很高），入口只剩接线，
         // 行为由 tests/e2e 验证（healthz / readyz / 301 / 安全响应头都有断言）。

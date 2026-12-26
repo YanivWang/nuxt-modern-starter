@@ -176,15 +176,15 @@ pnpm i18n:unused   # 找出没人用的 key
 
 ## 目录该往哪放
 
-| 要加的东西                         | 放哪                                                               |
-| ---------------------------------- | ------------------------------------------------------------------ |
-| 公开 SEO 页面                      | `app/pages/[[language]]/`                                          |
-| 登录后产品页面                     | `app/pages/workspace/`、`app/pages/docs/`、`app/pages/account.vue` |
-| 复杂产品 UI 与其 composable / API  | `app/features/<feature>/`，只从 `index.ts` 对外暴露                |
-| 跨 feature 的请求适配器            | `app/api/`                                                         |
-| 跨 feature 的类型                  | `app/types/`                                                       |
-| 站点常量、路由规则、主题、鉴权常量 | `config/`                                                          |
-| Nitro 路由、中间件、插件           | `server/`                                                          |
+| 要加的东西                         | 放哪                                                |
+| ---------------------------------- | --------------------------------------------------- |
+| 公开 SEO 页面                      | `app/pages/[[language]]/`                           |
+| 登录后产品页面                     | `app/pages/workspace/`、`app/pages/account.vue`     |
+| 复杂产品 UI 与其 composable / API  | `app/features/<feature>/`，只从 `index.ts` 对外暴露 |
+| 跨 feature 的请求适配器            | `app/api/`                                          |
+| 跨 feature 的类型                  | `app/types/`                                        |
+| 站点常量、路由规则、主题、鉴权常量 | `config/`                                           |
+| Nitro 路由、中间件、插件           | `server/`                                           |
 
 ## 安全
 

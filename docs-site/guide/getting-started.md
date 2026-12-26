@@ -46,8 +46,8 @@ NUXT_PUBLIC_API_BASE=http://localhost:2027/api/v1
 
 对应 `nuxt.config.ts` `runtimeConfig.public.apiBase` 默认值。
 
-3. 后端 `CORS_ORIGINS` 包含 `http://localhost:3000`
-4. 登录后验证 `/workspace`（列表/删除）、从创建按钮进入 `/docs/new`、编辑器自动保存与标题编辑、`/workspace/templates` 占位页、`/account` 资料展示与退出
+3. 后端 CORS_ORIGINS 包含 `http://localhost:3000`
+4. 登录后打开 `/workspace`，从账户入口进入 `/account` 并修改昵称。
 
 ## 常用命令
 
@@ -64,7 +64,7 @@ pnpm docs:dev     # 预览本文档站
 
 1. **跑起来** — `pnpm install && pnpm dev`，浏览首页、价格、关于、帮助、新闻
 2. **看架构** — 阅读 [项目概览](/guide/overview) 与 [架构总览](/architecture/overview)
-3. **走一遍产品流** — 注册 → 登录 → 从工作台进入 `/docs/new` → 编辑器首次保存创建项目
+3. 验证注册、登录、工作台、编辑昵称、退出及再次登录。
 4. **接一个小需求** — 按 [添加公开页面](/development/add-page) 或 [添加功能模块](/development/add-feature) 动手
 
 ## 下一步

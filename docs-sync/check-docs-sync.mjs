@@ -151,11 +151,7 @@ const authContent = read('config/auth.ts')
 const siteContent = read('config/site.ts')
 
 if (routesContent && authContent && siteContent) {
-  const productPatterns = [
-    "product('/workspace', true)",
-    "product('/docs', true)",
-    "product('/account')"
-  ]
+  const productPatterns = ["product('/workspace')", "product('/account')"]
   for (const pattern of productPatterns) {
     if (!routesContent.includes(pattern)) {
       errors.push(`config/routes.ts missing product pattern: ${pattern}`)
@@ -214,7 +210,7 @@ if (!batchId) {
 // 全套门禁照样绿。头注释是这个仓库的主要导航方式，指错地方比不写更糟。
 //
 // 只校验「以已知源码后缀结尾、且首段是仓库内真实顶层目录」的引用：
-// 路由（/docs/new）、无后缀模块说明符（config/routes）与通配（app/api/*）都不在此列 ——
+// 路由（/account）、无后缀模块说明符（config/routes）与通配（app/api/*）都不在此列 ——
 // 它们无法与文件路径可靠区分，硬要校验只会制造假阳性。
 const HEADER_PATH_EXTENSIONS = [
   'ts',

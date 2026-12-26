@@ -9,11 +9,8 @@
     "terms": "Terms",
     "privacy": "Privacy"
   },
-  "brand": {
-    "tagline": "Modern Nuxt starter for public websites"
-  },
   "seo": {
-    "defaultDescription": "A reusable Nuxt 4 starter for marketing sites, SEO pages, and lightweight SaaS frontends."
+    "defaultDescription": "Sign in or create an account to open your workspace."
   },
   "common": {
     "switchLanguage": "Switch language",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "Workspace",
-    "themeTemplates": "Theme templates",
     "pricing": "Pricing"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "Account settings"
-  },
-  "templates": {
-    "empty": "Theme templates are coming soon."
   },
   "error": {
     "title": "Page not found",

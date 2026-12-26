@@ -12,7 +12,7 @@
   【依赖关系】
     - 依赖：useAuth、useUserAvatar、useLanguageSwitch、useLocalePath、useCoarsePointer、
       LanguageOptionList、app/utils/navigate-safely.ts
-    - 被引用：AppShellHeader（产品区默认 actions-after）、AccountShell、EditorWorkspaceHeader
+    - 被引用：AppShellHeader（产品区默认 actions-after）、AccountShell
       （ProductShell 经 AppShellHeader 间接使用，不直接 import）
 
   【渲染 / 数据】

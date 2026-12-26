@@ -72,17 +72,11 @@
   "dependencies": {
     "@ant-design-vue/nuxt": "^1.4.6",
     "@pinia/nuxt": "^0.11.3",
-    "@tiptap/core": "^3.35.3",
-    "@tiptap/pm": "^3.35.3",
-    "@tiptap/starter-kit": "^3.35.3",
-    "@tiptap/vue-3": "^3.35.3",
-    "@yanivjs/yaniv-editor": "^0.5.5",
     "ant-design-vue": "^4.2.6",
     "h3": "^1.15.11",
     "nuxt": "^4.4.8",
     "ohash": "^2.0.12",
     "pinia": "^3.0.4",
-    "spark-md5": "^3.0.2",
     "ufo": "^1.6.4",
     "vue": "^3.5.0",
     "vue-i18n": "^11.4.6"
@@ -94,7 +88,6 @@
     "@nuxt/test-utils": "^4.0.3",
     "@playwright/test": "^1.62.1",
     "@types/js-yaml": "^4.0.9",
-    "@types/spark-md5": "^3.0.5",
     "@vitest/coverage-v8": "4.1.11",
     "@vue/test-utils": "^2.5.0",
     "ajv": "^8.20.0",
@@ -116,8 +109,6 @@
     "vue-tsc": "^3.1.8"
   },
   "privateRegistry": {
-    "allow": [
-      "@yanivjs/yaniv-editor@0.5.5"
-    ]
+    "allow": []
   }
 }

@@ -1,6 +1,6 @@
 {
   "findCommand": "find app server config docker scripts nuxt.config.ts vitest.config.ts playwright.config.ts -type f \\( -name \"*.ts\" -o -name \"*.vue\" -o -name \"*.js\" -o -name \"*.mjs\" -o -name \"*.scss\" -o -name \"*.yaml\" -o -name \"*.conf\" \\) 2>/dev/null | sort",
-  "sourceFileCount": 178,
+  "sourceFileCount": 143,
   "docFileCount": 34,
   "sourceFiles": [
     {
@@ -25,13 +25,6 @@
       "hasHeaderComment": true
     },
     {
-      "path": "app/api/workspace-project.ts",
-      "type": "ts",
-      "module": "api",
-      "batch": 2,
-      "hasHeaderComment": true
-    },
-    {
       "path": "app/app.config.ts",
       "type": "ts",
       "module": "app-root",
@@ -47,13 +40,6 @@
     },
     {
       "path": "app/assets/styles/main.scss",
-      "type": "scss",
-      "module": "assets-styles",
-      "batch": 7,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/assets/styles/patterns/_editor.scss",
       "type": "scss",
       "module": "assets-styles",
       "batch": 7,
@@ -354,167 +340,6 @@
       "hasHeaderComment": true
     },
     {
-      "path": "app/features/editor/api.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/components/EditorView.vue",
-      "type": "vue",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/components/EditorWorkspace.vue",
-      "type": "vue",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/components/EditorWorkspaceHeader.vue",
-      "type": "vue",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/composables/editor-content.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/composables/useDraftProject.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/composables/useEditorAutosave.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/composables/useEditorDocument.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/composables/useEditorMediaUpload.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/composables/useEditorPage.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/composables/useEditorTitle.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/composables/useEditorWorkspace.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/editor-appearance.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/index.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/types.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/upload-api.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/upload/compute-file-md5.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/upload/compute-file-md5.worker.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/upload/constants.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/upload/large-upload-persistence.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/upload/resolve-upload-url.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/upload/types.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/editor/upload/useLargeFileUpload.ts",
-      "type": "ts",
-      "module": "feature-editor",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
       "path": "app/features/help/components/HelpView.vue",
       "type": "vue",
       "module": "feature-help",
@@ -525,6 +350,13 @@
       "path": "app/features/help/index.ts",
       "type": "ts",
       "module": "feature-help",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/home/components/GuestActions.vue",
+      "type": "vue",
+      "module": "feature-home",
       "batch": 6,
       "hasHeaderComment": true
     },
@@ -627,50 +459,8 @@
       "hasHeaderComment": true
     },
     {
-      "path": "app/features/templates/components/ThemeTemplatesPage.vue",
-      "type": "vue",
-      "module": "feature-templates",
-      "batch": 6,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/templates/index.ts",
-      "type": "ts",
-      "module": "feature-templates",
-      "batch": 6,
-      "hasHeaderComment": true
-    },
-    {
       "path": "app/features/workspace/components/WorkspaceDashboard.vue",
       "type": "vue",
-      "module": "feature-workspace",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/workspace/components/WorkspaceProjectCard.vue",
-      "type": "vue",
-      "module": "feature-workspace",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/workspace/composables/useWorkspaceProjects.ts",
-      "type": "ts",
-      "module": "feature-workspace",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/workspace/composables/workspace-project-delete.ts",
-      "type": "ts",
-      "module": "feature-workspace",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/features/workspace/composables/workspace-project-load-more.ts",
-      "type": "ts",
       "module": "feature-workspace",
       "batch": 5,
       "hasHeaderComment": true
@@ -691,13 +481,6 @@
     },
     {
       "path": "app/layouts/default.vue",
-      "type": "vue",
-      "module": "layouts",
-      "batch": 4,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/layouts/editor.vue",
       "type": "vue",
       "module": "layouts",
       "batch": 4,
@@ -837,21 +620,7 @@
       "hasHeaderComment": true
     },
     {
-      "path": "app/pages/docs/[id].vue",
-      "type": "vue",
-      "module": "pages",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
       "path": "app/pages/workspace/index.vue",
-      "type": "vue",
-      "module": "pages",
-      "batch": 5,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/pages/workspace/templates/index.vue",
       "type": "vue",
       "module": "pages",
       "batch": 5,
@@ -921,21 +690,7 @@
       "hasHeaderComment": true
     },
     {
-      "path": "app/types/document.ts",
-      "type": "ts",
-      "module": "types",
-      "batch": 1,
-      "hasHeaderComment": true
-    },
-    {
       "path": "app/types/user-profile.ts",
-      "type": "ts",
-      "module": "types",
-      "batch": 1,
-      "hasHeaderComment": true
-    },
-    {
-      "path": "app/types/workspace-project.ts",
       "type": "ts",
       "module": "types",
       "batch": 1,

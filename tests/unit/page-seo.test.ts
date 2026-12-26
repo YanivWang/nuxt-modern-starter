@@ -18,7 +18,7 @@
   【边界与注意】
     不覆盖 usePageSeo composable 与 useLanguageStore 集成；noindex 无 hreflang 必测。
 */
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   buildHtmlLang,
   buildPageSeoLinks,
@@ -26,6 +26,11 @@ import {
   buildPageSeoScripts
 } from '../../app/composables/usePageSeo'
 import { SITE_HREFLANG_MAP, SITE_NAME, SITE_ORG, CONTENT_LOCALES } from '../../config/site'
+// 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
+vi.mock('../../config/site', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../config/site')>()),
+  OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
+}))
 
 const siteUrl = 'https://example.com'
 const resolvedTitle = 'Pricing · Nuxt Modern Starter'

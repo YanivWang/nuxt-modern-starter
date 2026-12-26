@@ -11,7 +11,7 @@
 - `config/theme.ts`: TypeScript design tokens and Ant Design Vue token mapping.
 - `app/assets/styles/tokens/`: layered design tokens (`_variables.scss` for Sass build-time values, `_root.scss` for light `--app-*` CSS variables, `_dark.scss` for dark overrides).
 - `app/assets/styles/tokens.ts`: runtime `cssVarTokens` map and `getCssVar` / `setCssVar` helpers.
-- `app/assets/styles/patterns/`: reusable pattern classes — `_page.scss` (`.page-panel`, `.page-faq`), `_home.scss` (`.hero`, `.feature-card`), `_product.scss` (`.app-*`, `.workspace-card`), `_editor.scss` (`.editor-workspace*`).
+- `app/assets/styles/patterns/` contains page, home and product patterns.
 - `app/assets/styles/main.scss`: global style entry mounted from `nuxt.config.ts`.
 
 `runtimeConfig.public.siteUrl` should be set in production. Local development falls back to `http://localhost:3000`; production deployments should fail review if this remains unchanged.
@@ -24,7 +24,7 @@ Use PascalCase for Vue components, `use*` for composables, and typed named expor
 
 ## Page And Feature Boundaries
 
-Public SEO routes live directly under `app/pages/[[language]]`. Logged-in product route entries live under `app/pages/workspace`, `app/pages/docs`, and top-level `app/pages/account.vue`. Do not nest product pages under `app/pages/[[language]]`.
+Public SEO routes live directly under `app/pages/[[language]]`. Logged-in product route entries live under `app/pages/workspace` and top-level `app/pages/account.vue`. Do not nest product pages under `app/pages/[[language]]`.
 
 Nuxt page files are route entries only. Keep them focused on `definePageMeta`, layout selection, auth middleware, SEO/noindex, route params, and mounting a feature component.
 
@@ -54,14 +54,14 @@ HTTP requests follow a flat, mainstream layout:
 
 - `app/lib/http` owns the shared `$fetch` wrapper, response types, header helpers, envelope validation (`assertApiSuccess`), and error normalization.
 - `app/api/clients.ts` exposes `createPublicApiClient()`, `createAuthApiClient()`, and the authenticated product default via `createProductApiClient()` in `app/api/auth.ts`.
-- `app/api/public.ts`, `app/api/auth.ts`, and `app/api/workspace-project.ts` hold cross-feature business adapters. Pages should import from `~/api/public`, `~/api/auth`, or feature barrels, not raw backend URLs.
-- Feature-only adapters live in `app/features/<feature>/api.ts` (for example editor documents). If two features need the same adapter or type, move it to `app/api/*` or `app/types/*` instead of importing across feature folders.
+- `app/api/` owns authenticated and public requests, endpoint response types and client factories.
+- A feature may re-export adapters from its `api.ts` facade.
 
 `createPublicApiClient()` is the default for public SEO/content data. It strips `authorization` and `cookie` headers, does not refresh sessions, and is safe for SSR/prerender/SWR paths.
 
 `createAuthApiClient()` is the default for login, register, refresh, logout, `/me`, and profile requests.
 
-`createProductApiClient()` is the default for authenticated workspace and editor workflows. Workspace project adapters such as `fetchWorkspaceProjects()` and `updateWorkspaceProject()` live in `app/api/workspace-project.ts`; editor-only adapters such as `fetchEditorDocument()` live in `app/features/editor/api.ts`. Use `getWorkspaceDocPath(projectId)` or `getWorkspaceNewDocPath()` for editor links.
+Use `createProductApiClient()` for authenticated requests and `createPublicApiClient()` for anonymous content.
 
 Scenario clients decide their own headers. Public clients only keep request metadata such as `accept-language` and `x-request-id`; authenticated clients add Bearer tokens explicitly. Logs redact `authorization` and `cookie`.
 
@@ -69,7 +69,7 @@ Successful business responses must use `code: 200` in the `{ code, message, data
 
 Public adapters must not read token cookies or call refresh endpoints. If a public page needs personalized data, put that personalized request behind a client-only authenticated component so the SEO HTML remains cache-safe.
 
-Product routes (`/workspace/**`, `/docs/**`, `/account`) are client-rendered by default through `csrRouteRules` in `config/routes.ts`. Do not add localized product route rules such as `/en/workspace`; language choice inside the product app is UI state, not part of the authenticated product URL. If someone opens `/en/workspace`, locale and server middleware redirect to `/workspace` with 301.
+Product routes (`/workspace`, `/account`) are client-rendered by default through `csrRouteRules` in `config/routes.ts`. Do not add localized product route rules such as `/en/workspace`; language choice inside the product app is UI state, not part of the authenticated product URL. If someone opens `/en/workspace`, locale and server middleware redirect to `/workspace` with 301.
 
 Product sidebar navigation belongs in `app/features/product-shell/config.ts` through `productNavItems` and `productFooterNavItems` (footer includes a localized pricing link). Account settings navigation belongs in `app/features/account-shell/config.ts` through `accountNavItems`. Account access from the product shell lives in `UserAccountMenu`, not the product sidebar. Page-level auth and noindex are declared with `definePageMeta` and `usePageSeo`.
 
@@ -84,7 +84,7 @@ const { data } = await useAsyncData(
 
 // 事件里的读写：直接 await adapter，不要包 useAsyncData
 const onSearch = async () => {
-  results.value = await searchTemplates(keyword.value)
+  results.value = await searchRecords(keyword.value)
 }
 ```
 

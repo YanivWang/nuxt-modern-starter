@@ -22,16 +22,7 @@ components: [{ path: '~/components', pathPrefix: false }]
 
 ### routeRules
 
-从 `config/routes.ts` 展开：
-
-```ts
-routeRules: {
-  '/': { prerender: true },
-  '/news/**': { swr: 3600 },
-  '/workspace/**': { ssr: false },
-  '/**': { headers: { /* CSP 等 */ } }
-}
-```
+`config/routes.ts` 中的 `pageRules` 决定公开页面渲染策略。`csrRouteRules` 只包含工作台和账户，`swrRouteRules` 随新闻开关生成。
 
 ### runtimeConfig.public
 
@@ -67,10 +58,7 @@ nitro: {
 
 ### vite.build
 
-内置富文本编辑器体积较大，用显式 `manualChunks` 切出 `vendor-ant-design`、
-`vendor-editor-document`、`vendor-vue`、`vendor-upload` 四个 vendor chunk，
-并把 `chunkSizeWarningLimit` 放宽到 3000KB。分包是否真的生效由
-`tests/unit/build-config.test.ts` 读 `.output` 产物校验。
+`resolveVendorChunk` 保留 `vendor-ant-design` 和 `vendor-vue`。构建后执行 `tests/unit/build-config.test.ts`，验证客户端清单、单个 JS 文件上限 3,000,000 字节和母版依赖边界。
 
 ### 其他要点
 

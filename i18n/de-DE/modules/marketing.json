@@ -1,61 +1,7 @@
 {
   "home": {
-    "title": "Moderner Nuxt-Starter für öffentliche Websites",
-    "lead": "Nuxt Modern Starter vereint Marketing-Seiten, Auth-Flows, mehrsprachige Inhalte, SEO-Routen und Docker/Nginx-Deployment-Standards in einer klaren Grundlage. Starten Sie damit eine SaaS-Website, ein Produkt-Frontend oder ein Content-Hub und ersetzen Sie Inhalte sowie Backend-Integrationen, wenn Ihr Produkt wächst.",
-    "primaryCta": "Jetzt starten",
-    "secondaryCta": "Preisbeispiel ansehen",
-    "stats": {
-      "pages": {
-        "value": "12+",
-        "label": "Wiederverwendbare Seiten und Content-Routen"
-      },
-      "modules": {
-        "value": "6",
-        "label": "Enthaltene Kern-Engineering-Module"
-      },
-      "deploy": {
-        "value": "4",
-        "label": "Hybride Rendering-Strategien nach Route"
-      }
-    },
-    "featuresTitle": "Die üblichen Bausteine für öffentliche Sites – bereits organisiert",
-    "featuresLead": "Inspiriert von der Nuxt SaaS Template-Hierarchie bietet die Startseite stärkere Feature-Karten für ein produktionsreifes Erscheinungsbild.",
-    "features": {
-      "design": {
-        "title": "Einheitliches Designsystem",
-        "description": "Auf Ant Design Vue und lokalen Theme-Tokens aufgebaut – Farbmodus, Radius, Schatten und Abstände bleiben konsistent."
-      },
-      "i18n": {
-        "title": "Lokalisierte Routen",
-        "description": "Sprachpräfixe, Umschaltung und lokalisierte Links sind für Marketing- und Content-Seiten bereit."
-      },
-      "seo": {
-        "title": "SEO-freundliche Seiten",
-        "description": "Start-, Preis-, Hilfe- und Artikelseiten haben erweiterbare SEO-Einstiegspunkte für die öffentliche Indexierung."
-      },
-      "auth": {
-        "title": "Kontoflows",
-        "description": "Login, Registrierung und Kontoseiten sind an den Basiszustand angebunden und bereit für ein echtes Backend."
-      },
-      "content": {
-        "title": "Content-Hub",
-        "description": "FAQ stammt aus lokaler Typed Config; News und Preise laden über die Public API und können später zu CMS oder Backend wechseln."
-      },
-      "deploy": {
-        "title": "Produktions-Deployment",
-        "description": "Docker, Nginx, SWR-Route-Regeln und Security-Header sind bereits im Starter enthalten."
-      }
-    },
-    "workflow": {
-      "title": "Ein kürzerer Weg vom Starter zum Go-live",
-      "lead": "Er bleibt leichtgewichtig und ergänzt die Fähigkeiten, Conversion und Content-Struktur, die ein SaaS-Frontend braucht.",
-      "steps": {
-        "routes": "Nutzen Sie zuerst Start-, Preis-, Hilfe- und News-Seiten, um öffentliche Informationen zu strukturieren.",
-        "content": "Ersetzen Sie als Nächstes i18n-Texte und Content-Quellen (Preise/News nutzen bereits die API und können zu einem CMS wechseln).",
-        "auth": "Verbinden Sie Ihr Backend-Kontosystem, wenn Sie Sessions, Rollen und die Produkt-App anbinden möchten."
-      }
-    },
-    "ctaTitle": "Nutzen Sie dieses Nuxt-Fundament, um schneller ein ausgereiftes Produkt-Frontend zu starten."
+    "title": "Willkommen",
+    "lead": "Melden Sie sich an oder erstellen Sie ein Konto, um Ihren Arbeitsbereich zu öffnen."
   },
   "about": {
     "title": "Für öffentliche Sites und leichte SaaS-Frontends",
@@ -75,7 +21,7 @@
     "story": {
       "title": "Projekthintergrund",
       "paragraphs": {
-        "origin": "Der Starter entstand aus wiederkehrenden Anforderungen bei SaaS-Websites und Produkt-Frontends: Marketing-Startseite, Preise, Hilfe, News, An-/Abmeldung sowie angemeldeter Arbeitsbereich und Editor-Beispiele.",
+        "origin": "Melden Sie sich an oder erstellen Sie ein Konto, um Ihren Arbeitsbereich zu öffnen.",
         "practice": "Standardmäßig Chinesisch als Hauptsprache mit Englisch unter /en, Mischung aus SSR/Prerender/SWR für öffentliche Seiten und sprachneutrale Produkt-Routen mit CSR.",
         "next": "Wenn Sie eine Nuxt-Vorlage für öffentliche Sites evaluieren, starten Sie mit dem README Quick Start und ersetzen Sie Texte, Inhalte und Backend-Integrationen für Ihr Produkt."
       }
@@ -97,7 +43,7 @@
     "resources": {
       "title": "Empfohlene Lektüre",
       "architecture": "docs/architecture.md — Verzeichnisverantwortung, Rendering-Strategie, Feature-Module und Laufzeitfluss",
-      "usage": "docs/usage.md — Seiten, Requests, SEO, Sprachen, Arbeitsbereich/Editor/Konto und Auth",
+      "usage": "Kontoeinstellungen",
       "conventions": "docs/conventions.md — Config-Grenzen, Request-Schichtung und Coding-Konventionen",
       "deployment": "docs/deployment.md — Validierung für lokales, Docker- und Nginx-Deployment"
     }

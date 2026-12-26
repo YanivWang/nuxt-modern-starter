@@ -13,8 +13,7 @@
 
 ### 产品路由（语言中性）
 
-- `/workspace`、`/workspace/templates`
-- `/docs/:id`、`/docs/new`
+- `/workspace`
 - `/account`
 
 **产品 URL 永远不带 `/en` 前缀。** 若用户访问 `/en/workspace`，middleware 会 **301** 到 `/workspace`。
@@ -25,16 +24,16 @@ UI 语言由 Pinia `languageStore` 控制，与 URL 路径解耦。
 
 配置来源：`config/routes.ts` → `nuxt.config.ts` 的 `routeRules`。
 
-| 策略                 | 路由                                    | 行为                                | 适用场景                   |
-| -------------------- | --------------------------------------- | ----------------------------------- | -------------------------- |
-| **prerender**        | `/`、`/about`、`/help` 及 `/en` 变体    | 构建时生成静态 HTML                 | 变化少、SEO 重要           |
-| **SWR 3600s**        | `/news`、`/news/**` 及各语言变体        | SSR + 1 小时 stale-while-revalidate | 内容来自 API、更新频率中等 |
-| **SSR**（默认）      | `/pricing`、`/sign-in` 等公开页         | 每次请求服务端渲染                  | 默认兜底                   |
-| **CSR** `ssr: false` | `/workspace/**`、`/docs/**`、`/account` | 纯客户端渲染                        | 强交互、依赖 session       |
+| 策略                 | 路由                                 | 行为                                | 适用场景                   |
+| -------------------- | ------------------------------------ | ----------------------------------- | -------------------------- |
+| **prerender**        | `/`、`/about`、`/help` 及 `/en` 变体 | 构建时生成静态 HTML                 | 变化少、SEO 重要           |
+| **SWR 3600s**        | `/news`、`/news/**` 及各语言变体     | SSR + 1 小时 stale-while-revalidate | 内容来自 API、更新频率中等 |
+| **SSR**（默认）      | `/pricing`、`/sign-in` 等公开页      | 每次请求服务端渲染                  | 默认兜底                   |
+| **CSR** `ssr: false` | `/workspace`、`/account`             | 纯客户端渲染                        | 强交互、依赖 session       |
 
 ```ts
 // config/routes.ts（摘要）
-export const productRoutePatterns = ['/workspace/**', '/docs/**', '/account']
+export const productRoutePatterns = ['/workspace', '/account']
 export const prerenderRoutes = ['/', '/about', '/help', '/en', '/en/about', '/en/help']
 // 每条 SWR 根路径必须同时注册裸路径与子树：
 // Nitro 为 swr 规则单独注册 handler，h3 router 里 '/news/**' 不匹配 '/news'
@@ -106,12 +105,10 @@ Nitro 升级导致算法漂移时会红 —— 这条风险由该测试在 CI �
 
 ### 登录产品区（语言中性 URL，不带 `/en` 前缀）
 
-| 页面   | 路由                     | 页面文件                        | 渲染方式 | 说明                                                                                                                  |
-| ------ | ------------------------ | ------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
-| 工作台 | `/workspace`             | `workspace/index.vue`           | **CSR**  | 需 `auth` 中间件；列表/删除；创建跳转 `/docs/new`                                                                     |
-| 模板   | `/workspace/templates`   | `workspace/templates/index.vue` | **CSR**  | 占位 UI                                                                                                               |
-| 编辑器 | `/docs/:id`、`/docs/new` | `docs/[id].vue`                 | **CSR**  | YanivEditor；`WORKSPACE_NEW_PROJECT_ID`（`/docs/new`）+ `ensureDraftProject`；`EDITOR_AUTOSAVE_DEBOUNCE_MS`（2000ms） |
-| 账户   | `/account`               | `account.vue`                   | **CSR**  | profile + 退出                                                                                                        |
+| 页面   | 路由         | 页面文件              | 渲染方式 | 说明                    |
+| ------ | ------------ | --------------------- | -------- | ----------------------- |
+| 工作台 | `/workspace` | `workspace/index.vue` | CSR      | auth、noindex、欢迎视图 |
+| 账户   | `/account`   | `account.vue`         | **CSR**  | profile + 退出          |
 
 > 未单独配置 `routeRules` 的公开路由均走 **SSR（默认）**；产品区由 `csrRouteRules` 统一设为 **CSR**。
 
@@ -135,12 +132,10 @@ Nitro 升级导致算法漂移时会红 —— 这条风险由该测试在 CI �
 
 ### 登录产品区
 
-| 页面   | 亮点                                                                                                                                                                                                                                                     |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 工作台 | `product` layout + ProductShell 侧边栏；项目卡片网格；idle 预加载编辑器路由与 chunk；删除确认；noindex                                                                                                                                                   |
-| 模板   | 6 张虚线占位卡片 + `a-empty` 空状态；无 API，可安全替换为真实模板功能                                                                                                                                                                                    |
-| 编辑器 | `editor` 全屏 layout；`/docs/new` 草稿模式，首次非空保存后 `replace` 到 `/docs/:id`；`cachedProject` 防切换闪烁；YanivEditor（`mode: edit`、`preset: full`、`appearance: custom`）；2s debounce 自动保存 + 路由离开 flush；标题同步 project/document API |
-| 账户   | `account` layout + AccountShell；头像 / 昵称 / 扩展 profile 字段；API 失败可重试；退出后回本地化首页                                                                                                                                                     |
+| 页面   | 亮点                                                                                                 |
+| ------ | ---------------------------------------------------------------------------------------------------- |
+| 工作台 | `product` 布局下的欢迎视图和账户入口                                                                 |
+| 账户   | `account` layout + AccountShell；头像 / 昵称 / 扩展 profile 字段；API 失败可重试；退出后回本地化首页 |
 
 ## 路由决策流程
 
@@ -198,3 +193,7 @@ export const PUBLIC_PAGE_PATHS = ['/', '/pricing', '/about', '/help', '/news']
 
 - [请求与数据流](/architecture/data-flow)
 - [添加公开页面](/development/add-page)
+
+## 可选页面
+
+`OPTIONAL_PAGES` 默认全部关闭。`enabledPageFile` 筛选页面文件，`navigationFor` 同步导航。`localesFor` 与 `publicLocalizedPaths` 只公开有内容的地址。可选页面表格描述开启后的行为。

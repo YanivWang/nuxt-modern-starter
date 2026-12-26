@@ -1,45 +1,4 @@
-#!/usr/bin/env node
-/*
-  【文件职责】
-    E2E 桩后端：用零依赖 Node http server 实现 nuxt-modern-starter-api 的请求契约
-    （统一 { code, message, data } 信封、Bearer 鉴权、项目 / 文档 / 公开内容端点）。
-    它同时是「前端假设的后端契约」的可执行文档 —— 契约漂移会让 E2E 直接失败。
-
-  【架构位置】
-    tests/e2e — 仅供 Playwright webServer 启动，不参与应用构建，也不进 Docker 镜像。
-
-  【主要导出 / 路由】
-    createStubApiServer、resetStubState、stubRoutes（供 tests/unit/stub-api-contract.test.ts 用）。
-    直接 node 运行时才会监听 STUB_API_PORT，被 import 时不监听。
-
-    路由统一挂在 API_PREFIX（/api/v1）下，路由表里写的是剥掉前缀后的相对路径，
-    与前端 adapter 的写法一致：
-    POST /login|register|refresh|logout、GET /me|/me/profile、
-    GET|POST /projects（列表分页：limit/offset）、GET|PATCH|DELETE /projects/:id、
-    GET|PATCH /documents/:id、GET /content/news|/content/news/:slug|/content/pricing、
-    POST /__reset（仅测试用，重置内存状态）
-
-  【渲染 / 数据】
-    进程内内存状态；每个 spec 通过 POST /api/v1/__reset 拿到确定性初始数据，
-    可传 { projects: N } 生成 N 条项目，用于验证「加载更多」的翻页行为。
-
-    GET /api/v1/projects 的分页语义与后端 shared/http/pagination 保持一致：
-    limit 默认 20、上限 100，offset 默认 0，hasMore = offset + 本页条数 < total，
-    排序 updatedAt DESC。桩与真实后端在这里必须逐字段一致 —— 它就是契约本身。
-    公开内容端点必须真实存在：/news 与 /pricing 是 SSR / SWR 页面，
-    请求由 Nitro 在服务端发出，浏览器侧的 route 拦截够不到。
-
-  【边界与注意】
-    只实现 E2E 用得到的**端点**，但已实现端点的成功响应必须与真实后端逐字段等价 ——
-    tests/unit/stub-api-contract.test.ts 会用 contracts/openapi.yaml 逐条校验状态码与响应体。
-    桩比真实后端少返回字段时，E2E 会在一份现实中不存在的响应上通过。
-
-    唯一刻意的偏差：鉴权失败返回 HTTP 200 + 业务 code 401（真实后端是 HTTP 401 + ErrorBody），
-    用于验证前端 assertApiSuccess 对「HTTP 成功但业务失败」这条分支的处理。
-    契约校验因此只覆盖成功响应。
-    前缀必须与真实后端一致：后端已下线无版本的 /api 别名，只提供 /api/v1。
-    桩这边同样不提供别名 —— 否则前端把 base 写错，E2E 依然会绿。
-*/
+// 【文件职责】提供账户和可选内容桩。独立启动时仅开放测试配置指定的接口。
 import { createServer } from 'node:http'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -84,46 +43,6 @@ const userProfile = {
   updatedAt: '2026-07-09T00:00:00.000Z'
 }
 
-/**
- * 生成第 n 个种子项目；updatedAt 递减，保证与后端一样按 updatedAt DESC 稳定排序。
- * status / slideCount 前端当前不消费，但后端 ProjectDto 里是必填 ——
- * 桩少返回它们就不再是「真实后端的等价物」，契约测试会失败。
- */
-const seedProject = (n) => ({
-  id: `project_${n}`,
-  workspaceId: 'workspace_1',
-  documentId: `document_${n}`,
-  title: n === 1 ? 'Quarterly plan' : `Seeded project ${n}`,
-  description: null,
-  status: 'draft',
-  slideCount: 0,
-  accent: 'violet',
-  updatedAt: new Date(Date.UTC(2026, 6, 9, 0, 0, 0) - n * 60_000).toISOString()
-})
-
-const seed = (projectCount = 1) => ({
-  projects: Array.from({ length: projectCount }, (_, index) => seedProject(index + 1)),
-  documents: Object.fromEntries(
-    Array.from({ length: projectCount }, (_, index) => {
-      const n = index + 1
-      return [
-        `document_${n}`,
-        {
-          id: `document_${n}`,
-          projectId: `project_${n}`,
-          title: n === 1 ? 'Quarterly plan' : `Seeded project ${n}`,
-          content: '<p>Existing content</p>',
-          updatedAt: seedProject(n).updatedAt
-        }
-      ]
-    })
-  ),
-  nextId: projectCount + 1
-})
-
-let state = seed()
-
-/** 与后端 paginationQuerySchema 同语义：limit 默认 20 / 1~100，offset 默认 0 / 非负 */
 const DEFAULT_PAGE_LIMIT = 20
 const MAX_PAGE_LIMIT = 100
 
@@ -253,7 +172,7 @@ const pricingPage = {
       period: '/mo',
       description: 'For a shipping product team.',
       cta: 'Start trial',
-      features: ['Workspace', 'Editor', 'Autosave']
+      features: ['Workspace', 'Profile', 'Support']
     },
     {
       key: 'custom',
@@ -293,9 +212,8 @@ const routes = [
     method: 'POST',
     match: (p) => p === '/__reset',
     handle: async (req, res) => {
-      const body = await readBody(req)
-      const count = Number(body?.projects)
-      resetStubState(Number.isFinite(count) && count >= 0 ? count : 1)
+      await readBody(req)
+      resetStubState()
       send(res, 200, envelope(null))
     }
   },
@@ -407,161 +325,6 @@ const routes = [
         : unauthorized(res)
   },
   {
-    contract: 'GET /projects',
-    method: 'GET',
-    match: (p) => p === '/projects',
-    handle: (req, res, { searchParams }) => {
-      if (!isAuthorized(req)) return unauthorized(res)
-
-      const page = parsePagination(searchParams)
-
-      if (!page) {
-        return send(res, 400, envelope(null, 400, 'limit 或 offset 不合法'))
-      }
-
-      const { limit, offset } = page
-      // 与后端一致按 updatedAt DESC 排序后再切片，否则翻页会出现重复或漏项
-      const ordered = [...state.projects].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-      const rows = ordered.slice(offset, offset + limit)
-
-      send(
-        res,
-        200,
-        envelope({
-          projects: rows,
-          pagination: {
-            total: ordered.length,
-            limit,
-            offset,
-            // hasMore 由服务端算，前端不推断（见 app/types/workspace-project.ts）
-            hasMore: offset + rows.length < ordered.length
-          }
-        })
-      )
-    }
-  },
-  {
-    contract: 'POST /projects',
-    method: 'POST',
-    match: (p) => p === '/projects',
-    handle: async (req, res) => {
-      if (!isAuthorized(req)) return unauthorized(res)
-
-      const body = await readBody(req)
-      const id = `project_${state.nextId}`
-      const documentId = `document_${state.nextId}`
-      state.nextId += 1
-
-      const project = {
-        id,
-        workspaceId: 'workspace_1',
-        documentId,
-        title: body.title || 'Untitled',
-        description: body.description ?? null,
-        status: 'draft',
-        slideCount: 0,
-        accent: 'blue',
-        updatedAt: new Date().toISOString()
-      }
-      const document = {
-        id: documentId,
-        projectId: id,
-        title: project.title,
-        content: '<p></p>',
-        updatedAt: project.updatedAt
-      }
-
-      state.projects = [project, ...state.projects]
-      state.documents[documentId] = document
-
-      // 真实后端创建成功回 201（信封里的 code 仍是 200）
-      send(res, 201, envelope({ project, document }))
-    }
-  },
-  {
-    contract: 'GET /projects/{projectId}',
-    method: 'GET',
-    match: (p) => /^\/projects\/[^/]+$/.test(p),
-    handle: (req, res, { pathname }) => {
-      if (!isAuthorized(req)) return unauthorized(res)
-
-      const id = pathname.split('/').pop()
-      const project = state.projects.find((item) => item.id === id)
-
-      return project
-        ? send(res, 200, envelope({ project }))
-        : send(res, 200, envelope(null, 404, 'Project not found'))
-    }
-  },
-  {
-    contract: 'PATCH /projects/{projectId}',
-    method: 'PATCH',
-    match: (p) => /^\/projects\/[^/]+$/.test(p),
-    handle: async (req, res, { pathname }) => {
-      if (!isAuthorized(req)) return unauthorized(res)
-
-      const id = pathname.split('/').pop()
-      const project = state.projects.find((item) => item.id === id)
-
-      if (!project) return send(res, 200, envelope(null, 404, 'Project not found'))
-
-      const body = await readBody(req)
-      Object.assign(project, body, { updatedAt: new Date().toISOString() })
-
-      send(res, 200, envelope({ project }))
-    }
-  },
-  {
-    contract: 'DELETE /projects/{projectId}',
-    method: 'DELETE',
-    match: (p) => /^\/projects\/[^/]+$/.test(p),
-    handle: (req, res, { pathname }) => {
-      if (!isAuthorized(req)) return unauthorized(res)
-
-      const id = pathname.split('/').pop()
-      state.projects = state.projects.filter((item) => item.id !== id)
-
-      send(res, 200, envelope(null))
-    }
-  },
-  {
-    contract: 'GET /documents/{documentId}',
-    method: 'GET',
-    match: (p) => /^\/documents\/[^/]+$/.test(p),
-    handle: (req, res, { pathname }) => {
-      if (!isAuthorized(req)) return unauthorized(res)
-
-      const document = state.documents[pathname.split('/').pop()]
-
-      return document
-        ? send(res, 200, envelope({ document }))
-        : send(res, 200, envelope(null, 404, 'Document not found'))
-    }
-  },
-  {
-    contract: 'PATCH /documents/{documentId}',
-    method: 'PATCH',
-    match: (p) => /^\/documents\/[^/]+$/.test(p),
-    handle: async (req, res, { pathname }) => {
-      if (!isAuthorized(req)) return unauthorized(res)
-
-      const id = pathname.split('/').pop()
-      const document = state.documents[id]
-
-      if (!document) return send(res, 200, envelope(null, 404, 'Document not found'))
-
-      const body = await readBody(req)
-      Object.assign(document, body, { updatedAt: new Date().toISOString() })
-
-      const project = state.projects.find((item) => item.id === document.projectId)
-      if (project && typeof body.title === 'string') {
-        project.title = body.title
-      }
-
-      send(res, 200, envelope({ document }))
-    }
-  },
-  {
     contract: 'GET /content/news',
     method: 'GET',
     match: (p) => p === '/content/news',
@@ -617,8 +380,7 @@ const routes = [
 export const stubRoutes = routes
 
 /** 重置进程内内存状态；POST /__reset 与单测共用同一份逻辑。 */
-export const resetStubState = (projectCount = 1) => {
-  state = seed(projectCount)
+export const resetStubState = () => {
   accounts = seedAccounts()
 }
 
@@ -626,7 +388,7 @@ export const resetStubState = (projectCount = 1) => {
  * 只建服务器、不监听：契约单测用 listen(0) 拿一个空闲端口，
  * 不去抢开发机上可能已被占用的固定端口。
  */
-export const createStubApiServer = () =>
+export const createStubApiServer = ({ news = true, pricing = true } = {}) =>
   createServer(async (req, res) => {
     if (req.method === 'OPTIONS') {
       return send(res, 204, null)
@@ -644,7 +406,13 @@ export const createStubApiServer = () =>
     const apiPath = pathname.slice(API_PREFIX.length) || '/'
     const route = routes.find((item) => item.method === req.method && item.match(apiPath))
 
-    if (!route) {
+    const disabled =
+      (!news && apiPath.startsWith('/content/news')) || (!pricing && apiPath === '/content/pricing')
+    if (!route || disabled) {
+      if (runAsScript) {
+        console.error('Unexpected API request', req.method, apiPath)
+        return send(res, 500, envelope(null, 500, 'Unexpected API request'))
+      }
       return send(res, 200, envelope(null, 404, `No stub route for ${req.method} ${apiPath}`))
     }
 
@@ -657,7 +425,10 @@ const runAsScript =
   Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 
 if (runAsScript) {
-  createStubApiServer().listen(PORT, () => {
+  createStubApiServer({
+    news: process.env.E2E_NEWS === '1',
+    pricing: process.env.E2E_PRICING === '1'
+  }).listen(PORT, '127.0.0.1', () => {
     console.log(`[stub-api] listening on http://127.0.0.1:${PORT}`)
   })
 }

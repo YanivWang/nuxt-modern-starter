@@ -15,7 +15,7 @@
     - mock：无（真的把桩跑起来发请求）
 
   【渲染 / 数据】
-    每个用例前 resetStubState(1)，因此 project_1 / document_1 恒定存在。
+    每个用例前 resetStubState()，账户资料和登录状态相互隔离。
 
   【边界与注意】
     E2E 跑的是桩，不是真实后端。桩少返回一个后端必填字段，整轮 E2E 就是在一份
@@ -61,17 +61,6 @@ const CASES: StubCase[] = [
   { contract: 'GET /me', path: '/me' },
   { contract: 'GET /me/profile', path: '/me/profile' },
   { contract: 'PATCH /me/profile', path: '/me/profile', body: { nickname: 'Alice Smith' } },
-  { contract: 'GET /projects', path: '/projects' },
-  { contract: 'POST /projects', path: '/projects', body: { title: '契约项目' } },
-  { contract: 'GET /projects/{projectId}', path: '/projects/project_1' },
-  { contract: 'PATCH /projects/{projectId}', path: '/projects/project_1', body: { title: '改名' } },
-  { contract: 'DELETE /projects/{projectId}', path: '/projects/project_1' },
-  { contract: 'GET /documents/{documentId}', path: '/documents/document_1' },
-  {
-    contract: 'PATCH /documents/{documentId}',
-    path: '/documents/document_1',
-    body: { content: '<p>x</p>' }
-  },
   { contract: 'GET /content/news', path: '/content/news', anonymous: true },
   {
     contract: 'GET /content/news/{slug}',
@@ -113,8 +102,8 @@ afterAll(async () => {
 })
 
 beforeEach(() => {
-  // 每个用例都从同一份种子出发：DELETE 用例会删掉 project_1
-  resetStubState(1)
+  // 每个用例都从同一份种子出发
+  resetStubState()
 })
 
 describe('E2E stub API contract', () => {

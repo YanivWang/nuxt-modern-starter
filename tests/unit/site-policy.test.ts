@@ -1,8 +1,12 @@
 // 【文件职责】将 16 种模块组合与导航、产品鉴权及实际源码对照。
 import { readFileSync } from 'node:fs'
-import { describe, it, expect } from 'vitest'
+import { fetchNewsSlugs, buildRobotsTxt } from '../../server/utils/seo'
+import { getNewsRevalidatePaths } from '../../server/utils/revalidate'
+import { describe, it, expect, vi } from 'vitest'
 import {
   enabledRules,
+  publicLocalizedPaths,
+  swrRouteRules,
   activeRules,
   navigationFor,
   resolveRule,
@@ -60,4 +64,28 @@ describe('publishing rules', () => {
     if (canonical) expect(decision).toMatchObject({ type: 'redirect', path: canonical })
     else expect(decision.type).not.toBe('redirect')
   })
+})
+
+it('does not publish retired routes or request disabled content', async () => {
+  const paths = publicLocalizedPaths()
+  for (const path of ['/workspace/templates', '/docs/new', '/docs/1']) {
+    expect(resolveRule(path)).toBeUndefined()
+    expect(paths).not.toContain(path)
+  }
+  expect(buildRobotsTxt('https://example.com')).not.toContain('Disallow: /docs/')
+  for (const [name, enabled] of Object.entries(OPTIONAL_PAGES)) {
+    expect(paths.includes('/' + name)).toBe(enabled)
+  }
+  if (!OPTIONAL_PAGES.news) {
+    const fetchMock = vi.fn()
+    vi.stubGlobal('$fetch', fetchMock)
+    try {
+      expect(swrRouteRules).toEqual([])
+      expect(getNewsRevalidatePaths('example')).toEqual([])
+      expect(await fetchNewsSlugs('https://example.com/api/v1')).toEqual({ slugs: [], total: 0 })
+      expect(fetchMock).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  }
 })

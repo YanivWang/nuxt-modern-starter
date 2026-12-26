@@ -9,11 +9,8 @@
     "terms": "Terma",
     "privacy": "Privasi"
   },
-  "brand": {
-    "tagline": "Starter Nuxt moden untuk laman web awam"
-  },
   "seo": {
-    "defaultDescription": "Starter Nuxt 4 boleh guna semula untuk laman pemasaran, halaman SEO, dan frontend SaaS ringan."
+    "defaultDescription": "Log masuk atau cipta akaun untuk membuka ruang kerja anda."
   },
   "common": {
     "switchLanguage": "Tukar bahasa",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "Ruang kerja",
-    "themeTemplates": "Templat tema",
     "pricing": "Harga"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "Tetapan akaun"
-  },
-  "templates": {
-    "empty": "Templat tema akan datang tidak lama lagi."
   },
   "error": {
     "title": "Halaman tidak dijumpai",

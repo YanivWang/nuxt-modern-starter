@@ -37,7 +37,7 @@ feature 之间不互相 import。`pnpm depcruise` 守。
 
 - **请求实现** → 一律 `app/api/`（客户端工厂在 `app/api/clients.ts`）
 - **feature 里只留门面** → `app/features/<域>/api.ts`。样本：
-  `app/features/editor/api.ts` 的 `fetchEditorDocument` / `saveEditorDocument`
+  资料读取和更新的实现 `fetchProfileApi`、`updateProfileApi` 位于 `app/api/auth.ts`。
 - **响应类型跟着端点走**，不要放在 feature 里再让 api 反向 import
 
 ### ③ 技术能力，还是业务代码（主轴）

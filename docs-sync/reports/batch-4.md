@@ -1,15 +1,14 @@
 # Batch 4 Report: stores + layouts + components + app-root
 
-Generated: 2026-09-05（深度审阅 + doc-claims 证据）
+Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 
-## 已读文件（24/24）
+## 已读文件（23/23）
 
 - app/app.vue
 - app/components/base/AppContainer.vue
 - app/components/base/BaseButton.vue
 - app/components/base/BaseLogo.vue
 - app/components/base/BasePicture.vue
-- app/components/base/NewsArticleList.vue
 - app/components/base/PageContainer.vue
 - app/components/layout/AppFooter.vue
 - app/components/layout/AppHeader.vue
@@ -19,10 +18,10 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 - app/components/layout/LanguageSwitcher.vue
 - app/components/layout/ThemeSwitch.vue
 - app/components/layout/UserAccountMenu.vue
+- app/components/layout/WorkspacePanel.vue
 - app/error.vue
 - app/layouts/account.vue
 - app/layouts/default.vue
-- app/layouts/editor.vue
 - app/layouts/empty.vue
 - app/layouts/product.vue
 - app/stores/auth.ts
@@ -59,6 +58,6 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 
 ## 完成标准
 
-- [x] 已读文件数量 = 24
+- [x] 已读文件数量 = 23
 - [x] doc-claims 关联符号可在源码定位（见上表 evidenceHint）
 - [x] `pnpm docs:sync:check --batch 4`

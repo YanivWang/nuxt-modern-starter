@@ -21,7 +21,7 @@
     全局 middleware，SSR 与 CSR 导航均执行；不拉 API，仅解析 path 并加载 i18n messages。
 
   【边界与注意】
-    产品 URL 语言中性（/workspace、/docs/**、/account）；/en/workspace 等 301 到 canonical。
+    产品 URL 语言中性（/workspace、/account）；/en/workspace 等 301 到 canonical。
     /sign-in、/sign-up 不在 PUBLIC_PAGE_PATHS，但仍走 locale 解析（默认 zh-CN 或 /en 前缀）。
     不支持的语言前缀（如 /xx/*）返回 404（error.unsupportedLanguage）。
 */

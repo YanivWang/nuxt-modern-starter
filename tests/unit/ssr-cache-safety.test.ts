@@ -133,6 +133,8 @@ const publicEntryFiles = () => {
     }
   }
   visit('app/pages/[[language]]')
+  for (const feature of ['home', 'news', 'pricing', 'about', 'help'])
+    visit('app/features/' + feature)
   return files
 }
 
@@ -211,5 +213,6 @@ describe('cacheable surfaces do not render session state on the server', () => {
   it('actually reaches the header through the public component graph', () => {
     // 守住上面那条断言的前提：可达性解析真的走到了顶栏
     expect(cacheableSurfaceFiles()).toContain('app/components/layout/AppHeader.vue')
+    expect(cacheableSurfaceFiles()).toContain('app/features/home/components/HomeView.vue')
   })
 })

@@ -1,61 +1,7 @@
 {
   "home": {
-    "title": "Nuxt starter สมัยใหม่สำหรับเว็บไซต์สาธารณะ",
-    "lead": "Nuxt Modern Starter รวมหน้าการตลาด auth flow เนื้อหาหลายภาษา SEO route และค่าเริ่มต้นการ deploy Docker/Nginx ไว้ในฐานที่เรียบง่าย ใช้เปิดตัวเว็บ SaaS frontend ผลิตภัณฑ์ หรือ content hub แล้วค่อย ๆ แทนที่เนื้อหาและการเชื่อมต่อ backend ตามการเติบโตของผลิตภัณฑ์",
-    "primaryCta": "เริ่มสร้าง",
-    "secondaryCta": "ดูตัวอย่างราคา",
-    "stats": {
-      "pages": {
-        "value": "12+",
-        "label": "หน้าและ route เนื้อหาที่ใช้ซ้ำได้"
-      },
-      "modules": {
-        "value": "6",
-        "label": "โมดูลวิศวกรรมหลักที่รวมไว้"
-      },
-      "deploy": {
-        "value": "4",
-        "label": "กลยุทธ์ hybrid rendering ตาม route"
-      }
-    },
-    "featuresTitle": "บล็อกสร้างเว็บสาธารณะทั่วไป จัดระเบียบไว้แล้ว",
-    "featuresLead": "อิงลำดับชั้นของ Nuxt SaaS Template หน้าแรกต่อเนื่องจาก hero ด้วยการ์ดฟีเจอร์ที่พร้อมใช้งานจริง",
-    "features": {
-      "design": {
-        "title": "ระบบดีไซน์แบบรวมศูนย์",
-        "description": "สร้างบน Ant Design Vue และ theme token ในเครื่อง ให้โหมดสี มุมโค้ง เงา และระยะห่างสอดคล้องกัน"
-      },
-      "i18n": {
-        "title": "Localized routing",
-        "description": "prefix ภาษา การสลับ และลิงก์แปลภาษาพร้อมใช้สำหรับหน้าการตลาดและเนื้อหา"
-      },
-      "seo": {
-        "title": "หน้าเป็นมิตรกับ SEO",
-        "description": "หน้าแรก ราคา ความช่วยเหลือ และบทความมีจุดเข้า SEO ที่ขยายได้สำหรับการ index สาธารณะ"
-      },
-      "auth": {
-        "title": "ขั้นตอนบัญชี",
-        "description": "หน้า login สมัคร และบัญชีเชื่อมกับ state พื้นฐานและพร้อมเชื่อม backend จริง"
-      },
-      "content": {
-        "title": "ศูนย์เนื้อหา",
-        "description": "FAQ จาก typed local config ข่าวและราคาผ่าน Public API ย้ายไป CMS หรือ backend ได้ภายหลัง"
-      },
-      "deploy": {
-        "title": "Production deployment",
-        "description": "Docker Nginx SWR route rules และ security headers อยู่ใน starter แล้ว"
-      }
-    },
-    "workflow": {
-      "title": "เส้นทางสั้นลงจาก starter สู่ launch",
-      "lead": "ยังคงเบา แต่เพิ่มความสามารถ conversion และโครงสร้างเนื้อหาที่ frontend SaaS ต้องการ",
-      "steps": {
-        "routes": "ใช้หน้าแรก ราคา ความช่วยเหลือ และข่าวจัดระเบียบข้อมูลสาธารณะก่อน",
-        "content": "แทนที่ข้อความ i18n และแหล่งเนื้อหา (ราคา/ข่าวใช้ API แล้ว ย้าย CMS ได้)",
-        "auth": "เชื่อมระบบบัญชี backend เมื่อพร้อมจัดการ session บทบาท และแอปผลิตภัณฑ์"
-      }
-    },
-    "ctaTitle": "ใช้ฐาน Nuxt นี้เปิดตัว frontend ผลิตภัณฑ์ที่สมบูรณ์ได้เร็วขึ้น"
+    "title": "ยินดีต้อนรับ",
+    "lead": "เข้าสู่ระบบหรือสร้างบัญชีเพื่อเปิดพื้นที่ทำงานของคุณ"
   },
   "about": {
     "title": "สร้างมาเพื่อเว็บสาธารณะและ frontend SaaS แบบเบา",
@@ -75,7 +21,7 @@
     "story": {
       "title": "ที่มาของโปรเจกต์",
       "paragraphs": {
-        "origin": "starter มาจากความต้องการซ้ำ ๆ บนเว็บ SaaS และ frontend ผลิตภัณฑ์: หน้าแรกการตลาด ราคา ความช่วยเหลือ ข่าว login/register และตัวอย่าง workspace กับ editor หลัง login",
+        "origin": "เข้าสู่ระบบหรือสร้างบัญชีเพื่อเปิดพื้นที่ทำงานของคุณ",
         "practice": "ค่าเริ่มต้นเป็นภาษาจีน อังกฤษอยู่ที่ /en ผสม SSR/prerender/SWR สำหรับหน้าสาธารณะ และ route ผลิตภัณฑ์เป็นกลางภาษาด้วย CSR",
         "next": "หากกำลังประเมิน template Nuxt สำหรับเว็บสาธารณะ เริ่มจาก README quick start แล้วแทนที่ข้อความ เนื้อหา และการเชื่อม backend"
       }
@@ -97,7 +43,7 @@
     "resources": {
       "title": "แนะนำให้อ่าน",
       "architecture": "docs/architecture.md — ความรับผิดชอบของไดเรกทอรี กลยุทธ์ rendering โมดูล และ runtime flow",
-      "usage": "docs/usage.md — หน้า request SEO ภาษา workspace/editor/บัญชี และ auth",
+      "usage": "การตั้งค่าบัญชี",
       "conventions": "docs/conventions.md — ขอบเขต config ชั้น request และข้อตกลงการเขียนโค้ด",
       "deployment": "docs/deployment.md — ตรวจสอบ deploy แบบ local Docker และ Nginx"
     }

@@ -17,7 +17,7 @@
     无 — 纯 path 计算；内部链接应使用 localePath 而非硬编码 /en。
 
   【边界与注意】
-    产品 URL（/workspace、/docs/**、/account）localePath 不加语言前缀。
+    产品 URL（/workspace、/account）localePath 不加语言前缀。
     修改规则需同步 tests/unit/locale-path.test.ts。
 */
 import { DEFAULT_LOCALE, SITE_LOCALE_PREFIX_MAP, type SupportedLocale } from '../../config/site'
@@ -33,7 +33,7 @@ export const useLocalePath = () => {
 
   /**
    * 为公开页 path 加语言前缀；默认语言（zh-CN）无前缀。
-   * 产品 path（/workspace、/docs/**、/account）语言中性，原样返回。
+   * 产品 path（/workspace、/account）语言中性，原样返回。
    */
   const localePath = (path: string, locale = languageStore.currentLanguage) => {
     const relativePath = relativeLangPath(path)

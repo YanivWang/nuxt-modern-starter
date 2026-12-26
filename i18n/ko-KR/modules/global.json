@@ -9,11 +9,8 @@
     "terms": "이용약관",
     "privacy": "개인정보 보호"
   },
-  "brand": {
-    "tagline": "공개 웹사이트를 위한 모던 Nuxt 스타터"
-  },
   "seo": {
-    "defaultDescription": "마케팅 사이트, SEO 페이지, 경량 SaaS 프론트엔드를 위한 재사용 가능한 Nuxt 4 스타터."
+    "defaultDescription": "로그인하거나 계정을 만들어 작업 공간을 여세요."
   },
   "common": {
     "switchLanguage": "언어 변경",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "워크스페이스",
-    "themeTemplates": "테마 템플릿",
     "pricing": "요금"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "계정 설정"
-  },
-  "templates": {
-    "empty": "테마 템플릿이 곧 제공됩니다."
   },
   "error": {
     "title": "페이지를 찾을 수 없습니다",

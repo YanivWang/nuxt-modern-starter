@@ -1,11 +1,10 @@
 # Batch 7 Report: server + assets/styles
 
-Generated: 2026-09-05（深度审阅 + doc-claims 证据）
+Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 
-## 已读文件（25/25）
+## 已读文件（24/24）
 
 - app/assets/styles/main.scss
-- app/assets/styles/patterns/_editor.scss
 - app/assets/styles/patterns/_home.scss
 - app/assets/styles/patterns/_page.scss
 - app/assets/styles/patterns/_product.scss
@@ -51,7 +50,7 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 | claim           | 文档                                  | evidenceHint                                                                                                                         |
 | --------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | dataflow-008    | `docs-site/architecture/data-flow.md` | nuxt.config.ts:3 (revalidateSecret)                                                                                                  |
-| seo-001         | `docs-site/architecture/seo.md`       | config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)                                                            |
+| seo-001         | `docs-site/architecture/seo.md`       | config/routes.ts:1 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)                                                          |
 | overview-002    | `docs-site/architecture/overview.md`  | app/middleware/locale.global.ts:16 (localizedProductPathToCanonical); app/middleware/locale.global.ts:4 (resolveLocaleRouteDecision) |
 | env-002         | `docs-site/deployment/env.md`         | server/api/revalidate.post.ts:49 (revalidateSecret)                                                                                  |
 | docs-deploy-002 | `docs/deployment.md`                  | server/api/revalidate.post.ts:49 (revalidateSecret)                                                                                  |
@@ -62,6 +61,6 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 
 ## 完成标准
 
-- [x] 已读文件数量 = 25
+- [x] 已读文件数量 = 24
 - [x] doc-claims 关联符号可在源码定位（见上表 evidenceHint）
 - [x] `pnpm docs:sync:check --batch 7`

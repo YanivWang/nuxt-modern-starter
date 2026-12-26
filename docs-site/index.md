@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Nuxt Modern Starter
   text: 完整架构文档
-  tagline: 通用 SaaS 前端基座 — 从零理解公开官网、SEO、多语言、账号、工作台、项目、编辑器、请求、主题与部署
+  tagline: 多语言官网、账号、工作台和可选内容模块
   actions:
     - theme: brand
       text: 快速开始
@@ -19,7 +19,6 @@ features:
     details: 公开 SEO 站与登录产品区分离：路由、渲染、数据、模块边界清晰，新人可按图索骥写代码。
   - icon: ⚡
     title: 混合渲染
-    details: SSR + prerender + SWR + CSR 按路由分层，营销页可缓存，编辑器/工作台保持会话感知。
   - icon: 🔌
     title: 分层请求
     details: public / auth / product 三类 API 客户端，统一 { code, message, data } 信封与 401 单飞刷新。
@@ -33,8 +32,8 @@ features:
     title: 部署就绪
     details: Nitro node-server、Docker、Compose、Nginx 样例与完整环境变量说明。
   - icon: 📝
-    title: 工作台与编辑器
-    details: 项目列表/删除、/docs/new 草稿创建、YanivEditor 编辑器（`EDITOR_AUTOSAVE_DEBOUNCE_MS` 2s 自动保存）、账户中心与可选主题模板占位。
+    title: 工作台与账户
+    details: 登录后进入工作台，通过 updateProfileApi 保存昵称。
 ---
 
 ## 文档适合谁读？

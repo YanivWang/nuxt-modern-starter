@@ -1,5 +1,23 @@
 [
   {
+    "key": "common.error",
+    "de-DE": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "en-US": "Something went wrong. Please try again.",
+    "es-ES": "Algo salió mal. Inténtalo de nuevo.",
+    "fr-FR": "Une erreur est survenue. Veuillez réessayer.",
+    "id-ID": "Terjadi kesalahan. Silakan coba lagi.",
+    "ja-JP": "問題が発生しました。もう一度お試しください。",
+    "ko-KR": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "ms-MY": "Sesuatu tidak kena. Sila cuba lagi.",
+    "ph-PH": "May naganap na error. Pakisubukang muli.",
+    "pt-BR": "Algo deu errado. Tente novamente.",
+    "pt-PT": "Ocorreu um erro. Tente novamente.",
+    "ru-RU": "Что-то пошло не так. Попробуйте снова.",
+    "th-TH": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",
+    "zh-CN": "操作失败，请稍后重试",
+    "zh-HK": "操作失敗，請稍後重試"
+  },
+  {
     "key": "common.rateLimit",
     "de-DE": "Zu viele Anfragen. Bitte warten.",
     "en-US": "Too many requests. Try again later.",

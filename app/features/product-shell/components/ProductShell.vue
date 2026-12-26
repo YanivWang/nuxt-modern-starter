@@ -1,13 +1,13 @@
 <!--
   【文件职责】
     产品区 shell：左侧 sidebar（Logo + 主导航 + footer 定价链接）+ AppShellHeader + 主内容 slot。
-    包裹 workspace / templates 等产品页，editor layout 不使用本 shell。
+    包裹 工作台与下游业务页。
 
   【架构位置】
     登录产品区 — app/features/product-shell，由 app/layouts/product.vue 挂载。
 
   【主要导出 / 路由】
-    ProductShell；侧栏链到 /workspace、/workspace/templates、/pricing
+    ProductShell；侧栏链到 /workspace、/pricing
 
   【依赖关系】
     - 依赖：config productNavItems / productFooterNavItems、BaseLogo、AppShellHeader、useLocalePath
@@ -20,7 +20,7 @@
     navIconMap 须与 config icon 字段同步；账户入口仅在 AppShellHeader UserAccountMenu。
 -->
 <script setup lang="ts">
-import { FolderOutlined, LayoutOutlined, TagOutlined } from '~/utils/antdIcon'
+import { FolderOutlined, TagOutlined } from '~/utils/antdIcon'
 import { productFooterNavItems, productNavItems } from '../config'
 
 const { localePath } = useLocalePath()
@@ -28,7 +28,6 @@ const { localePath } = useLocalePath()
 // config icon 字段 → 具名图标组件；新增 nav 项须同步扩展
 const navIconMap = {
   FolderOutlined,
-  LayoutOutlined,
   TagOutlined
 } as const
 
@@ -51,7 +50,11 @@ const resolveNavIcon = (icon: string) =>
           <span>{{ $t(item.labelKey) }}</span>
         </NuxtLink>
       </nav>
-      <nav class="product-shell__footer-nav app-shell-nav" aria-label="Product footer navigation">
+      <nav
+        v-if="productFooterNavItems.length"
+        class="product-shell__footer-nav app-shell-nav"
+        aria-label="Product footer navigation"
+      >
         <NuxtLink
           v-for="item in productFooterNavItems"
           :key="item.path"

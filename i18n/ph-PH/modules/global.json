@@ -9,11 +9,8 @@
     "terms": "Mga tuntunin",
     "privacy": "Privacy"
   },
-  "brand": {
-    "tagline": "Modernong Nuxt starter para sa pampublikong website"
-  },
   "seo": {
-    "defaultDescription": "Isang reusable na Nuxt 4 starter para sa marketing site, SEO page, at lightweight SaaS frontend."
+    "defaultDescription": "Mag-sign in o gumawa ng account para mabuksan ang iyong workspace."
   },
   "common": {
     "switchLanguage": "Palitan ang wika",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "Workspace",
-    "themeTemplates": "Mga theme template",
     "pricing": "Presyo"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "Mga setting ng account"
-  },
-  "templates": {
-    "empty": "Malapit nang dumating ang mga theme template."
   },
   "error": {
     "title": "Hindi mahanap ang page",

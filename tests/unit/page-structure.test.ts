@@ -64,7 +64,8 @@ const crossFeatureImportPattern =
 describe('page directory boundaries', () => {
   it('keeps product pages outside localized public page routes', () => {
     expect(existsSync(resolve(projectRoot, 'app/pages/workspace/index.vue'))).toBe(true)
-    expect(existsSync(resolve(projectRoot, 'app/pages/docs/[id].vue'))).toBe(true)
+    expect(existsSync(resolve(projectRoot, 'app/pages/docs/[id].vue'))).toBe(false)
+    expect(existsSync(resolve(projectRoot, 'app/pages/workspace/templates/index.vue'))).toBe(false)
     expect(existsSync(resolve(projectRoot, 'app/pages/account.vue'))).toBe(true)
   })
 

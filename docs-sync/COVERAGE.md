@@ -8,19 +8,19 @@ Source: docs-sync/manifest.json（内容变化才会产生 diff，不含生成�
 find app server config docker scripts nuxt.config.ts vitest.config.ts playwright.config.ts -type f \( -name "*.ts" -o -name "*.vue" -o -name "*.js" -o -name "*.mjs" -o -name "*.scss" -o -name "*.yaml" -o -name "*.conf" \) 2>/dev/null | sort
 ```
 
-**Source file count:** 178
+**Source file count:** 143
 
 **Documentation file count:** 34
 
 ## Batch distribution
 
-- Batch 1 (config + nuxt.config): 14 files
-- Batch 2 (app/lib/http + app/api): 8 files
+- Batch 1 (config + nuxt.config): 12 files
+- Batch 2 (app/lib/http + app/api): 7 files
 - Batch 3 (middleware + plugins + composables + utils): 23 files
-- Batch 4 (stores + layouts + components + app-root): 24 files
-- Batch 5 (pages + feature-workspace + feature-editor): 43 files
-- Batch 6 (account, auth, shell and other features): 29 files
-- Batch 7 (server + assets/styles): 25 files
+- Batch 4 (stores + layouts + components + app-root): 23 files
+- Batch 5 (pages + feature-workspace): 14 files
+- Batch 6 (account, auth, shell and other features): 28 files
+- Batch 7 (server + assets/styles): 24 files
 - Batch 8 (docker + 构建脚本 + 测试配置 + doc-review): 12 files
 
 ## Missing header comments

@@ -24,20 +24,18 @@ nuxt-modern-starter/
 
 ### 路由入口 `app/pages/`
 
-| 路径                            | 对应 URL                 | 说明                               |
-| ------------------------------- | ------------------------ | ---------------------------------- |
-| `[[language]]/index.vue`        | `/`、`/en`               | 首页                               |
-| `[[language]]/pricing.vue`      | `/pricing`               | 定价（SSR）                        |
-| `[[language]]/about.vue`        | `/about`                 | 关于（prerender）                  |
-| `[[language]]/help.vue`         | `/help`                  | 帮助 + FAQ                         |
-| `[[language]]/news/`            | `/news/**`               | 新闻列表 / 归档分页 / 详情         |
-| `[[language]]/sign-in.vue`      | `/sign-in`               | 登录（noindex）                    |
-| `[[language]]/sign-up.vue`      | `/sign-up`               | 注册（noindex）                    |
-| `[[language]]/[...slug].vue`    | 未匹配                   | 404                                |
-| `workspace/index.vue`           | `/workspace`             | 工作台                             |
-| `workspace/templates/index.vue` | `/workspace/templates`   | 模板占位                           |
-| `docs/[id].vue`                 | `/docs/:id`、`/docs/new` | 编辑器（`:id` 为项目 id 或 `new`） |
-| `account.vue`                   | `/account`               | 账户设置                           |
+| 路径                         | 对应 URL     | 说明                       |
+| ---------------------------- | ------------ | -------------------------- |
+| `[[language]]/index.vue`     | `/`、`/en`   | 首页                       |
+| `[[language]]/pricing.vue`   | `/pricing`   | 定价（SSR）                |
+| `[[language]]/about.vue`     | `/about`     | 关于（prerender）          |
+| `[[language]]/help.vue`      | `/help`      | 帮助 + FAQ                 |
+| `[[language]]/news/`         | `/news/**`   | 新闻列表 / 归档分页 / 详情 |
+| `[[language]]/sign-in.vue`   | `/sign-in`   | 登录（noindex）            |
+| `[[language]]/sign-up.vue`   | `/sign-up`   | 注册（noindex）            |
+| `[[language]]/[...slug].vue` | 未匹配       | 404                        |
+| `workspace/index.vue`        | `/workspace` | 工作台                     |
+| `account.vue`                | `/account`   | 账户设置                   |
 
 各页面完整渲染方式见 [路由与渲染 — 各页面渲染方式](/architecture/routing#各页面渲染方式) 与 [各页面亮点](/architecture/routing#各页面亮点)。
 
@@ -56,7 +54,7 @@ app/features/my-feature/
 ├── components/       # 仅本 feature 使用的 UI
 ├── composables/      # 可选
 ├── stores/           # 可选
-├── api.ts            # 可选，feature 私有 API
+├── api.ts            # 可选，feature 内部请求门面
 ├── types/            # 可选
 ├── constants/        # 可选
 ├── utils/            # 可选
@@ -65,14 +63,12 @@ app/features/my-feature/
 
 **现有 feature：**
 
-| 目录             | 写什么代码                                                |
-| ---------------- | --------------------------------------------------------- |
-| `product-shell/` | 产品区侧边栏、导航 config                                 |
-| `account-shell/` | 账户区壳层、导航 config                                   |
-| `workspace/`     | 项目列表 UI；创建跳转 `/docs/new`；卡片装饰缩略图         |
-| `editor/`        | YanivEditor PPT 编辑器 UI + `/documents` API；2s 自动保存 |
-| `templates/`     | 模板占位页                                                |
-| `account/`       | 账户设置 UI                                               |
+| 目录             | 写什么代码                |
+| ---------------- | ------------------------- |
+| `product-shell/` | 产品区侧边栏、导航 config |
+| `account-shell/` | 账户区壳层、导航 config   |
+| `workspace/`     | 欢迎视图和业务插槽        |
+| `account/`       | 账户设置 UI               |
 
 ::: warning 跨 feature 引用
 页面只能 `import from '~/features/xxx'`，不要深入 `~/features/xxx/components/...`。feature 之间不要互相 import；共享 API / 类型上移到 `app/api/*` 或 `app/types/*`。
@@ -88,7 +84,7 @@ app/features/my-feature/
 | `app/composables/`       | useAuth、usePageSeo、useLocalePath、useTheme、useLanguageSwitch、useUserAvatar、useCoarsePointer                                    | feature 专属 composable |
 | `app/stores/`            | auth、language、theme                                                                                                               | feature 专属 store      |
 | `app/utils/`             | auth-session、safe-redirect、attribution-params、formatDate、antdIcon、load-script                                                  | 业务逻辑                |
-| `app/layouts/`           | default、product、editor、account、empty                                                                                            | —                       |
+| `app/layouts/`           | default、product、account、empty                                                                                                    | —                       |
 | `app/middleware/`        | locale.global、auth                                                                                                                 | —                       |
 | `app/plugins/`           | i18n、auth.client（仅客户端）、attribution、analytics                                                                               | —                       |
 
@@ -100,7 +96,6 @@ app/
 │   ├── clients.ts             # createPublicApiClient / createAuthApiClient
 │   ├── public.ts              # 公开内容适配器
 │   ├── auth.ts                # 鉴权适配器 + createProductApiClient
-│   └── workspace-project.ts   # 跨 feature 的项目 CRUD + 编辑器链接 helper
 └── lib/http/
     ├── client.ts       # createApiClient（$fetch 封装）
     ├── error.ts        # assertApiSuccess、getApiErrorMessage
@@ -150,20 +145,20 @@ tests/
 
 ## 新人「代码写哪」速查
 
-| 我要做…             | 写在这里                                                |
-| ------------------- | ------------------------------------------------------- |
-| 新的营销/SEO 页     | `app/pages/[[language]]/` + 更新 `config/site.ts`       |
-| 新的登录后功能页    | `app/pages/workspace/` 或新 top-level + `app/features/` |
-| 复杂业务 UI         | `app/features/<name>/components/`                       |
-| 跨页面复用的小组件  | `app/components/base/` 或 `layout/`                     |
-| 公开内容 API        | `app/api/public.ts`                                     |
-| 鉴权相关 API        | `app/api/auth.ts`                                       |
-| 某 feature 私有 API | `app/features/<name>/api.ts`                            |
-| 共享 composable     | `app/composables/`                                      |
-| 全局状态            | `app/stores/` 或 `app/features/<name>/stores/`          |
-| 站点级常量          | `config/`                                               |
-| SEO 服务端逻辑      | `server/`                                               |
-| 文案                | `i18n/<locale>/index.ts`                                |
+| 我要做…                 | 写在这里                                                |
+| ----------------------- | ------------------------------------------------------- |
+| 新的营销/SEO 页         | `app/pages/[[language]]/` + 更新 `config/site.ts`       |
+| 新的登录后功能页        | `app/pages/workspace/` 或新 top-level + `app/features/` |
+| 复杂业务 UI             | `app/features/<name>/components/`                       |
+| 跨页面复用的小组件      | `app/components/base/` 或 `layout/`                     |
+| 公开内容 API            | `app/api/public.ts`                                     |
+| 鉴权相关 API            | `app/api/auth.ts`                                       |
+| 某 feature 内部请求门面 | `app/features/<name>/api.ts`                            |
+| 共享 composable         | `app/composables/`                                      |
+| 全局状态                | `app/stores/` 或 `app/features/<name>/stores/`          |
+| 站点级常量              | `config/`                                               |
+| SEO 服务端逻辑          | `server/`                                               |
+| 文案                    | `i18n/<locale>/index.ts`                                |
 
 ## 下一步
 

@@ -8,7 +8,7 @@
 
   【依赖关系】
     - 依赖：config/site.ts、config/routes.ts、server/routes/*、tests/e2e/stub-api
-    - mock：桩后端提供 /content/news 与 /content/pricing（SSR 请求，浏览器拦截不到）
+    - mock：默认仅提供七项账户接口
 
   【边界与注意】
     产品区 URL 语言中性，公开页带语言前缀；两条规则的分界由本文件与 auth.spec.ts 共同守住。
@@ -82,7 +82,7 @@ test.describe('public site', () => {
     const robots = await (await request.get('/robots.txt')).text()
 
     expect(robots).toContain('Disallow: /workspace')
-    expect(robots).toContain('Disallow: /docs/')
+    expect(robots).not.toContain('Disallow: /docs/')
     expect(robots).toContain('Disallow: /account')
     expect(robots).toContain(`Sitemap: ${APP_ORIGIN}/sitemap.xml`)
   })

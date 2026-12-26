@@ -21,7 +21,7 @@
     SWR 断言锁的是「裸路径 + 子树」成对出现：Nitro 把 swr 规则注册成独立 handler，
     h3 router 的 '/x/**' 不匹配 '/x'，漏掉裸路径会让列表页静默失去缓存。
 */
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   PUBLIC_PAGE_PATHS,
   localesFor,
@@ -34,6 +34,11 @@ import {
   swrRouteRules
 } from '../../config/routes'
 import { SUPPORTED_LOCALES } from '../../config/site'
+// 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
+vi.mock('../../config/site', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../config/site')>()),
+  OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
+}))
 
 describe('public SEO routes', () => {
   it('generates localized public paths from the public page list', () => {

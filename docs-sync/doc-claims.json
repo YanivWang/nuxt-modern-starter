@@ -5,9 +5,9 @@
     {
       "id": "routing-001",
       "docFile": "docs-site/architecture/routing.md",
-      "claim": "产品路由为语言中性 URL：/workspace、/workspace/templates、/docs/:id、/docs/new、/account",
+      "claim": "产品路径 /workspace 和 /account 保持语言中性",
       "symbols": ["isProductPath", "productRoutePatterns"],
-      "sourceFiles": ["config/routes.ts", "app/api/workspace-project.ts"],
+      "sourceFiles": ["config/routes.ts"],
       "evidenceHint": "config/routes.ts:12 (isProductPath); config/routes.ts:10 (productRoutePatterns)"
     },
     {
@@ -21,9 +21,9 @@
     {
       "id": "routing-003",
       "docFile": "docs-site/architecture/routing.md",
-      "claim": "CSR 路由（ssr: false）覆盖 /workspace/**、/docs/**、/account",
+      "claim": "工作台和账户仅在客户端渲染",
       "symbols": ["productRoutePatterns", "csrRouteRules"],
-      "sourceFiles": ["config/routes.ts", "nuxt.config.ts"],
+      "sourceFiles": ["config/routes.ts"],
       "evidenceHint": "config/routes.ts:10 (productRoutePatterns); config/routes.ts:10 (csrRouteRules)"
     },
     {
@@ -69,24 +69,18 @@
     {
       "id": "routing-009",
       "docFile": "docs-site/architecture/routing.md",
-      "claim": "编辑器 /docs/new 草稿模式，首次非空保存后 replace 到 /docs/:realId",
-      "symbols": ["WORKSPACE_NEW_PROJECT_ID", "ensureDraftProject"],
-      "sourceFiles": [
-        "app/api/workspace-project.ts",
-        "app/features/editor/composables/useDraftProject.ts"
-      ],
-      "evidenceHint": "app/api/workspace-project.ts:12 (WORKSPACE_NEW_PROJECT_ID); app/features/editor/composables/useDraftProject.ts:58 (ensureDraftProject)"
+      "claim": "开关过滤路由文件和公开导航",
+      "symbols": ["enabledPageFile", "navigationFor"],
+      "sourceFiles": ["config/routes.ts"],
+      "evidenceHint": "config/routes.ts:125 (enabledPageFile); config/routes.ts:111 (navigationFor)"
     },
     {
       "id": "routing-010",
       "docFile": "docs-site/architecture/routing.md",
-      "claim": "编辑器自动保存 debounce 为 2 秒（EDITOR_AUTOSAVE_DEBOUNCE_MS = 2000）",
-      "symbols": ["EDITOR_AUTOSAVE_DEBOUNCE_MS"],
-      "sourceFiles": [
-        "app/features/editor/types.ts",
-        "app/features/editor/composables/useEditorWorkspace.ts"
-      ],
-      "evidenceHint": "app/features/editor/types.ts:13 (EDITOR_AUTOSAVE_DEBOUNCE_MS)"
+      "claim": "内容语言限制同时作用于收录和页面链接",
+      "symbols": ["localesFor", "publicLocalizedPaths"],
+      "sourceFiles": ["config/routes.ts"],
+      "evidenceHint": "config/routes.ts:116 (localesFor); config/routes.ts:4 (publicLocalizedPaths)"
     },
     {
       "id": "dataflow-001",
@@ -115,31 +109,26 @@
     {
       "id": "dataflow-004",
       "docFile": "docs-site/architecture/data-flow.md",
-      "claim": "WORKSPACE_NEW_PROJECT_ID = 'new'",
-      "symbols": ["WORKSPACE_NEW_PROJECT_ID", "getWorkspaceNewDocPath"],
-      "sourceFiles": ["app/api/workspace-project.ts"],
-      "evidenceHint": "app/api/workspace-project.ts:12 (WORKSPACE_NEW_PROJECT_ID); app/api/workspace-project.ts:12 (getWorkspaceNewDocPath)"
+      "claim": "注册与登录分别取得账户和会话",
+      "symbols": ["registerApi", "loginApi"],
+      "sourceFiles": ["app/api/auth.ts"],
+      "evidenceHint": "app/api/auth.ts:10 (registerApi); app/api/auth.ts:10 (loginApi)"
     },
     {
       "id": "dataflow-005",
       "docFile": "docs-site/architecture/data-flow.md",
-      "claim": "工作台 CRUD API 函数：fetchWorkspaceProjects、createWorkspaceProject、updateWorkspaceProject、deleteWorkspaceProject",
-      "symbols": [
-        "fetchWorkspaceProjects",
-        "createWorkspaceProject",
-        "updateWorkspaceProject",
-        "deleteWorkspaceProject"
-      ],
-      "sourceFiles": ["app/api/workspace-project.ts"],
-      "evidenceHint": "app/api/workspace-project.ts:10 (fetchWorkspaceProjects); app/api/workspace-project.ts:10 (createWorkspaceProject); app/api/workspace-project.ts:11 (updateWorkspaceProject); app/api/workspace-project.ts:11 (deleteWorkspaceProject)"
+      "claim": "读取用户和账户资料",
+      "symbols": ["fetchMeApi", "fetchProfileApi"],
+      "sourceFiles": ["app/api/auth.ts"],
+      "evidenceHint": "app/api/auth.ts:11 (fetchMeApi); app/api/auth.ts:11 (fetchProfileApi)"
     },
     {
       "id": "dataflow-006",
       "docFile": "docs-site/architecture/data-flow.md",
-      "claim": "编辑器 API：fetchEditorDocument、saveEditorDocument",
-      "symbols": ["fetchEditorDocument", "saveEditorDocument"],
-      "sourceFiles": ["app/features/editor/api.ts"],
-      "evidenceHint": "app/features/editor/api.ts:9 (fetchEditorDocument); app/features/editor/api.ts:9 (saveEditorDocument)"
+      "claim": "修改资料走鉴权适配器",
+      "symbols": ["updateProfileApi"],
+      "sourceFiles": ["app/api/auth.ts"],
+      "evidenceHint": "app/api/auth.ts:11 (updateProfileApi)"
     },
     {
       "id": "dataflow-007",
@@ -208,21 +197,18 @@
     {
       "id": "arch-001",
       "docFile": "docs/architecture.md",
-      "claim": "WORKSPACE_NEW_PROJECT_ID = 'new' 对应 /docs/new",
-      "symbols": ["WORKSPACE_NEW_PROJECT_ID"],
-      "sourceFiles": ["app/api/workspace-project.ts"],
-      "evidenceHint": "app/api/workspace-project.ts:12 (WORKSPACE_NEW_PROJECT_ID)"
+      "claim": "站点集中维护项目标识和偏好键",
+      "symbols": ["PROJECT_ID", "preferenceKey"],
+      "sourceFiles": ["config/site.ts"],
+      "evidenceHint": "config/site.ts:223 (PROJECT_ID); config/site.ts:229 (preferenceKey)"
     },
     {
       "id": "arch-002",
       "docFile": "docs/architecture.md",
-      "claim": "编辑器 autosave debounce 2 秒，路由离开 flush",
-      "symbols": ["EDITOR_AUTOSAVE_DEBOUNCE_MS", "flushAutosave", "onBeforeRouteLeave"],
-      "sourceFiles": [
-        "app/features/editor/types.ts",
-        "app/features/editor/composables/useEditorWorkspace.ts"
-      ],
-      "evidenceHint": "app/features/editor/types.ts:13 (EDITOR_AUTOSAVE_DEBOUNCE_MS); app/features/editor/composables/useEditorWorkspace.ts:116 (flushAutosave); app/features/editor/composables/useEditorWorkspace.ts:156 (onBeforeRouteLeave)"
+      "claim": "公开内容模块按构建配置启用",
+      "symbols": ["OPTIONAL_PAGES"],
+      "sourceFiles": ["config/site.ts"],
+      "evidenceHint": "config/site.ts:228 (OPTIONAL_PAGES)"
     },
     {
       "id": "arch-003",
@@ -235,10 +221,10 @@
     {
       "id": "arch-004",
       "docFile": "docs/architecture.md",
-      "claim": "getWorkspaceDocPath 返回 /docs/:id",
-      "symbols": ["getWorkspaceDocPath", "getWorkspaceNewDocPath"],
-      "sourceFiles": ["app/api/workspace-project.ts"],
-      "evidenceHint": "app/api/workspace-project.ts:11 (getWorkspaceDocPath); app/api/workspace-project.ts:12 (getWorkspaceNewDocPath)"
+      "claim": "账户资料通过认证接口读取和更新",
+      "symbols": ["fetchProfileApi", "updateProfileApi"],
+      "sourceFiles": ["app/api/auth.ts"],
+      "evidenceHint": "app/api/auth.ts:11 (fetchProfileApi); app/api/auth.ts:11 (updateProfileApi)"
     },
     {
       "id": "deploy-001",
@@ -259,10 +245,10 @@
     {
       "id": "feature-001",
       "docFile": "docs-site/development/add-feature.md",
-      "claim": "跨 feature workspace API 放 app/api/workspace-project.ts；feature 私有 API 可使用 createProductApiClient",
-      "symbols": ["createProductApiClient", "fetchWorkspaceProjects"],
-      "sourceFiles": ["app/api/auth.ts", "app/api/workspace-project.ts"],
-      "evidenceHint": "app/api/auth.ts:4 (createProductApiClient); app/api/workspace-project.ts:10 (fetchWorkspaceProjects)"
+      "claim": "业务请求使用认证客户端",
+      "symbols": ["createProductApiClient"],
+      "sourceFiles": ["app/api/auth.ts"],
+      "evidenceHint": "app/api/auth.ts:4 (createProductApiClient)"
     },
     {
       "id": "seo-001",
@@ -323,18 +309,18 @@
     {
       "id": "deploy-002",
       "docFile": "docs-site/deployment/overview.md",
-      "claim": "联调验证 /workspace → /docs/new → /docs/:id 自动保存",
-      "symbols": ["WORKSPACE_NEW_PROJECT_ID", "EDITOR_AUTOSAVE_DEBOUNCE_MS"],
-      "sourceFiles": ["app/api/workspace-project.ts", "app/features/editor/types.ts"],
-      "evidenceHint": "app/api/workspace-project.ts:12 (WORKSPACE_NEW_PROJECT_ID); app/features/editor/types.ts:13 (EDITOR_AUTOSAVE_DEBOUNCE_MS)"
+      "claim": "独立验证注册、登录和昵称持久化",
+      "symbols": ["registerApi", "loginApi", "updateProfileApi"],
+      "sourceFiles": ["app/api/auth.ts"],
+      "evidenceHint": "app/api/auth.ts:10 (registerApi); app/api/auth.ts:10 (loginApi); app/api/auth.ts:11 (updateProfileApi)"
     },
     {
       "id": "feature-002",
       "docFile": "docs-site/development/add-feature.md",
-      "claim": "工作台 idle 预加载 editor route",
-      "symbols": ["preloadRouteComponents", "prefetchEditorRoute"],
-      "sourceFiles": ["app/features/workspace/components/WorkspaceDashboard.vue"],
-      "evidenceHint": "app/features/workspace/components/WorkspaceDashboard.vue:43 (preloadRouteComponents); app/features/workspace/components/WorkspaceDashboard.vue:37 (prefetchEditorRoute)"
+      "claim": "登录后默认落点在站点配置中声明",
+      "symbols": ["LOGIN_DESTINATION"],
+      "sourceFiles": ["config/site.ts"],
+      "evidenceHint": "config/site.ts:227 (LOGIN_DESTINATION)"
     },
     {
       "id": "overview-001",
@@ -359,10 +345,10 @@
     {
       "id": "directory-001",
       "docFile": "docs-site/architecture/directory.md",
-      "claim": "公开页在 app/pages/[[language]]，产品页在 workspace/docs/account.vue",
+      "claim": "公开路径和产品路径从页面规则派生",
       "symbols": ["PUBLIC_PAGE_PATHS", "isProductPath"],
-      "sourceFiles": ["config/site.ts", "config/routes.ts"],
-      "evidenceHint": "config/routes.ts:1 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)"
+      "sourceFiles": ["config/routes.ts"],
+      "evidenceHint": "config/routes.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)"
     },
     {
       "id": "directory-002",
@@ -383,10 +369,10 @@
     {
       "id": "index-002",
       "docFile": "docs-site/index.md",
-      "claim": "编辑器自动保存 debounce 2 秒",
-      "symbols": ["EDITOR_AUTOSAVE_DEBOUNCE_MS"],
-      "sourceFiles": ["app/features/editor/types.ts"],
-      "evidenceHint": "app/features/editor/types.ts:13 (EDITOR_AUTOSAVE_DEBOUNCE_MS)"
+      "claim": "修改昵称不改变登录用户名",
+      "symbols": ["updateProfileApi"],
+      "sourceFiles": ["app/api/auth.ts"],
+      "evidenceHint": "app/api/auth.ts:11 (updateProfileApi)"
     },
     {
       "id": "guide-gs-001",
@@ -407,7 +393,7 @@
     {
       "id": "guide-ov-001",
       "docFile": "docs-site/guide/overview.md",
-      "claim": "Vitest 56 个测试文件、370 个用例",
+      "claim": "Vitest 44 个测试文件、313 个用例",
       "symbols": ["include"],
       "sourceFiles": ["vitest.config.ts"],
       "evidenceHint": "vitest.config.ts:4 (include)"
@@ -415,7 +401,7 @@
     {
       "id": "guide-ov-002",
       "docFile": "docs-site/guide/overview.md",
-      "claim": "产品区 CSR：/workspace、/docs/**、/account",
+      "claim": "工作台与账户路由使用 CSR",
       "symbols": ["csrRouteRules", "productRoutePatterns"],
       "sourceFiles": ["config/routes.ts"],
       "evidenceHint": "config/routes.ts:10 (csrRouteRules); config/routes.ts:10 (productRoutePatterns)"
@@ -447,7 +433,7 @@
     {
       "id": "addapi-002",
       "docFile": "docs-site/development/add-api.md",
-      "claim": "feature 私有 API 使用 createProductApiClient",
+      "claim": "认证请求实现在 app/api",
       "symbols": ["createProductApiClient"],
       "sourceFiles": ["app/api/auth.ts"],
       "evidenceHint": "app/api/auth.ts:4 (createProductApiClient)"
@@ -615,10 +601,10 @@
     {
       "id": "ts-ov-001",
       "docFile": "docs-site/tech-stack/overview.md",
-      "claim": "Nuxt 4.4.8 + @yanivjs/yaniv-editor 0.5.5",
-      "symbols": ["nuxt", "@yanivjs/yaniv-editor"],
+      "claim": "基于 Nuxt 与 Ant Design Vue",
+      "symbols": ["nuxt", "ant-design-vue"],
       "sourceFiles": ["package.json"],
-      "evidenceHint": "package.json:82 (nuxt); package.json:79 (@yanivjs/yaniv-editor)"
+      "evidenceHint": "package.json:2 (nuxt); package.json:73 (ant-design-vue)"
     },
     {
       "id": "ts-ov-002",
@@ -727,10 +713,10 @@
     {
       "id": "code-placement-001",
       "docFile": "docs/code-placement.md",
-      "claim": "feature 只留门面，真正的请求实现在共享的 app/api：features/editor/api.ts 的 fetchEditorDocument / saveEditorDocument 经 app/api/clients.ts 的客户端工厂发请求",
-      "symbols": ["fetchEditorDocument", "saveEditorDocument"],
-      "sourceFiles": ["app/features/editor/api.ts"],
-      "evidenceHint": "app/features/editor/api.ts:33 (fetchEditorDocument); app/features/editor/api.ts:41 (saveEditorDocument)"
+      "claim": "请求实现和端点响应类型集中在 app/api，feature 只保留门面",
+      "symbols": ["fetchProfileApi", "updateProfileApi"],
+      "sourceFiles": ["app/api/auth.ts"],
+      "evidenceHint": "app/api/auth.ts:11 (fetchProfileApi); app/api/auth.ts:11 (updateProfileApi)"
     },
     {
       "id": "code-placement-002",
@@ -738,7 +724,7 @@
       "claim": "feature 的 index.ts 是对外唯一出口且只放视图级入口：workspace 的 barrel 导出 WorkspaceDashboard 供路由壳挂载",
       "symbols": ["WorkspaceDashboard"],
       "sourceFiles": ["app/features/workspace/index.ts"],
-      "evidenceHint": "app/features/workspace/index.ts:23 (WorkspaceDashboard)"
+      "evidenceHint": "app/features/workspace/index.ts:2 (WorkspaceDashboard)"
     }
   ],
   "requiredClaimsPerDoc": 2,

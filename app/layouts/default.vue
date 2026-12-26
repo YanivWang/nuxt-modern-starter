@@ -17,7 +17,7 @@
     SSR / prerender / SWR 公开页；header 含 NAV_ITEMS 主导航与 auth CTA。
 
   【边界与注意】
-    产品区使用 product / account / editor layout，不用 default。
+    产品区使用 product / account layout，不用 default。
 -->
 <script setup lang="ts">
 const { layout } = useAppConfig()

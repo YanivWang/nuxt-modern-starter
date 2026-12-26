@@ -48,9 +48,6 @@ export type ThemeTokens = {
   colorInfo: string
   colorAvatarFallback: string
   colorAvatarFallbackText: string
-  colorProjectAccentViolet: string
-  colorProjectAccentCyan: string
-  colorProjectAccentRose: string
   borderRadius: number
   fontFamily: string
   boxShadow: string
@@ -96,9 +93,6 @@ const toThemeTokens = (palette: Record<string, string | number>): ThemeTokens =>
   colorInfo: String(palette.colorInfo),
   colorAvatarFallback: String(palette.colorAvatarFallback),
   colorAvatarFallbackText: String(palette.colorAvatarFallbackText),
-  colorProjectAccentViolet: String(palette.colorProjectAccentViolet),
-  colorProjectAccentCyan: String(palette.colorProjectAccentCyan),
-  colorProjectAccentRose: String(palette.colorProjectAccentRose),
   borderRadius: Number(palette.borderRadius),
   fontFamily: String(palette.fontFamily),
   boxShadow: String(palette.boxShadow),

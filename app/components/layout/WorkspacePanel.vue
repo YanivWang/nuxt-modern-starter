@@ -5,7 +5,7 @@ defineProps<{ title: string }>()
 <template>
   <section>
     <!-- 外壳不绑定具体业务动作。 -->
-    <div class="app-product-page__header workspace-dashboard__header">
+    <div class="app-product-page__header">
       <h1 class="app-product-page__title">{{ title }}</h1>
       <slot name="actions" />
     </div>

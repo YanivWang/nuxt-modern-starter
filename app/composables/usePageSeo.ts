@@ -40,7 +40,7 @@ import { localizedPath, localesFor, seoLocale } from '../../config/routes'
  * usePageSeo({ path: `/news/${slug}`, article: { title, description, publishedAt } })
  *
  * @example 产品区 / 鉴权页（noindex，无 hreflang）
- * usePageSeo({ path: '/workspace', title: t('workspace.title'), noindex: true })
+ * usePageSeo({ path: '/workspace', title: t('productNav.workspace'), noindex: true })
  */
 type PageSeoInput = {
   /** 页面标题（不含站点名）；传入后 resolved 为「title · SITE_NAME」，未传则用 DEFAULT_SEO.title */

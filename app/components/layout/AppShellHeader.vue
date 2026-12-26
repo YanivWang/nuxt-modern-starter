@@ -1,7 +1,7 @@
 <!--
   【文件职责】
     产品 shell 顶栏骨架：actions-before / actions-after 插槽，默认右侧 UserAccountMenu。
-    由 ProductShell 挂载，编辑器 layout 不使用。
+    由 ProductShell 挂载。
 
   【架构位置】
     登录产品区 — app/components/layout，product-shell feature 消费。

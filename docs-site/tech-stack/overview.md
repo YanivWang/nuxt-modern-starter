@@ -2,15 +2,14 @@
 
 ## 核心依赖
 
-| 包                                            | 版本  | 角色                                             |
-| --------------------------------------------- | ----- | ------------------------------------------------ |
-| [Nuxt](https://nuxt.com/)                     | 4.4.8 | 全栈 Vue 框架、文件路由、Nitro 服务端            |
-| [Vue](https://vuejs.org/)                     | 3.5.x | UI 运行时                                        |
-| [TypeScript](https://www.typescriptlang.org/) | 5.9   | 类型安全，`strict: true`                         |
-| [Pinia](https://pinia.vuejs.org/)             | 3.x   | 客户端状态                                       |
-| [vue-i18n](https://vue-i18n.intlify.dev/)     | 11.x  | 国际化                                           |
-| [Ant Design Vue](https://antdv.com/)          | 4.2.x | 组件库                                           |
-| `@yanivjs/yaniv-editor`                       | 0.5.5 | PPT/幻灯片编辑器（`mode: edit`, `preset: full`） |
+| 包                                            | 版本  | 角色                                  |
+| --------------------------------------------- | ----- | ------------------------------------- |
+| [Nuxt](https://nuxt.com/)                     | 4.4.8 | 全栈 Vue 框架、文件路由、Nitro 服务端 |
+| [Vue](https://vuejs.org/)                     | 3.5.x | UI 运行时                             |
+| [TypeScript](https://www.typescriptlang.org/) | 5.9   | 类型安全，`strict: true`              |
+| [Pinia](https://pinia.vuejs.org/)             | 3.x   | 客户端状态                            |
+| [vue-i18n](https://vue-i18n.intlify.dev/)     | 11.x  | 国际化                                |
+| [Ant Design Vue](https://antdv.com/)          | 4.2.x | 组件库                                |
 
 ## 开发工具链
 
@@ -54,7 +53,7 @@
 - `config/theme.ts` — Ant Design ConfigProvider token
 - `app/assets/styles/tokens/` — Sass `$` + CSS `--app-*` 变量（亮/暗）
 - `app/assets/styles/tokens.ts` — 运行时 `cssVarTokens`
-- `app/assets/styles/patterns/` — 公开页 `.page-*`、首页、产品区 `.app-*` 与编辑器模式类
+- `app/assets/styles/patterns/` — 公开页 `.page-*`、首页、产品区 `.app-*`
 - `app/assets/styles/main.scss` — 全局入口
 
 页面优先用 semantic `--app-*` 变量，避免硬编码品牌色。

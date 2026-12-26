@@ -1,61 +1,7 @@
 {
   "home": {
-    "title": "Modernong Nuxt starter para sa pampublikong website",
-    "lead": "Pinagsasama ng Nuxt Modern Starter ang marketing page, auth flow, multilingual content, SEO route, at Docker/Nginx deployment default sa isang malinis na pundasyon. Gamitin ito para mag-launch ng SaaS website, product frontend, o content hub, at palitan ang content at backend integration habang lumalaki ang produkto.",
-    "primaryCta": "Magsimulang magtayo",
-    "secondaryCta": "Tingnan ang halimbawa ng presyo",
-    "stats": {
-      "pages": {
-        "value": "12+",
-        "label": "Reusable na page at content route"
-      },
-      "modules": {
-        "value": "6",
-        "label": "Kasamang core engineering module"
-      },
-      "deploy": {
-        "value": "4",
-        "label": "Hybrid rendering strategy ayon sa route"
-      }
-    },
-    "featuresTitle": "Karaniwang building block ng public site, nakaayos na",
-    "featuresLead": "Inspired sa hierarchy ng Nuxt SaaS Template, mas malakas ang follow-through ng homepage gamit ang product-ready feature card.",
-    "features": {
-      "design": {
-        "title": "Unified design system",
-        "description": "Built sa Ant Design Vue at local theme token para consistent ang color mode, radius, shadow, at spacing."
-      },
-      "i18n": {
-        "title": "Localized routing",
-        "description": "Handa na ang language prefix, switching, at localized link para sa marketing at content page."
-      },
-      "seo": {
-        "title": "SEO-friendly page",
-        "description": "May extensible SEO entry point ang home, pricing, help, at article para sa public indexing."
-      },
-      "auth": {
-        "title": "Account flow",
-        "description": "Naka-wire na ang login, registration, at account page sa basic state at handa na para sa tunay na backend."
-      },
-      "content": {
-        "title": "Content hub",
-        "description": "Galing sa typed local config ang FAQ; ang news at pricing ay sa Public API at puwedeng ilipat sa CMS o backend."
-      },
-      "deploy": {
-        "title": "Production deployment",
-        "description": "Kasama na sa starter ang Docker, Nginx, SWR route rule, at security header."
-      }
-    },
-    "workflow": {
-      "title": "Mas maikling daan mula starter hanggang launch",
-      "lead": "Nanatiling lightweight habang dinadagdagan ang kakayahan, conversion, at content structure na kailangan ng SaaS frontend.",
-      "steps": {
-        "routes": "Gamitin muna ang home, pricing, help, at news page para ayusin ang public information.",
-        "content": "Palitan ang i18n copy at content source (pricing/news ay API na at puwedeng ilipat sa CMS).",
-        "auth": "Ikonekta ang backend account system kapag handa nang i-wire ang session, role, at product app."
-      }
-    },
-    "ctaTitle": "Gamitin ang Nuxt foundation na ito para mas mabilis mag-launch ng polished product frontend."
+    "title": "Maligayang pagdating",
+    "lead": "Mag-sign in o gumawa ng account para mabuksan ang iyong workspace."
   },
   "about": {
     "title": "Ginawa para sa public site at lightweight SaaS frontend",
@@ -75,7 +21,7 @@
     "story": {
       "title": "Background ng proyekto",
       "paragraphs": {
-        "origin": "Nagmula ang starter sa paulit-ulit na pangangailangan sa SaaS website at product frontend: marketing home, pricing, help, news, sign-in/sign-up, at logged-in workspace at editor example.",
+        "origin": "Mag-sign in o gumawa ng account para mabuksan ang iyong workspace.",
         "practice": "Default na Chinese ang primary locale na may English sa /en, pinagsasama ang SSR/prerender/SWR para sa public page, at language-neutral ang product route na may CSR.",
         "next": "Kung nag-e-evaluate ka ng Nuxt public-site template, magsimula sa README quick start at palitan ang copy, content, at backend integration."
       }
@@ -97,7 +43,7 @@
     "resources": {
       "title": "Inirerekomendang basahin",
       "architecture": "docs/architecture.md — directory responsibility, rendering strategy, feature module, at runtime flow",
-      "usage": "docs/usage.md — page, request, SEO, language, workspace/editor/account flow, at auth",
+      "usage": "Mga setting ng account",
       "conventions": "docs/conventions.md — config boundary, request layering, at coding convention",
       "deployment": "docs/deployment.md — local, Docker, at Nginx deployment validation"
     }

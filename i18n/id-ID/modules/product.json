@@ -51,40 +51,7 @@
       "registerFailed": "Registrasi gagal. Coba lagi nanti."
     }
   },
-  "editor": {
-    "autosave": {
-      "saving": "Menyimpan…",
-      "saved": "Tersimpan otomatis · {time}",
-      "failed": "Penyimpanan otomatis gagal, akan dicoba lagi saat edit berikutnya"
-    },
-    "rename": {
-      "failed": "Gagal mengganti nama, coba lagi"
-    },
-    "upload": {
-      "imageFailed": "Unggah gambar gagal",
-      "videoFailed": "Unggah video gagal",
-      "videoUploading": "Mengunggah video…",
-      "videoSuccess": "Video berhasil diunggah",
-      "videoTypeInvalid": "Hanya file video yang didukung"
-    }
-  },
   "workspace": {
-    "title": "Kelola proyek PPT Anda",
-    "defaultTitle": "Proyek tanpa judul",
-    "empty": "Belum ada proyek. Gunakan tombol di atas untuk membuat.",
-    "loadMore": "Muat lebih banyak",
-    "projectNotFound": "Proyek tidak ditemukan atau akses ditolak",
-    "create": "PPT kosong baru",
-    "edit": "Edit",
-    "delete": "Hapus",
-    "deleteCancel": "Batal",
-    "deleteConfirm": "Hapus \"{title}\"? Tindakan ini tidak dapat dibatalkan.",
-    "deleteSuccess": "Proyek dihapus",
-    "projectName": "Nama proyek",
-    "backToWorkspace": "Kembali ke ruang kerja",
-    "browse": "Lihat",
-    "share": "Bagikan",
-    "download": "Unduh",
-    "more": "Tindakan lainnya"
+    "welcome": "Selamat datang, {name}"
   }
 }

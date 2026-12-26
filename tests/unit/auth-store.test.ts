@@ -165,7 +165,7 @@ describe('auth store', () => {
         .mockResolvedValueOnce({ code: 401, message: 'expired', data: null })
         .mockResolvedValueOnce({ code: 200, message: 'ok', data: null }) as unknown as typeof $fetch
     })
-    const reading = product.request('/projects')
+    const reading = product.request('/me/profile')
     await flushPromises()
     rotation.resolve(tokenPair('fresh'))
     await Promise.all([restoring, reading])
@@ -219,7 +219,7 @@ describe('auth store', () => {
     const pending = deferred()
     const send = vi.fn().mockReturnValueOnce(pending.promise).mockResolvedValueOnce(me('bob'))
     const write = createProductApiClient({ fetcher: send as unknown as typeof $fetch }).request(
-      '/projects/1',
+      '/me/profile',
       { method: 'PATCH' }
     )
     apiMocks.loginApi.mockResolvedValueOnce(tokenPair('bob'))
@@ -591,10 +591,10 @@ describe('auth store', () => {
     store.setTokens(tokenPair('alice'))
     const keys = [
       'auth-profile',
-      'workspace-projects',
-      'workspace-project:1',
-      'editor-document:2',
-      'editor-document:new'
+      'private:list',
+      'private:record:1',
+      'private:record:2',
+      'private:draft:new'
     ]
     const app = useNuxtApp()
     for (const key of [...keys, 'public-news']) app.payload.data[key] = 'private fixture'
@@ -652,7 +652,7 @@ describe('auth store', () => {
     const send = vi.fn().mockResolvedValue({ code: 401, message: 'expired', data: null })
     apiMocks.refreshApi.mockResolvedValueOnce(tokenPair('next'))
     const client = createProductApiClient({ fetcher: send as unknown as typeof $fetch })
-    await expect(client.request('/projects')).rejects.toMatchObject({ statusCode: 401 })
+    await expect(client.request('/me/profile')).rejects.toMatchObject({ statusCode: 401 })
     expect(send).toHaveBeenCalledTimes(2)
     expect(send.mock.calls.map(([, opts]) => opts.headers.get('authorization'))).toEqual([
       'Bearer alice-access',
@@ -670,7 +670,7 @@ describe('auth store', () => {
     const pending = deferred()
     const send = vi.fn().mockReturnValueOnce(pending.promise).mockResolvedValueOnce(me('alice'))
     const old = createProductApiClient({ fetcher: send as unknown as typeof $fetch }).request(
-      '/projects'
+      '/me/profile'
     )
     apiMocks.refreshApi.mockResolvedValueOnce(tokenPair('next'))
     await store.refresh()
@@ -731,7 +731,7 @@ describe('auth store', () => {
       const client = createProductApiClient({ fetcher: send as unknown as typeof $fetch })
       await client.request('/uploads/large/init', { timeout: 60000 })
       await client.request('/uploads/large/1/status', { signal: controller.signal })
-      await client.request('/projects')
+      await client.request('/me/profile')
       const [timed, manual, bound] = send.mock.calls.map(([, options]) => options.signal)
       expect(deadline).toHaveBeenCalledWith(60000)
       timeout.abort()

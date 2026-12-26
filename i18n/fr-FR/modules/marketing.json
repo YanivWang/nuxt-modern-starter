@@ -1,61 +1,7 @@
 {
   "home": {
-    "title": "Starter Nuxt moderne pour sites publics",
-    "lead": "Nuxt Modern Starter regroupe pages marketing, flux d’authentification, contenu multilingue, routes SEO et paramètres de déploiement Docker/Nginx dans une base claire. Lancez un site SaaS, un frontend produit ou un hub de contenu, puis remplacez contenu et intégrations backend au fil de la croissance.",
-    "primaryCta": "Commencer à construire",
-    "secondaryCta": "Voir un exemple de tarifs",
-    "stats": {
-      "pages": {
-        "value": "12+",
-        "label": "Pages réutilisables et routes de contenu"
-      },
-      "modules": {
-        "value": "6",
-        "label": "Modules d’ingénierie inclus"
-      },
-      "deploy": {
-        "value": "4",
-        "label": "Stratégies de rendu hybride par route"
-      }
-    },
-    "featuresTitle": "Les briques habituelles des sites publics, déjà organisées",
-    "featuresLead": "Inspiré de la hiérarchie Nuxt SaaS Template, la page d’accueil propose des cartes fonctionnelles plus abouties pour un rendu prêt pour la production.",
-    "features": {
-      "design": {
-        "title": "Système de design unifié",
-        "description": "Basé sur Ant Design Vue et des tokens locaux pour un mode clair/sombre, rayons, ombres et espacements cohérents."
-      },
-      "i18n": {
-        "title": "Routage localisé",
-        "description": "Préfixes de langue, bascule et liens localisés prêts pour le marketing et le contenu."
-      },
-      "seo": {
-        "title": "Pages optimisées SEO",
-        "description": "Accueil, tarifs, aide et articles avec des points d’entrée SEO extensibles pour l’indexation publique."
-      },
-      "auth": {
-        "title": "Parcours compte",
-        "description": "Connexion, inscription et compte reliés à un état de base, prêts pour un vrai backend."
-      },
-      "content": {
-        "title": "Hub de contenu",
-        "description": "FAQ depuis une config locale typée ; actualités et tarifs via API publique, migrables vers CMS ou backend."
-      },
-      "deploy": {
-        "title": "Déploiement production",
-        "description": "Docker, Nginx, règles SWR et en-têtes de sécurité déjà inclus dans le starter."
-      }
-    },
-    "workflow": {
-      "title": "Un chemin plus court du starter au lancement",
-      "lead": "Il reste léger tout en ajoutant capacités, conversion et structure de contenu attendues d’un frontend SaaS.",
-      "steps": {
-        "routes": "Réutilisez d’abord accueil, tarifs, aide et actualités pour structurer l’information publique.",
-        "content": "Remplacez ensuite les textes i18n et sources de contenu (tarifs/actualités via API, migrables vers CMS).",
-        "auth": "Connectez votre backend compte quand vous êtes prêt à gérer sessions, rôles et app produit."
-      }
-    },
-    "ctaTitle": "Utilisez cette base Nuxt pour lancer plus vite un frontend produit soigné."
+    "title": "Bienvenue",
+    "lead": "Connectez-vous ou créez un compte pour accéder à votre espace de travail."
   },
   "about": {
     "title": "Conçu pour sites publics et frontends SaaS légers",
@@ -75,7 +21,7 @@
     "story": {
       "title": "Contexte du projet",
       "paragraphs": {
-        "origin": "Le starter vient de besoins récurrents sur sites SaaS et frontends produit : accueil marketing, tarifs, aide, actualités, inscription/connexion, plus espace de travail et éditeur connectés.",
+        "origin": "Connectez-vous ou créez un compte pour accéder à votre espace de travail.",
         "practice": "Chinois par défaut avec anglais sous /en, mélange SSR/prerender/SWR pour les pages publiques et routes produit neutres en langue avec CSR.",
         "next": "Si vous évaluez un template Nuxt pour site public, commencez par le quick start README puis remplacez textes, contenu et intégrations backend."
       }
@@ -97,7 +43,7 @@
     "resources": {
       "title": "Lecture recommandée",
       "architecture": "docs/architecture.md — responsabilités des dossiers, stratégie de rendu, modules et flux runtime",
-      "usage": "docs/usage.md — pages, requêtes, SEO, langues, espace de travail/éditeur/compte et auth",
+      "usage": "Paramètres du compte",
       "conventions": "docs/conventions.md — limites de config, couches de requêtes et conventions de code",
       "deployment": "docs/deployment.md — validation déploiement local, Docker et Nginx"
     }

@@ -26,6 +26,7 @@
     复用一个恰好占着端口的旧服务，跑的就是那个旧服务的行为 —— 会表现为大面积莫名失败。
     关掉之后，端口被占会是一条明确的报错，而不是一堆看不懂的断言失败。
 */
+import { OPTIONAL_PAGES } from './config/site'
 import { defineConfig, devices } from '@playwright/test'
 
 const APP_PORT = Number(process.env.E2E_APP_PORT || 3399)
@@ -63,7 +64,11 @@ export default defineConfig({
       url: `http://127.0.0.1:${STUB_API_PORT}/api/v1/__ready`,
       reuseExistingServer: false,
       timeout: 30_000,
-      env: { STUB_API_PORT: String(STUB_API_PORT) }
+      env: {
+        STUB_API_PORT: String(STUB_API_PORT),
+        E2E_PRICING: OPTIONAL_PAGES.pricing ? '1' : '0',
+        E2E_NEWS: OPTIONAL_PAGES.news ? '1' : '0'
+      }
     },
     {
       // preview 服务 .output，因此必须先 pnpm build:e2e（pnpm test:e2e 已串好）

@@ -9,11 +9,8 @@
     "terms": "Termos",
     "privacy": "Privacidade"
   },
-  "brand": {
-    "tagline": "Starter Nuxt moderno para sites públicos"
-  },
   "seo": {
-    "defaultDescription": "Um starter reutilizável de Nuxt 4 para sites de marketing, páginas SEO e frontends SaaS leves."
+    "defaultDescription": "Entre ou crie uma conta para acessar seu espaço de trabalho."
   },
   "common": {
     "switchLanguage": "Trocar idioma",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "Área de trabalho",
-    "themeTemplates": "Modelos de tema",
     "pricing": "Preços"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "Configurações da conta"
-  },
-  "templates": {
-    "empty": "Os modelos de tema chegarão em breve."
   },
   "error": {
     "title": "Página não encontrada",

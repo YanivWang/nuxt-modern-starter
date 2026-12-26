@@ -11,9 +11,7 @@ app/assets/styles/
 │   └── index.scss        # 统一入口
 ├── patterns/
 │   ├── _page.scss        # 公开页 UI 模式（.page-panel、.page-faq 等）
-│   ├── _home.scss        # 营销首页（.hero、.feature-card、.workflow-panel 等）
-│   ├── _product.scss     # 产品区 UI 模式（.workspace-card、.app-shell-nav 等）
-│   ├── _editor.scss      # 编辑器全屏布局（.editor-workspace、.editor-workspace-header）
+│   ├── _home.scss        # 营销首页（.hero）
 │   └── index.scss        # @use 上述四个
 ├── tokens.ts             # cssVarTokens + getCssVar / setCssVar
 └── main.scss             # 全局入口（body、.app-shell、.page-title 等）
@@ -32,8 +30,7 @@ app/assets/styles/
 | 运行时 JS API         | `app/assets/styles/tokens.ts`      | 图表、Canvas 等读取 `cssVarTokens`                   |
 | 公开页模式类          | `patterns/_page.scss`              | 可复用 `.page-*`、`.auth-page` 等                    |
 | 首页模式类            | `patterns/_home.scss`              | `.hero`、`.feature-card`、`.workflow-panel` 等       |
-| 产品区模式类          | `patterns/_product.scss`           | 工作台、账户、侧栏等 `.app-*`、`.workspace-card`     |
-| 编辑器模式类          | `patterns/_editor.scss`            | `.editor-workspace*`（YanivEditor 本体走 `--ye-*`）  |
+| 产品区模式类          | `patterns/_product.scss`           | 工作台、账户、侧栏等 `.app-*`                        |
 
 ## 命名约定
 
@@ -151,16 +148,6 @@ pnpm generate:theme   # 生成 tokens/_variables.scss 与 _dark.scss
 | `--app-color-nav-hover-bg`  | 侧栏链接 hover 背景 |
 | `--app-color-nav-active-bg` | 侧栏当前路由背景    |
 
-### 项目卡片强调色
-
-| Token                         | 对应 modifier             |
-| ----------------------------- | ------------------------- |
-| `--app-project-accent-violet` | `.workspace-card--violet` |
-| `--app-project-accent-cyan`   | `.workspace-card--cyan`   |
-| `--app-project-accent-rose`   | `.workspace-card--rose`   |
-
-另有 `.workspace-card--blue|green|amber` 使用 primary / success / warning 语义色。
-
 ### Alpha 辅助色（派生）
 
 通过 `color-mix` 从 brand/primary 派生，用于渐变节点与柔和阴影，无需在组件中写 `rgb(... / x%)`：
@@ -185,17 +172,16 @@ pnpm generate:theme   # 生成 tokens/_variables.scss 与 _dark.scss
 
 ### 阴影与层级（Elevation）
 
-| Token                        | 语义                   | 建议使用场景                    |
-| ---------------------------- | ---------------------- | ------------------------------- |
-| `--app-shadow-elevation-1`   | 最低抬升               | 侧栏、数据面板、静态卡片        |
-| `--app-shadow-elevation-2`   | 中等抬升               | 可交互卡片（`.workspace-card`） |
-| `--app-shadow-elevation-3`   | 最高抬升               | 浮层、重要弹层                  |
-| `--app-shadow-surface`       | 品牌调性表面阴影       | 营销卡片默认                    |
-| `--app-shadow-surface-hover` | 表面 hover 加深        | 卡片 hover、`--app-shadow-sm`   |
-| `--app-shadow-brand`         | 品牌色扩散阴影         | 品牌 CTA                        |
-| `--app-shadow-primary`       | 主色扩散阴影           | 主按钮、首页 CTA                |
-| `--app-shadow-dropdown`      | 下拉/弹出层            | 语言面板、菜单                  |
-| `--app-shadow-sm`            | 别名 → `surface-hover` | 轻量 hover 反馈                 |
+| Token                        | 语义                   | 建议使用场景                  |
+| ---------------------------- | ---------------------- | ----------------------------- |
+| `--app-shadow-elevation-1`   | 最低抬升               | 侧栏、数据面板、静态卡片      |
+| `--app-shadow-elevation-3`   | 最高抬升               | 浮层、重要弹层                |
+| `--app-shadow-surface`       | 品牌调性表面阴影       | 营销卡片默认                  |
+| `--app-shadow-surface-hover` | 表面 hover 加深        | 卡片 hover、`--app-shadow-sm` |
+| `--app-shadow-brand`         | 品牌色扩散阴影         | 品牌 CTA                      |
+| `--app-shadow-primary`       | 主色扩散阴影           | 主按钮、首页 CTA              |
+| `--app-shadow-dropdown`      | 下拉/弹出层            | 语言面板、菜单                |
+| `--app-shadow-sm`            | 别名 → `surface-hover` | 轻量 hover 反馈               |
 
 **排版语义**：字号与行高 token 用于跨公开页与产品区保持一致节奏，不替代 Ant Design 组件内置字号。
 
@@ -338,31 +324,6 @@ Sass 侧与上述对齐的 `$spacing-*`、`$radius-*`、`$z-index-*` 定义在�
 ```
 
 描边危险样式，带 `--app-focus-ring` 可访问聚焦。
-
-### 工作台项目卡片
-
-```html
-<article class="workspace-card workspace-card--violet">
-  <div class="workspace-card__preview">...</div>
-  <div class="workspace-card__body">
-    <h3 class="workspace-card__title">项目名称</h3>
-    <p class="workspace-card__meta">...</p>
-  </div>
-</article>
-```
-
-| 区块   | 类名                                                   | 说明                                              |
-| ------ | ------------------------------------------------------ | ------------------------------------------------- |
-| 根     | `.workspace-card`                                      | 可点击卡片，hover 抬升 `--app-shadow-elevation-3` |
-| 强调色 | `.workspace-card--{blue,green,violet,amber,cyan,rose}` | 封面 accent 与装饰线                              |
-| 预览区 | `__preview` `__thumbnail` `__cover*`                   | 封面图/渐变/装饰动画                              |
-| 操作   | `__favorite` `__preview-actions` `__more`              | 收藏、悬停操作、更多菜单                          |
-| 正文   | `__body` `__title` `__meta`                            | 标题与元信息                                      |
-| 菜单   | `__menu` `__menu-delete`                               | 下拉菜单与删除项                                  |
-
-参考：`WorkspaceProjectCard`。
-
----
 
 ## Stylelint 约束
 

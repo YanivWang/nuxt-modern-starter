@@ -1,19 +1,37 @@
-# Batch 6 Report: feature-account + product-shell + templates
+# Batch 6 Report: account, auth, shell and other features
 
-Generated: 2026-09-05（深度审阅 + doc-claims 证据）
+Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 
-## 已读文件（10/10）
+## 已读文件（28/28）
 
+- app/features/about/components/AboutView.vue
+- app/features/about/index.ts
 - app/features/account-shell/components/AccountShell.vue
 - app/features/account-shell/config.ts
 - app/features/account-shell/index.ts
 - app/features/account/components/AccountPage.vue
 - app/features/account/index.ts
+- app/features/auth/components/SignInView.vue
+- app/features/auth/components/SignUpView.vue
+- app/features/auth/composables/useLoginRedirect.ts
+- app/features/auth/index.ts
+- app/features/help/components/HelpView.vue
+- app/features/help/index.ts
+- app/features/home/components/GuestActions.vue
+- app/features/home/components/HomeView.vue
+- app/features/home/index.ts
+- app/features/news/components/NewsArchiveView.vue
+- app/features/news/components/NewsArticleList.vue
+- app/features/news/components/NewsDetailView.vue
+- app/features/news/components/NewsView.vue
+- app/features/news/index.ts
+- app/features/not-found/components/NotFoundView.vue
+- app/features/not-found/index.ts
+- app/features/pricing/components/PricingView.vue
+- app/features/pricing/index.ts
 - app/features/product-shell/components/ProductShell.vue
 - app/features/product-shell/config.ts
 - app/features/product-shell/index.ts
-- app/features/templates/components/ThemeTemplatesPage.vue
-- app/features/templates/index.ts
 
 ## 代码-文档对齐说明
 
@@ -41,6 +59,6 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 
 ## 完成标准
 
-- [x] 已读文件数量 = 10
+- [x] 已读文件数量 = 28
 - [x] doc-claims 关联符号可在源码定位（见上表 evidenceHint）
 - [x] `pnpm docs:sync:check --batch 6`

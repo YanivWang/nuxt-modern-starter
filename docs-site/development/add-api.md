@@ -84,7 +84,7 @@ try {
 ## 路径约定
 
 - `NUXT_PUBLIC_API_BASE` = `http://localhost:2027/api/v1`
-- 适配器内 path = `/projects`（**不要**重复 `/api`）
+- 适配器内 path = `/me/profile`（**不要**重复 `/api`）
 
 ## 登记到后端契约
 
@@ -100,7 +100,7 @@ try {
 
 为新适配器添加 `tests/unit/<feature>-api.test.ts`，mock `createProductApiClient` 或 `createPublicApiClient`。
 
-参考：`tests/unit/workspace-api.test.ts`
+参考：`tests/unit/api-contract.test.ts`
 
 ## 禁止事项
 

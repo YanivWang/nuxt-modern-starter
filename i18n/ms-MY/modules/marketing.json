@@ -1,61 +1,7 @@
 {
   "home": {
-    "title": "Starter Nuxt moden untuk laman web awam",
-    "lead": "Nuxt Modern Starter menggabungkan halaman pemasaran, aliran auth, kandungan berbilang bahasa, laluan SEO, dan lalai deployment Docker/Nginx dalam satu asas yang kemas. Gunakannya untuk melancarkan laman SaaS, frontend produk, atau hab kandungan, kemudian gantikan kandungan dan integrasi backend apabila produk berkembang.",
-    "primaryCta": "Mula membina",
-    "secondaryCta": "Lihat contoh harga",
-    "stats": {
-      "pages": {
-        "value": "12+",
-        "label": "Halaman dan laluan kandungan boleh guna semula"
-      },
-      "modules": {
-        "value": "6",
-        "label": "Modul kejuruteraan teras disertakan"
-      },
-      "deploy": {
-        "value": "4",
-        "label": "Strategi rendering hibrid mengikut laluan"
-      }
-    },
-    "featuresTitle": "Blok binaan laman awam biasa, sudah tersusun",
-    "featuresLead": "Diilhamkan hierarki Nuxt SaaS Template, laman utama memberi susulan hero yang lebih kukuh dengan kad ciri siap produk.",
-    "features": {
-      "design": {
-        "title": "Sistem reka bentuk bersatu",
-        "description": "Dibina atas Ant Design Vue dan token tema tempatan supaya mod warna, radius, bayang, dan jarak kekal konsisten."
-      },
-      "i18n": {
-        "title": "Routing disetempatkan",
-        "description": "Awalan bahasa, pertukaran, dan pautan disetempatkan sedia untuk halaman pemasaran dan kandungan."
-      },
-      "seo": {
-        "title": "Halaman mesra SEO",
-        "description": "Laman utama, harga, bantuan, dan artikel ada titik masuk SEO boleh lanjut untuk indeks awam."
-      },
-      "auth": {
-        "title": "Aliran akaun",
-        "description": "Log masuk, pendaftaran, dan halaman akaun disambung ke state asas dan sedia untuk backend sebenar."
-      },
-      "content": {
-        "title": "Hab kandungan",
-        "description": "FAQ dari config tempatan bertype; berita dan harga melalui Public API, boleh pindah ke CMS atau backend kemudian."
-      },
-      "deploy": {
-        "title": "Deployment produksi",
-        "description": "Docker, Nginx, peraturan SWR, dan header keselamatan sudah termasuk dalam starter."
-      }
-    },
-    "workflow": {
-      "title": "Laluan lebih pendek dari starter ke pelancaran",
-      "lead": "Kekal ringan sambil menambah keupayaan, penukaran, dan struktur kandungan yang diperlukan frontend SaaS.",
-      "steps": {
-        "routes": "Guna semula laman utama, harga, bantuan, dan berita untuk susun maklumat awam dahulu.",
-        "content": "Ganti teks i18n dan sumber kandungan seterusnya (harga/berita sudah guna API dan boleh pindah ke CMS).",
-        "auth": "Sambung sistem akaun backend apabila sedia untuk sesi, peranan, dan aplikasi produk."
-      }
-    },
-    "ctaTitle": "Gunakan asas Nuxt ini untuk melancarkan frontend produk yang kemas dengan lebih pantas."
+    "title": "Selamat datang",
+    "lead": "Log masuk atau cipta akaun untuk membuka ruang kerja anda."
   },
   "about": {
     "title": "Dibina untuk laman awam dan frontend SaaS ringan",
@@ -75,7 +21,7 @@
     "story": {
       "title": "Latar belakang projek",
       "paragraphs": {
-        "origin": "Starter datang dari keperluan berulang di laman SaaS dan frontend produk: laman pemasaran, harga, bantuan, berita, log masuk/daftar, serta contoh ruang kerja dan editor selepas log masuk.",
+        "origin": "Log masuk atau cipta akaun untuk membuka ruang kerja anda.",
         "practice": "Locale lalai Cina dengan Inggeris di /en, campuran SSR/prerender/SWR untuk halaman awam, dan laluan produk neutral bahasa dengan CSR.",
         "next": "Jika menilai templat Nuxt untuk laman awam, mulakan quick start README kemudian gantikan teks, kandungan, dan integrasi backend."
       }
@@ -97,7 +43,7 @@
     "resources": {
       "title": "Bacaan disyorkan",
       "architecture": "docs/architecture.md — tanggungjawab direktori, strategi rendering, modul ciri, dan aliran runtime",
-      "usage": "docs/usage.md — halaman, permintaan, SEO, bahasa, ruang kerja/editor/akaun, dan auth",
+      "usage": "Tetapan akaun",
       "conventions": "docs/conventions.md — sempadan config, lapisan permintaan, dan konvensyen kod",
       "deployment": "docs/deployment.md — pengesahan deployment tempatan, Docker, dan Nginx"
     }

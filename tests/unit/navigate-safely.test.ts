@@ -54,14 +54,14 @@ describe('replaceSafely', () => {
   it('forwards the target to router.replace on the happy path', async () => {
     const replace = vi.fn().mockResolvedValue(undefined)
 
-    await expect(replaceSafely(fakeRouter(replace), '/docs/1')).resolves.toBeUndefined()
-    expect(replace).toHaveBeenCalledWith('/docs/1')
+    await expect(replaceSafely(fakeRouter(replace), '/account')).resolves.toBeUndefined()
+    expect(replace).toHaveBeenCalledWith('/account')
   })
 
   it('swallows a rejected replace as well', async () => {
     // 草稿页换成真实文档页时用 replace；它由自动保存链路触发，同样没人接 rejection
     const replace = vi.fn().mockRejectedValue(new Error('aborted'))
 
-    await expect(replaceSafely(fakeRouter(replace), '/docs/1')).resolves.toBeUndefined()
+    await expect(replaceSafely(fakeRouter(replace), '/account')).resolves.toBeUndefined()
   })
 })

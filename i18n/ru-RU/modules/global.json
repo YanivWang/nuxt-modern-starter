@@ -9,11 +9,8 @@
     "terms": "Условия",
     "privacy": "Конфиденциальность"
   },
-  "brand": {
-    "tagline": "Современный Nuxt starter для публичных сайтов"
-  },
   "seo": {
-    "defaultDescription": "Переиспользуемый Nuxt 4 starter для маркетинговых сайтов, SEO-страниц и лёгких SaaS-фронтендов."
+    "defaultDescription": "Войдите или создайте аккаунт, чтобы открыть рабочее пространство."
   },
   "common": {
     "switchLanguage": "Сменить язык",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "Рабочая область",
-    "themeTemplates": "Шаблоны тем",
     "pricing": "Цены"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "Настройки аккаунта"
-  },
-  "templates": {
-    "empty": "Шаблоны тем скоро появятся."
   },
   "error": {
     "title": "Страница не найдена",

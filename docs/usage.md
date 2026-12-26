@@ -23,22 +23,22 @@ pnpm docker:up
 
 Create public SEO pages directly under `app/pages/[[language]]`. Use `localePath()` for internal links and call `usePageSeo()` with the unprefixed canonical path.
 
-When a page should be public, add its base path to `PUBLIC_PAGE_PATHS` in `config/site.ts`. Sign-in and sign-up stay out of this list because they are noindex auth pages. If it needs prerendering or SWR behavior, update `config/routes.ts` so routeRules and hreflang remain synchronized.
+Declare public paths and rendering in `config/routes.ts` using `pageRules`. Check `OPTIONAL_PAGES`, `ACTIVE_LOCALES` and `CONTENT_LOCALES` before exposing localized content. Authentication pages remain noindex.
 
-Create logged-in product pages under `app/pages/workspace`, `app/pages/docs`, or top-level `app/pages/account.vue`. Keep links, canonical paths, and route config under language-neutral product URLs (`/workspace`, `/docs/:id`, `/account`). Product pages should set the `product`, `editor`, or `account` layout, opt in to auth middleware when required, set `noindex`, and mount a feature component from `app/features/*`.
+Create authenticated pages under `app/pages/`, set `middleware: 'auth'`, use a product or account layout and pass `noindex: true` to `usePageSeo`. Mount a single feature view.
 
 Do not add product pages beside public marketing pages under `app/pages/[[language]]`. Product routes are client-rendered by default through `csrRouteRules` in `config/routes.ts`.
 
 Register sidebar entries in `app/features/product-shell/config.ts` through `productNavItems` and `productFooterNavItems` before adding workspace links. Account settings use `app/features/account-shell/config.ts` through `accountNavItems` when extending the account layout. Do not create localized product links such as `/en/workspace`; locale middleware and server middleware redirect those back to canonical product paths. Account access belongs in `UserAccountMenu`, not the product sidebar.
 
-Keep the default product loop narrow: account -> workspace -> project -> editor -> autosave. Templates, AI generation, export, asset, membership, credit, order, payment, and other domain-specific flows are optional product extensions. Do not introduce organization, team, invite, multi-tenant workspace permissions, collaboration, or enterprise publishing systems into the default architecture unless the project explicitly chooses that product direction.
+The starter opens a welcome workspace with an account link. Add domain views in the downstream repository.
 
 ## Add A Feature Module
 
 Create complex product behavior under `app/features/<feature>`.
 
 ```txt
-app/features/editor/
+app/features/example/
   components/
   composables/
   stores/
@@ -53,7 +53,7 @@ Use the feature `index.ts` as the public export surface for Nuxt pages. Features
 
 Keep top-level `app/components`, `app/composables`, and `app/stores` for shared primitives only.
 
-For this starter, new feature modules should serve the chosen SaaS product workflow. Good optional examples are `generation`, `exports`, `assets`, richer `templates`, or monetization modules such as `membership`, `credits`, `orders`, and `payments` when they are needed by the product loop. Avoid using team, organization, invite, collaboration, or enterprise permission modules as default examples.
+Request implementation and endpoint types belong in `app/api/`. A feature can re-export the subset it needs through its own facade.
 
 ## Add Requests
 
@@ -61,10 +61,9 @@ Choose the request entrypoint by page and data ownership:
 
 - Public SEO, marketing, help, pricing, news, and FAQ data belongs in `~/api/public`. Use local typed content there (`getFaqItems()` reads `config/content/faq.ts`), or call `createPublicApiClient()` inside the adapter for token-free backend requests such as `fetchNewsArticles()`, `fetchLocalizedNewsArticle()`, and `fetchPricingPage()`.
 - Sign-in, sign-up, refresh, logout, `/me`, and profile requests belong in `~/api/auth` (`fetchProfileApi()`, `updateProfileApi()`).
-- Workspace project requests belong in `~/api/workspace-project` via `fetchWorkspaceProjects()`, `createWorkspaceProject()`, `fetchWorkspaceProject()`, `updateWorkspaceProject()`, and `deleteWorkspaceProject()` (paths `/projects`, `/projects/:projectId`). Use `getWorkspaceDocPath(projectId)` or `getWorkspaceNewDocPath()` when linking to the editor route.
-- Editor document requests belong in `~/features/editor/api.ts` via `fetchEditorDocument()` and `saveEditorDocument()` (paths `/documents/:documentId`). These call `createProductApiClient()` from `~/api/auth`.
-- Editor media uploads belong in `~/features/editor/upload-api.ts`: images via `uploadImages()` (`POST /uploads`), videos via large-file chunked upload (`/uploads/large/*`). Wire them into `YanivEditor` through `useEditorMediaUpload()` as `:upload-image` / `:upload-video`. Returned `/uploads/...` paths are resolved to absolute URLs against the API origin (strip `/api` from `NUXT_PUBLIC_API_BASE`).
-- Do not add a generic catch-all request composable. Add a named public, auth, product, editor, or feature client when a new request scenario appears.
+- Use `createProductApiClient()` for authenticated domain requests. The API prefix already belongs to the configured base.
+
+- Do not add a generic catch-all request composable. Add a named public, auth, product, or feature client when a new request scenario appears.
 
 All request helpers use `runtimeConfig.public.apiBase` in both SSR and browser code, so `NUXT_PUBLIC_API_BASE` should point directly to the real backend API origin, for example `https://api.example.com/api`.
 
@@ -72,7 +71,7 @@ Local full-stack development with `nuxt-modern-starter-api` Docker defaults to:
 
 - Nuxt app: `http://localhost:3000`
 - API gateway: `http://localhost:2027/api/v1`
-- Backend `CORS_ORIGINS` must include the Nuxt origin, for example `http://localhost:3000`.
+- Backend CORS_ORIGINS must include the Nuxt origin, for example `http://localhost:3000`.
 
 The app-level API contract uses `{ code, message, data }` for every business response. `message` is the only human-readable status field, and business payloads must live under `data`. The shared HTTP client validates `code === 200` through `assertApiSuccess()` and throws a normalized failure otherwise.
 
@@ -133,7 +132,7 @@ usePageSeo({
 })
 ```
 
-`WebPage` and `Organization` JSON-LD are implemented. `WebSite` JSON-LD remains a future addition when a real brand domain and richer site metadata are available.
+`WebPage` and `Organization` JSON-LD are implemented. WebSite JSON-LD remains a future addition when a real brand domain and richer site metadata are available.
 
 `noindex` product pages keep canonical, OG, and Twitter metadata but skip alternate links.
 
@@ -150,50 +149,7 @@ Read these from `runtimeConfig.public` and pass them into `usePageSeo`. Do not h
 
 ## Channel Attribution
 
-The starter persists marketing attribution parameters in `localStorage` through `app/utils/attribution-params.ts` and `app/plugins/attribution.client.ts`.
-
-Supported keys include `utm_*`, `bd_vid`, `clickid`, `gclid`, `msclkid`, `fbclid`, and `ttclid`. Fork projects can append more keys to `ATTRIBUTION_KEY_PATTERNS`.
-
-Storage strategy is **last-touch merge by key**:
-
-- A later landing URL only overwrites keys present in that query.
-- Keys not present in the new query are preserved.
-
-Example:
-
-1. Land on `/?utm_source=a&utm_medium=cpc`
-2. Later land on `/?gclid=b`
-3. Storage contains `utm_source`, `utm_medium`, and `gclid`
-
-Capture behavior:
-
-- The attribution plugin reads `router.currentRoute.value.query` on startup to cover first-load landings.
-- `router.afterEach` covers later SPA navigations.
-
-Registration example:
-
-- Attribution stays in the browser. `registerApi()` sends only the fields the OpenAPI contract declares (`username`, `password`). It previously merged the stored `utm_*` / `gclid` values into the register body, but those keys are not part of the contract's request schema and `nuxt-modern-starter-api` parses the body with a non-strict Zod object, so they were silently dropped — a pipe that was never connected at either end. Server-side attribution is deliberately not implemented: if you need it, build it as its own feature with a declared contract and durable storage rather than smuggling extra keys through the auth endpoint. `tests/unit/api-contract.test.ts` fails if the register adapter starts depending on the attribution module again.
-- Backend acceptance of these fields is a fork-specific API contract.
-- Login conversion is not wired in v1; call `mergeAttributionIntoBody()` inside `loginApi()` in fork projects when needed.
-
-Storage lifecycle:
-
-- Attribution survives SPA navigation, full page refresh, and token refresh failure.
-- Attribution is **not** cleared inside generic `reset()` or when `useAuthSession().clear()` drops the tokens.
-- Attribution is cleared only on explicit `logout()`.
-
-Shared-device note:
-
-- If user A lands with UTM params and never logs out, user B registering in the same browser may inherit those params. Fork projects should handle this with product-specific UX or cleanup rules if needed.
-
-Manual checks:
-
-```bash
-# land with params, inspect localStorage key attribution_params
-/?utm_source=test
-
-# register request body must contain only username and password
-```
+The client plugin is disabled by default. Enabling collection permits local storage for supported campaign keys. Review consent requirements first. The registration adapter sends only the fields defined by the upstream contract. Analytics is a separate opt-in.
 
 ## Analytics Plugin Slot
 
@@ -237,17 +193,15 @@ Do not install `@nuxtjs/i18n` for this template. Language routing is intentional
 
 The style system is split into Ant Design component tokens and page-level CSS variables:
 
-| Layer            | Location                                             | Role                                                     |
-| ---------------- | ---------------------------------------------------- | -------------------------------------------------------- |
-| Palette source   | `config/theme-palette.json`                          | Single source for brand and semantic colors              |
-| Ant Design       | `config/theme.ts`                                    | `getAntdThemeToken()` for ConfigProvider (reads palette) |
-| Page CSS vars    | `app/assets/styles/tokens/_root.scss` + `_dark.scss` | `--app-*` variables for pages and components             |
-| Sass build-time  | `app/assets/styles/tokens/_variables.scss`           | `$spacing-*`, `$color-*` for SCSS (generated)            |
-| Runtime JS       | `app/assets/styles/tokens.ts`                        | `cssVarTokens`, `getCssVar`, `setCssVar`                 |
-| Public patterns  | `app/assets/styles/patterns/_page.scss`              | `.page-panel`, `.page-faq`, etc.                         |
-| Home patterns    | `app/assets/styles/patterns/_home.scss`              | `.hero`, `.feature-card`, `.workflow-panel`, etc.        |
-| Product patterns | `app/assets/styles/patterns/_product.scss`           | `.workspace-card`, `.app-shell-nav`, etc.                |
-| Editor patterns  | `app/assets/styles/patterns/_editor.scss`            | `.editor-workspace`, `.editor-workspace-header`          |
+| Layer           | Location                                             | Role                                                     |
+| --------------- | ---------------------------------------------------- | -------------------------------------------------------- |
+| Palette source  | `config/theme-palette.json`                          | Single source for brand and semantic colors              |
+| Ant Design      | `config/theme.ts`                                    | `getAntdThemeToken()` for ConfigProvider (reads palette) |
+| Page CSS vars   | `app/assets/styles/tokens/_root.scss` + `_dark.scss` | `--app-*` variables for pages and components             |
+| Sass build-time | `app/assets/styles/tokens/_variables.scss`           | `$spacing-*`, `$color-*` for SCSS (generated)            |
+| Runtime JS      | `app/assets/styles/tokens.ts`                        | `cssVarTokens`, `getCssVar`, `setCssVar`                 |
+| Public patterns | `app/assets/styles/patterns/_page.scss`              | `.page-panel`, `.page-faq`, etc.                         |
+| Home patterns   | `app/assets/styles/patterns/_home.scss`              | `.hero`, `.feature-card`, `.workflow-panel`, etc.        |
 
 When changing colors, edit `config/theme-palette.json` and run `pnpm generate:theme`. Do not hand-edit `_variables.scss` or `_dark.scss`. Add derived tokens (gradients, alpha, typography) in `_root.scss` when needed. CSS variables are the preferred page styling API; pages should not hardcode brand colors, background colors, body text colors, or borders. `stylelint` enforces `color-no-hex` under `app/components`, `app/features`, `app/pages`, and `app/layouts`.
 
@@ -277,52 +231,9 @@ Committed dotenv layers (`.env.dev`, `.env.test`, `.env.prod`) provide non-secre
 
 See `docs/deployment.md` for deployment-specific notes and full-stack pairing defaults.
 
-## Add Product Workspace And Editor
+## Extend the workspace
 
-The starter ships a real product flow when paired with `nuxt-modern-starter-api`:
-
-| Route                  | Layout    | Purpose                                                                                                  |
-| ---------------------- | --------- | -------------------------------------------------------------------------------------------------------- |
-| `/workspace`           | `product` | Project list, loading/empty states, create button to `/docs/new`, delete, and navigation into the editor |
-| `/workspace/templates` | `product` | Optional theme templates placeholder (no API)                                                            |
-| `/docs/:id`            | `editor`  | Load project by `:id` (project id), resolve `documentId`, then load/save editor content with autosave    |
-| `/docs/new`            | `editor`  | Draft editor route; creates project and document on first save, then replaces route with `/docs/:id`     |
-| `/account`             | `account` | Profile payload, avatar, extended profile fields, and logout (via user menu)                             |
-
-API boundaries:
-
-- Workspace adapters in `app/api/workspace-project.ts`: `fetchWorkspaceProjects()`, `createWorkspaceProject()`, `fetchWorkspaceProject()`, `updateWorkspaceProject()`, and `deleteWorkspaceProject()` via `createProductApiClient()`. `getWorkspaceDocPath(projectId)` returns `/docs/:id`; `getWorkspaceNewDocPath()` returns `/docs/new`.
-- Editor adapters in `app/features/editor/api.ts`: `fetchEditorDocument()` and `saveEditorDocument()` via `createProductApiClient()`.
-- Relative request paths are `/projects` and `/documents/:documentId`; `runtimeConfig.public.apiBase` already includes the `/api/v1` prefix.
-- Both use the backend envelope `{ code, message, data }` and retry once after a single-flight refresh on 401.
-
-Current UI scope:
-
-- The header create button navigates to `/docs/new` (does not call the API immediately). `WorkspaceDashboard` prefetches the editor route on idle or hover/focus for faster first paint.
-- The editor creates the project on first non-blank save through `createWorkspaceProject()` with the default title from i18n (`workspace.defaultTitle`), then saves initial content and replaces the route with `/docs/:id`.
-- Project cards link to the editor through `getWorkspaceDocPath()`. Cards show decorative accent thumbnails and formatted `updatedAt`. Share, download, and favorite buttons on cards are UI-only placeholders without backend APIs.
-- Templates, AI generation, export, asset management, membership, credits, orders, and payments should remain optional product extensions until the chosen SaaS workflow or monetization path actually needs them.
-
-Editor behavior:
-
-- `/docs/:id` and `/docs/new` use the minimal `editor` layout and mount `EditorWorkspace` with `@yanivjs/yaniv-editor` (`mode: edit`, `preset: full`, locale from `languageStore`).
-- Route param `:id` is the **project id** (or `new` via `WORKSPACE_NEW_PROJECT_ID`). The page keeps `cachedProject` to avoid loading flicker. Existing projects call `fetchWorkspaceProject(id)`, require a non-null `documentId`, then load/save the linked document through editor APIs.
-- Draft mode (`/docs/new`) skips project fetch; first non-blank content triggers `createWorkspaceProject()` + initial `saveEditorDocument()`, then `router.replace()` to `/docs/:id`.
-- Content autosaves after a 2-second debounce and flushes on route leave (`onBeforeRouteLeave`). Title edits persist through both `saveEditorDocument()` and `updateWorkspaceProject()`.
-- The editor header (`EditorWorkspaceHeader`) includes back-to-workspace, inline title editing, autosave status, and `UserAccountMenu` (which is where language switching lives — the header has no separate language control); it is not a sidebar nav item.
-
-Account behavior:
-
-- `/account` uses the `account` layout with `AccountShell` and mounts `AccountPage`.
-- Profile data loads through `fetchProfileApi()`; extended profile fields render as key-value rows. API failures show an alert with retry. Both the account page and `UserAccountMenu` call `useSignOut()` to leave the protected page as soon as local credentials are cleared. A failed remote logout displays a warning for that session only.
-
-Local full-stack defaults:
-
-- Nuxt: `http://localhost:3000`
-- API gateway: `http://localhost:2027/api/v1`
-- Backend `CORS_ORIGINS` must include `http://localhost:3000`
-
-For Docker and Nginx deployment validation, see `docs/deployment.md`.
+The `WorkspaceDashboard` view displays the signed-in name inside `WorkspacePanel` and accepts a default content slot. Keep domain views in their own features and compose them in a layout or downstream page. Use the `private:` key prefix for user-specific Nuxt data so logout can clear it. Check direct links, expiry, retry, keyboard access and navigation after a language switch.
 
 ## Auth Extension Contract
 

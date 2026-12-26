@@ -9,11 +9,8 @@
     "terms": "Ketentuan",
     "privacy": "Privasi"
   },
-  "brand": {
-    "tagline": "Starter Nuxt modern untuk situs publik"
-  },
   "seo": {
-    "defaultDescription": "Starter Nuxt 4 yang dapat digunakan ulang untuk situs marketing, halaman SEO, dan frontend SaaS ringan."
+    "defaultDescription": "Masuk atau buat akun untuk membuka ruang kerja Anda."
   },
   "common": {
     "switchLanguage": "Ganti bahasa",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "Ruang kerja",
-    "themeTemplates": "Template tema",
     "pricing": "Harga"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "Pengaturan akun"
-  },
-  "templates": {
-    "empty": "Template tema segera hadir."
   },
   "error": {
     "title": "Halaman tidak ditemukan",

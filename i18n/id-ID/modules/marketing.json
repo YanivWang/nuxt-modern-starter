@@ -1,61 +1,7 @@
 {
   "home": {
-    "title": "Starter Nuxt modern untuk situs publik",
-    "lead": "Nuxt Modern Starter menggabungkan halaman marketing, alur autentikasi, konten multibahasa, rute SEO, dan default deployment Docker/Nginx dalam satu fondasi yang rapi. Gunakan untuk meluncurkan situs SaaS, frontend produk, atau hub konten, lalu ganti konten dan integrasi backend seiring pertumbuhan produk.",
-    "primaryCta": "Mulai membangun",
-    "secondaryCta": "Lihat contoh harga",
-    "stats": {
-      "pages": {
-        "value": "12+",
-        "label": "Halaman dan rute konten yang dapat digunakan ulang"
-      },
-      "modules": {
-        "value": "6",
-        "label": "Modul engineering inti termasuk"
-      },
-      "deploy": {
-        "value": "4",
-        "label": "Strategi rendering hibrida per rute"
-      }
-    },
-    "featuresTitle": "Blok bangunan situs publik yang biasa, sudah terorganisir",
-    "featuresLead": "Terinspirasi hierarki Nuxt SaaS Template, halaman beranda memberi tindak lanjut hero yang lebih kuat dengan kartu fitur siap produksi.",
-    "features": {
-      "design": {
-        "title": "Sistem desain terpadu",
-        "description": "Dibangun di Ant Design Vue dan token tema lokal agar mode warna, radius, bayangan, dan jarak tetap konsisten."
-      },
-      "i18n": {
-        "title": "Routing terlokalisasi",
-        "description": "Prefiks bahasa, pengalihan, dan tautan terlokalisasi siap untuk halaman marketing dan konten."
-      },
-      "seo": {
-        "title": "Halaman ramah SEO",
-        "description": "Beranda, harga, bantuan, dan artikel memiliki titik masuk SEO yang dapat diperluas untuk indeks publik."
-      },
-      "auth": {
-        "title": "Alur akun",
-        "description": "Login, registrasi, dan halaman akun terhubung ke state dasar dan siap untuk backend nyata."
-      },
-      "content": {
-        "title": "Hub konten",
-        "description": "FAQ dari config lokal bertipe; berita dan harga via Public API, dapat dipindah ke CMS atau backend nanti."
-      },
-      "deploy": {
-        "title": "Deployment produksi",
-        "description": "Docker, Nginx, aturan SWR, dan header keamanan sudah termasuk dalam starter."
-      }
-    },
-    "workflow": {
-      "title": "Jalur lebih pendek dari starter ke peluncuran",
-      "lead": "Tetap ringan sambil menambahkan kemampuan, konversi, dan struktur konten yang dibutuhkan frontend SaaS.",
-      "steps": {
-        "routes": "Gunakan ulang beranda, harga, bantuan, dan berita untuk mengorganisir informasi publik terlebih dahulu.",
-        "content": "Ganti teks i18n dan sumber konten berikutnya (harga/berita sudah memakai API dan bisa pindah ke CMS).",
-        "auth": "Hubungkan sistem akun backend saat siap mengelola sesi, peran, dan aplikasi produk."
-      }
-    },
-    "ctaTitle": "Gunakan fondasi Nuxt ini untuk meluncurkan frontend produk yang lebih cepat."
+    "title": "Selamat datang",
+    "lead": "Masuk atau buat akun untuk membuka ruang kerja Anda."
   },
   "about": {
     "title": "Dibangun untuk situs publik dan frontend SaaS ringan",
@@ -75,7 +21,7 @@
     "story": {
       "title": "Latar belakang proyek",
       "paragraphs": {
-        "origin": "Starter berasal dari kebutuhan berulang di situs SaaS dan frontend produk: beranda marketing, harga, bantuan, berita, masuk/daftar, plus contoh ruang kerja dan editor setelah login.",
+        "origin": "Masuk atau buat akun untuk membuka ruang kerja Anda.",
         "practice": "Default locale Tionghoa dengan Inggris di /en, campuran SSR/prerender/SWR untuk halaman publik, dan rute produk netral bahasa dengan CSR.",
         "next": "Jika mengevaluasi template Nuxt untuk situs publik, mulai dari quick start README lalu ganti teks, konten, dan integrasi backend."
       }
@@ -97,7 +43,7 @@
     "resources": {
       "title": "Bacaan rekomendasi",
       "architecture": "docs/architecture.md — tanggung jawab direktori, strategi rendering, modul fitur, dan alur runtime",
-      "usage": "docs/usage.md — halaman, request, SEO, bahasa, ruang kerja/editor/akun, dan auth",
+      "usage": "Pengaturan akun",
       "conventions": "docs/conventions.md — batas config, lapisan request, dan konvensi kode",
       "deployment": "docs/deployment.md — validasi deployment lokal, Docker, dan Nginx"
     }

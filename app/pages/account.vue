@@ -33,7 +33,7 @@
 
   【边界与注意】
     AccountPage 使用 useSignOut，本地退出立即返回首页，远端失败另行提示。
-    仅用户菜单入口，不影响 workspace → editor 主流程。
+    由工作台或用户菜单进入。
 -->
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'

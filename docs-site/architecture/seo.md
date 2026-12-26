@@ -49,7 +49,7 @@ Organization JSON-LD 使用 `config/site.ts` 中的 `SITE_ORG`（`name`、`logo`
 
 新闻 slug 从 API 拉取（`fetchNewsSlugs`）；失败时使用 fallback：`starter-release`、`deployment-guide`、`i18n-routing`、`auth-module`。
 
-**排除项**：`/workspace`、`/docs/`、`/account`、`/sign-in`、`/sign-up`
+**排除项**：`/workspace`、`/account`、`/sign-in`、`/sign-up`
 
 ## 渲染与 SEO 的关系
 

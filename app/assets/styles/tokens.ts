@@ -50,11 +50,6 @@ export const cssVarTokens = {
     navHoverBg: '--app-color-nav-hover-bg',
     navActiveBg: '--app-color-nav-active-bg'
   },
-  projectAccent: {
-    violet: themeTokenCssVarMap.colorProjectAccentViolet,
-    cyan: themeTokenCssVarMap.colorProjectAccentCyan,
-    rose: themeTokenCssVarMap.colorProjectAccentRose
-  },
   gradient: {
     brandAccent: '--app-gradient-brand-accent',
     accentLine: '--app-gradient-accent-line',

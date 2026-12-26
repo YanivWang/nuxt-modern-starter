@@ -9,11 +9,8 @@
     "terms": "Nutzungsbedingungen",
     "privacy": "Datenschutz"
   },
-  "brand": {
-    "tagline": "Moderner Nuxt-Starter für öffentliche Websites"
-  },
   "seo": {
-    "defaultDescription": "Ein wiederverwendbarer Nuxt-4-Starter für Marketing-Sites, SEO-Seiten und leichte SaaS-Frontends."
+    "defaultDescription": "Melden Sie sich an oder erstellen Sie ein Konto, um Ihren Arbeitsbereich zu öffnen."
   },
   "common": {
     "switchLanguage": "Sprache wechseln",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "Arbeitsbereich",
-    "themeTemplates": "Design-Vorlagen",
     "pricing": "Preise"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "Kontoeinstellungen"
-  },
-  "templates": {
-    "empty": "Design-Vorlagen folgen in Kürze."
   },
   "error": {
     "title": "Seite nicht gefunden",

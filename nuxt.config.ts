@@ -39,25 +39,12 @@ const resolveVendorChunk = (id: string) => {
   }
 
   if (
-    id.includes('@yanivjs/yaniv-editor') ||
-    id.includes('@tiptap/') ||
-    id.includes('/prosemirror-') ||
-    id.includes('/reka-ui/')
-  ) {
-    return 'vendor-editor-document'
-  }
-
-  if (
     id.includes('/vue/') ||
     id.includes('/@vue/') ||
     id.includes('/pinia/') ||
     id.includes('/vue-router/')
   ) {
     return 'vendor-vue'
-  }
-
-  if (id.includes('/spark-md5/')) {
-    return 'vendor-upload'
   }
 
   return undefined
@@ -89,7 +76,7 @@ export default defineNuxtConfig({
   css: ['~/assets/styles/main.scss'],
   vite: {
     build: {
-      // 默认 500KB 不适合内置富文本/幻灯片编辑器的 CSR 路由；预算仍由显式 manualChunks 管住。
+      // 沿用全局单块 JS 预算，实际产物由构建测试校验。
       chunkSizeWarningLimit: 3000,
       rollupOptions: {
         output: {

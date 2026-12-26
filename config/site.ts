@@ -29,7 +29,7 @@
 export const SITE_NAME = 'Nuxt Modern Starter'
 
 export const SITE_DESCRIPTION =
-  'A general-purpose Nuxt 4 SaaS frontend foundation with public pages, SEO, i18n, auth, workspace, projects, editor workflow, requests, theming, and deployment samples.'
+  'A general-purpose Nuxt 4 SaaS frontend foundation with public pages, SEO, i18n, auth, workspace, requests, theming, and deployment samples.'
 
 export const DEFAULT_SITE_URL = 'https://example.com'
 
@@ -220,12 +220,12 @@ export const SITE_LOCALE_OPTIONS: Record<SupportedLocale, { id: string; label: s
 
 // 下游通过这里发布语言和模块。SUPPORTED_LOCALES 保留全部翻译资源，未发布的语言不生成 URL。
 export const ACTIVE_LOCALES: readonly SupportedLocale[] = SUPPORTED_LOCALES
-export const PROJECT_ID = 'nuxt-modern-starter'
+export const PROJECT_ID: string = 'nuxt-modern-starter'
 export const SITE_LOGO = '/brand.svg'
 export const SITE_LAYOUT = { showHeader: true, showFooter: true }
 export const LEGAL_LINKS = { privacy: '', terms: '' }
 export const LOGIN_DESTINATION = '/workspace'
-export const OPTIONAL_PAGES = { about: true, help: true, news: true, pricing: true }
+export const OPTIONAL_PAGES = { about: false, help: false, news: false, pricing: false }
 export const preferenceKey = (key: string) => PROJECT_ID + '-' + key
 export const CONTENT_LOCALES = ACTIVE_LOCALES.filter(
   (locale) => SITE_CONTENT_LOCALE_MAP[locale] === locale

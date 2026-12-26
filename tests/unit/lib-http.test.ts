@@ -104,7 +104,7 @@ describe('lib/http', () => {
       fetcher
     })
 
-    await expect(client.request('/projects')).rejects.toMatchObject({
+    await expect(client.request('/me/profile')).rejects.toMatchObject({
       statusCode: 500,
       message: 'Server error'
     })

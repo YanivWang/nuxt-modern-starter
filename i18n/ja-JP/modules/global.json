@@ -9,11 +9,8 @@
     "terms": "利用規約",
     "privacy": "プライバシー"
   },
-  "brand": {
-    "tagline": "公開サイト向けのモダン Nuxt スターター"
-  },
   "seo": {
-    "defaultDescription": "マーケティングサイト、SEO ページ、軽量 SaaS フロントエンド向けの再利用可能な Nuxt 4 スターター。"
+    "defaultDescription": "ログインまたはアカウントを作成して、ワークスペースに移動しましょう。"
   },
   "common": {
     "switchLanguage": "言語を切り替え",
@@ -28,7 +25,6 @@
   },
   "productNav": {
     "workspace": "ワークスペース",
-    "themeTemplates": "テーマテンプレート",
     "pricing": "料金"
   },
   "userMenu": {
@@ -38,9 +34,6 @@
   },
   "accountNav": {
     "settings": "アカウント設定"
-  },
-  "templates": {
-    "empty": "テーマテンプレートは近日公開予定です。"
   },
   "error": {
     "title": "ページが見つかりません",

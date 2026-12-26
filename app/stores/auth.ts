@@ -62,13 +62,8 @@ export const useAuthStore = defineStore('auth', () => {
       user.value = null
       status.value = 'unauthenticated'
       app.runWithContext(() =>
-        clearNuxtData(
-          (key) =>
-            key === 'auth-profile' ||
-            key === 'workspace-projects' ||
-            key.startsWith('workspace-project:') ||
-            key.startsWith('editor-document:')
-        )
+        // 下游的用户级异步数据使用 private: 前缀，公开缓存与偏好不随退出清空。
+        clearNuxtData((key) => key === 'auth-profile' || key.startsWith('private:'))
       )
     },
     { flush: 'sync' }

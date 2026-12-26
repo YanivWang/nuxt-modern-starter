@@ -54,7 +54,7 @@ usePageSeo({
 usePageSeo({
   path: '/workspace',
   locale: languageStore.currentLanguage,
-  title: t('workspace.title'),
+  title: t('productNav.workspace'),
   description: t('workspace.lead'),
   noindex: true
 })

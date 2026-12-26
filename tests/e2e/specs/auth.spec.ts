@@ -7,7 +7,7 @@
 
   【依赖关系】
     - 依赖：app/middleware/auth.ts、app/stores/auth.ts、app/utils/safe-redirect.ts
-    - mock：tests/e2e/stub-api 提供 /login、/me、/projects
+    - mock：tests/e2e/stub-api 提供 /login、/me
 
   【边界与注意】
     产品区是 CSR（ssr: false），首屏是空壳 + 客户端鉴权，因此断言必须等客户端跳转完成，
@@ -289,4 +289,19 @@ test.describe('session boundaries', () => {
     await page.goto('/account')
     await expect(page).toHaveURL(/\/sign-in\?redirect=/)
   })
+})
+
+test('keeps the welcome workspace useful without product APIs', async ({ page, request }) => {
+  await resetStub(request)
+  await page.goto('/?utm_source=probe')
+  await waitForHydration(page)
+  expect(
+    await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes('attribution')))
+  ).toEqual([])
+  await signIn(page)
+  await expect(page.locator('.workspace-dashboard h2')).toBeVisible()
+  await page.locator('.workspace-dashboard a[href="/account"]').click()
+  await expect(page).toHaveURL(/\/account$/)
+  for (const retired of ['/docs/new', '/workspace/templates'])
+    expect((await request.get(retired)).status()).toBe(404)
 })

@@ -27,6 +27,11 @@ import {
   fetchNewsSlugs,
   resetNewsSlugsCacheForTests
 } from '../../server/utils/seo'
+// 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
+vi.mock('../../config/site', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../config/site')>()),
+  OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
+}))
 
 describe('SEO server route helpers', () => {
   it('normalizes site URLs without trailing slashes', () => {
@@ -61,7 +66,7 @@ describe('SEO server route helpers', () => {
 
     expect(robots).toContain('User-agent: *')
     expect(robots).toContain('Disallow: /workspace')
-    expect(robots).toContain('Disallow: /docs/')
+    expect(robots).not.toContain('Disallow: /docs/')
     expect(robots).toContain('Disallow: /account')
     expect(robots).toContain('Disallow: /en/workspace')
     expect(robots).toContain('Disallow: /sign-in')

@@ -1,14 +1,12 @@
 # Batch 1 Report: config + nuxt.config
 
-Generated: 2026-09-05（深度审阅 + doc-claims 证据）
+Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 
-## 已读文件（14/14）
+## 已读文件（12/12）
 
 - app/app.config.ts
 - app/shims.d.ts
-- app/types/document.ts
 - app/types/user-profile.ts
-- app/types/workspace-project.ts
 - config/antd-locale.ts
 - config/auth.ts
 - config/cache.ts
@@ -39,7 +37,7 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 - config/routes.ts: prerenderRoutes 六条、productRoutePatterns CSR 说明
 - app/types/document.ts: content、updatedAt 字段语义
 
-## doc-claims 证据（本批源码关联 37 条）
+## doc-claims 证据（本批源码关联 42 条）
 
 | claim          | 文档                                     | evidenceHint                                                                                                          |
 | -------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
@@ -48,29 +46,34 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 | routing-003    | `docs-site/architecture/routing.md`      | config/routes.ts:10 (productRoutePatterns); config/routes.ts:10 (csrRouteRules)                                       |
 | routing-004    | `docs-site/architecture/routing.md`      | config/routes.ts:10 (prerenderRoutes); config/routes.ts:4 (publicLocalizedPaths)                                      |
 | routing-005    | `docs-site/architecture/routing.md`      | config/routes.ts:10 (swrRouteRules)                                                                                   |
-| routing-006    | `docs-site/architecture/routing.md`      | config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:10 (prerenderRoutes); config/routes.ts:10 (swrRouteRules)      |
-| routing-007    | `docs-site/architecture/routing.md`      | config/site.ts:4 (PUBLIC_PAGE_PATHS)                                                                                  |
+| routing-006    | `docs-site/architecture/routing.md`      | config/routes.ts:1 (PUBLIC_PAGE_PATHS); config/routes.ts:10 (prerenderRoutes); config/routes.ts:10 (swrRouteRules)    |
+| routing-007    | `docs-site/architecture/routing.md`      | config/routes.ts:1 (PUBLIC_PAGE_PATHS)                                                                                |
 | routing-008    | `docs-site/architecture/routing.md`      | config/site.ts:11 (DEFAULT_LOCALE); config/site.ts:12 (SITE_LOCALE_PREFIX_MAP); config/routes.ts:13 (localizedPath)   |
+| routing-009    | `docs-site/architecture/routing.md`      | config/routes.ts:125 (enabledPageFile); config/routes.ts:111 (navigationFor)                                          |
+| routing-010    | `docs-site/architecture/routing.md`      | config/routes.ts:116 (localesFor); config/routes.ts:4 (publicLocalizedPaths)                                          |
 | dataflow-007   | `docs-site/architecture/data-flow.md`    | nuxt.config.ts:106 (apiBase)                                                                                          |
 | dataflow-008   | `docs-site/architecture/data-flow.md`    | nuxt.config.ts:3 (revalidateSecret)                                                                                   |
 | auth-001       | `docs-site/architecture/auth.md`         | config/auth.ts:10 (AUTH_REDIRECTS)                                                                                    |
 | auth-002       | `docs-site/architecture/auth.md`         | config/auth.ts:10 (ACCESS_TOKEN_MAX_AGE); config/auth.ts:11 (REFRESH_TOKEN_MAX_AGE)                                   |
 | auth-003       | `docs-site/architecture/auth.md`         | config/auth.ts:10 (AUTH_COOKIE_KEYS)                                                                                  |
 | auth-004       | `docs-site/architecture/auth.md`         | config/auth.ts:4 (AUTH_API_ENDPOINTS)                                                                                 |
+| arch-001       | `docs/architecture.md`                   | config/site.ts:223 (PROJECT_ID); config/site.ts:229 (preferenceKey)                                                   |
+| arch-002       | `docs/architecture.md`                   | config/site.ts:228 (OPTIONAL_PAGES)                                                                                   |
 | arch-003       | `docs/architecture.md`                   | config/site.ts:11 (DEFAULT_LOCALE); config/site.ts:11 (SUPPORTED_LOCALES)                                             |
 | deploy-001     | `docs-site/deployment/overview.md`       | nuxt.config.ts:106 (apiBase); nuxt.config.ts:107 (siteUrl)                                                            |
 | config-001     | `docs-site/reference/config.md`          | config/routes.ts:10 (productRoutePatterns); config/routes.ts:10 (csrRouteRules)                                       |
-| seo-001        | `docs-site/architecture/seo.md`          | config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)                                             |
+| seo-001        | `docs-site/architecture/seo.md`          | config/routes.ts:1 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)                                           |
 | config-002     | `docs-site/reference/config.md`          | config/antd-locale.ts:37 (loadAntdLocale); config/antd-locale.ts:18 (ANTD_LOCALE_LOADERS)                             |
 | config-003     | `docs-site/reference/config.md`          | config/routes.ts:10 (prerenderRoutes)                                                                                 |
 | config-004     | `docs-site/reference/config.md`          | nuxt.config.ts:106 (apiBase)                                                                                          |
 | i18n-001       | `docs-site/architecture/i18n.md`         | config/routes.ts:13 (localizedPath); config/routes.ts:12 (isProductPath)                                              |
 | i18n-002       | `docs-site/architecture/i18n.md`         | config/site.ts:11 (SUPPORTED_LOCALES); config/site.ts:11 (DEFAULT_LOCALE)                                             |
-| directory-001  | `docs-site/architecture/directory.md`    | config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)                                             |
+| feature-002    | `docs-site/development/add-feature.md`   | config/site.ts:227 (LOGIN_DESTINATION)                                                                                |
+| directory-001  | `docs-site/architecture/directory.md`    | config/routes.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)                                           |
 | index-001      | `docs-site/index.md`                     | config/content/faq.ts:10 (faqItems); config/content/faq.ts:14 (getFaqItems)                                           |
 | guide-gs-002   | `docs-site/guide/getting-started.md`     | nuxt.config.ts:106 (apiBase)                                                                                          |
 | guide-ov-002   | `docs-site/guide/overview.md`            | config/routes.ts:10 (csrRouteRules); config/routes.ts:10 (productRoutePatterns)                                       |
-| addpage-001    | `docs-site/development/add-page.md`      | config/site.ts:4 (PUBLIC_PAGE_PATHS)                                                                                  |
+| addpage-001    | `docs-site/development/add-page.md`      | config/routes.ts:1 (PUBLIC_PAGE_PATHS)                                                                                |
 | env-001        | `docs-site/deployment/env.md`            | app/utils/auth-session.ts:52 (tokenCookieOptions); app/utils/auth-session.ts:49 (requiresSecureCookie)                |
 | env-002        | `docs-site/deployment/env.md`            | server/api/revalidate.post.ts:49 (revalidateSecret)                                                                   |
 | nuxt-001       | `docs-site/tech-stack/nuxt.md`           | nuxt.config.ts:24 (@nuxt/test-utils/module)                                                                           |
@@ -87,6 +90,6 @@ Generated: 2026-09-05（深度审阅 + doc-claims 证据）
 
 ## 完成标准
 
-- [x] 已读文件数量 = 14
+- [x] 已读文件数量 = 12
 - [x] doc-claims 关联符号可在源码定位（见上表 evidenceHint）
 - [x] `pnpm docs:sync:check --batch 1`
