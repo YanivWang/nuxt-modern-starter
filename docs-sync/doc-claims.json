@@ -407,7 +407,7 @@
     {
       "id": "guide-ov-001",
       "docFile": "docs-site/guide/overview.md",
-      "claim": "Vitest 55 个测试文件、329 个用例",
+      "claim": "Vitest 55 个测试文件、354 个用例",
       "symbols": ["include"],
       "sourceFiles": ["vitest.config.ts"],
       "evidenceHint": "vitest.config.ts:4 (include)"
@@ -615,7 +615,7 @@
     {
       "id": "ts-ov-001",
       "docFile": "docs-site/tech-stack/overview.md",
-      "claim": "Nuxt 4.4.8 + @yanivjs/yaniv-editor 0.5.2",
+      "claim": "Nuxt 4.4.8 + @yanivjs/yaniv-editor 0.5.5",
       "symbols": ["nuxt", "@yanivjs/yaniv-editor"],
       "sourceFiles": ["package.json"],
       "evidenceHint": "package.json:82 (nuxt); package.json:79 (@yanivjs/yaniv-editor)"

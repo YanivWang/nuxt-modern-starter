@@ -8,7 +8,7 @@
 
   【主要导出 / 路由】
     useAuth — authStore、user、status、isAuthenticated、ensureSession、login、register、
-    logout、can、hasRole
+    logout、can、hasRole，useSessionTask 绑定组件任务，useSignOut 协调退出
 
   【依赖关系】
     - 依赖：app/stores/auth.ts、app/utils/auth-session.ts、config/auth.ts（Role、Permission 类型）
@@ -20,6 +20,9 @@
   【边界与注意】
     can / hasRole 直接委托 store；logout 不跳转，与 auth store 一致。
 */
+import { message } from 'ant-design-vue'
+import { useI18n } from 'vue-i18n'
+import { pushSafely } from '../utils/navigate-safely'
 import type { Permission, Role } from '../../config/auth'
 import { isUnauthorizedError } from '../lib/http/error'
 import { useAuthSession } from '../utils/auth-session'
@@ -34,39 +37,32 @@ export const useAuth = () => {
    * isAuthenticated 要求 accessToken 与 user 同时存在，仅有 cookie 无 user 时会走下方恢复链。
    */
   const ensureSession = async () => {
-    if (authStore.isAuthenticated) {
-      return true
-    }
-
-    // 有 accessToken 时先 /me；只有明确 401 才进入 refresh，其他故障不能销毁会话。
-    if (session.accessToken.value) {
+    const { signal } = session.generation.value
+    const token = session.accessToken.value
+    if (!session.isCurrent(signal)) return false
+    if (authStore.isAuthenticated) return true
+    if (token) {
       try {
         await authStore.fetchMe()
-        return true
+        return session.isCurrent(signal)
       } catch (error) {
-        if (!isUnauthorizedError(error)) {
-          throw error
-        }
+        if (!session.isCurrent(signal)) return false
+        if (!isUnauthorizedError(error)) throw error
       }
     }
-
-    // 无 refreshToken 则无法续期，清空残留 cookie 并视为未登录
     if (!session.refreshToken.value) {
-      authStore.reset()
+      if (token) authStore.reset()
       return false
     }
-
     try {
-      await authStore.refresh()
+      if (!(await authStore.refresh(token)) || !session.isCurrent(signal)) return false
       await authStore.fetchMe()
-      return true
+      return session.isCurrent(signal)
     } catch (error) {
-      if (isUnauthorizedError(error)) {
-        authStore.reset()
-        return false
-      }
-
-      throw error
+      if (!session.isCurrent(signal)) return false
+      if (!isUnauthorizedError(error)) throw error
+      authStore.reset()
+      return false
     }
   }
 
@@ -81,10 +77,56 @@ export const useAuth = () => {
     isAuthenticated: computed(() => authStore.isAuthenticated),
     login: authStore.login,
     register: authStore.register,
-    // logout 仅清 session，跳转由调用方（如 AccountPage）在 await 后执行
+    // UI 组件用 useSignOut 统一处理导航和提示。
     logout: authStore.logout,
     ensureSession,
     can,
     hasRole
+  }
+}
+
+/** 在 setup 时固定所有者，跨多个 await 的操作不能在下一步重新绑定到新用户。 */
+export const useSessionTask = () => {
+  const session = useAuthSession()
+  const { signal } = session.generation.value
+  let disposed = false
+  onScopeDispose(() => {
+    disposed = true
+  })
+  const current = () => !disposed && session.isCurrent(signal)
+  const check = () => {
+    if (!current()) throw new DOMException('Task owner changed', 'AbortError')
+  }
+  const guard =
+    <Args extends unknown[], Result>(run: (...args: Args) => Promise<Result>) =>
+    async (...args: Args) => {
+      check()
+      const result = await run(...args)
+      check()
+      return result
+    }
+  return { signal, current, check, guard }
+}
+
+/** 账户页和菜单共用。本地身份同步失效，远端请求不阻塞离开受保护页面。 */
+export const useSignOut = () => {
+  const owner = useSessionTask()
+  const store = useAuthStore()
+  const session = useAuthSession()
+  const router = useRouter()
+  const { localePath } = useLocalePath()
+  const { t } = useI18n()
+  return async () => {
+    if (!owner.current()) return
+    const remote = store.logout().then(
+      () => true,
+      () => false
+    )
+    const { signal } = session.generation.value
+    await pushSafely(router, localePath('/'))
+    const confirmed = await remote
+    if (!session.isCurrent(signal)) return
+    if (confirmed) message.success(t('auth.logout.success'))
+    else message.warning(t('auth.logout.localOnly'))
   }
 }

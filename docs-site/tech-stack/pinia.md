@@ -20,8 +20,8 @@ idle → loading → authenticated
 
 - `login(payload)` — loginApi → 存 token → fetchMe
 - `register(payload)` — 仅注册，不登录
-- `logout()` — 调 API + `clearAttributionParams()` + reset
-- `refresh()` — refreshApi → 更新 token
+- `logout()` — 先清本地会话，尝试清理归因，再用原凭据请求远端退出
+- `refresh()` — 通过 `refreshAccessTokenOnce()` 与产品请求共享本次续期
 - `fetchMe()` — 拉用户信息
 
 `useAuth().ensureSession()` 恢复顺序：已认证 → 有 accessToken 则 fetchMe → 有 refreshToken 则 refresh + fetchMe → 否则 reset。

@@ -24,7 +24,8 @@
     },
     "logout": {
       "submit": "登出",
-      "success": "已登出"
+      "success": "已登出",
+      "localOnly": "已在本機登出，未能確認伺服器已登出。"
     },
     "account": {
       "title": "帳戶",

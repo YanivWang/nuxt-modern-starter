@@ -89,6 +89,37 @@ describe('AccountPage', () => {
     expect(push).toHaveBeenCalledWith('/')
   })
 
+  it('leaves the protected page even when the server cannot log out', async () => {
+    const store = signInTestUser()
+    logoutApi.mockRejectedValueOnce(new Error('503'))
+    const wrapper = await mountSuspended(await importAccountPage())
+    const push = vi.spyOn(useRouter(), 'push').mockResolvedValue(undefined)
+    await wrapper.get('.account-settings__logout').trigger('click')
+    await vi.waitFor(() => expect(push).toHaveBeenCalledWith('/'))
+    expect(store.isAuthenticated).toBe(false)
+  })
+
+  it('does not navigate a second time when a previous logout fails after a new sign-in', async () => {
+    const store = signInTestUser()
+    let fail!: (error: Error) => void
+    logoutApi.mockReturnValueOnce(
+      new Promise((_resolve, reject) => {
+        fail = reject
+      })
+    )
+    const wrapper = await mountSuspended(await importAccountPage())
+    const push = vi.spyOn(useRouter(), 'push').mockResolvedValue(undefined)
+    await wrapper.get('.account-settings__logout').trigger('click')
+    await vi.waitFor(() => expect(push).toHaveBeenCalledWith('/'))
+    store.setTokens({ code: 200, message: 'ok', data: { accessToken: 'bob', refreshToken: 'new' } })
+    store.user = { id: 2, username: 'bob', roles: [], permissions: [] }
+    fail(new Error('503'))
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(store.isAuthenticated).toBe(true)
+    expect(store.user?.username).toBe('bob')
+    expect(push).toHaveBeenCalledOnce()
+  })
+
   it('skips the profile request when there is no access token', async () => {
     const wrapper = await mountSuspended(await importAccountPage())
 

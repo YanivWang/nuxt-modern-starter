@@ -16,6 +16,8 @@ import {
 import type { WorkspaceProject } from '~/types/workspace-project'
 
 export const useEditorPage = () => {
+  const owner = useSessionTask()
+  const loadProject = owner.guard(fetchWorkspaceProject)
   const route = useRoute()
   const languageStore = useLanguageStore()
   const { t } = useI18n()
@@ -38,7 +40,7 @@ export const useEditorPage = () => {
         return null
       }
 
-      const response = await fetchWorkspaceProject(routeId.value)
+      const response = await loadProject(routeId.value)
       const fetchedProject = response.data.project
 
       if (!fetchedProject.documentId) {
@@ -72,7 +74,9 @@ export const useEditorPage = () => {
     }
   })
 
-  const resolvedProject = computed(() => project.value ?? cachedProject.value)
+  const resolvedProject = computed(() =>
+    owner.current() ? (project.value ?? cachedProject.value) : null
+  )
   const editorDocumentId = computed(() => resolvedProject.value?.documentId ?? null)
   // /docs/new 无 project 拉取；已有 cachedProject 时不显示全页 loading
   const showLoading = computed(() => pending.value && !isNewDraft.value && !cachedProject.value)

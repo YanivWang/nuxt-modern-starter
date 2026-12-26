@@ -1,3 +1,4 @@
+// @vitest-environment nuxt
 /*
   【文件职责】
     单测：app/middleware/auth.ts 登录 redirect 与 RBAC 决策树纯函数。
@@ -16,10 +17,11 @@
     无
 
   【边界与注意】
-    不覆盖 ensureSession 与 navigateTo；不测 sign-in 页 resolveSafeRedirectPath。
+    覆盖恢复中换号时取消原导航，回跳地址解析由独立测试覆盖。
 */
-import { describe, expect, it } from 'vitest'
-import {
+import { describe, expect, it, vi } from 'vitest'
+import { useAuthSession } from '../../app/utils/auth-session'
+import authMiddleware, {
   buildAuthLoginRedirect,
   isAuthorized,
   resolveAuthMiddlewareDecision
@@ -107,4 +109,27 @@ describe('auth middleware decisions', () => {
       statusMessage: 'error.forbidden'
     })
   })
+})
+it('cancels a navigation if another login supersedes the session being restored', async () => {
+  const store = useAuthStore()
+  const session = useAuthSession()
+  store.reset()
+  session.write({ accessToken: 'old', refreshToken: 'refresh' })
+  let finish!: () => void
+  const pending = new Promise<void>((resolve) => {
+    finish = resolve
+  })
+  const fetch = vi.spyOn(store, 'fetchMe').mockImplementationOnce(async () => {
+    await pending
+    throw new Error('obsolete request')
+  })
+  const router = useRouter()
+  const navigating = authMiddleware(router.resolve('/account'), router.currentRoute.value)
+  expect(fetch).toHaveBeenCalledOnce()
+  store.setTokens({ code: 200, message: 'ok', data: { accessToken: 'new', refreshToken: 'next' } })
+  finish()
+  await expect(navigating).resolves.toBe(false)
+  expect(session.accessToken.value).toBe('new')
+  fetch.mockRestore()
+  store.reset()
 })

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T05:43:08.742Z",
+  "generatedAt": "2026-12-26T07:15:59.647Z",
   "docFileCount": 34,
   "referenceCount": 1339,
   "pathAllowlist": [
@@ -484,17 +484,17 @@
     },
     {
       "docFile": "docs-site/architecture/auth.md",
-      "line": 121,
+      "line": 117,
       "type": "symbol",
       "value": "AccountPage",
-      "context": "`logout()` **不负责路由跳转**。`AccountPage`、`UserAccountMenu` 等在 `await logout()` 后调用 `router.push(localePath('/'))` 回到首页。"
+      "context": "3. `AccountPage` 和 `UserAccountMenu` 通过 `useSignOut()` 立即回到本地化首页。远端失败会提示只确认了本地退出。再次登录后不显示旧回调的提示。"
     },
     {
       "docFile": "docs-site/architecture/auth.md",
-      "line": 121,
+      "line": 117,
       "type": "symbol",
       "value": "UserAccountMenu",
-      "context": "`logout()` **不负责路由跳转**。`AccountPage`、`UserAccountMenu` 等在 `await logout()` 后调用 `router.push(localePath('/'))` 回到首页。"
+      "context": "3. `AccountPage` 和 `UserAccountMenu` 通过 `useSignOut()` 立即回到本地化首页。远端失败会提示只确认了本地退出。再次登录后不显示旧回调的提示。"
     },
     {
       "docFile": "docs-site/architecture/auth.md",
@@ -578,193 +578,193 @@
       "line": 75,
       "type": "symbol",
       "value": "fetchMeApi",
-      "context": "`fetchMeApi` / `fetchProfileApi` / `updateProfileApi` 通过 `sendAuthApiRequest(..., { retryOnUnauthorized: true })` 启用 401"
+      "context": "`fetchMeApi` 的恢复由 `ensureSession()` 协调。`fetchProfileApi` 和 `updateProfileApi` 使用产品客户端的 401 重试流程。旧会话不能用新会话的令牌重试。"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
       "line": 75,
       "type": "symbol",
       "value": "fetchProfileApi",
-      "context": "`fetchMeApi` / `fetchProfileApi` / `updateProfileApi` 通过 `sendAuthApiRequest(..., { retryOnUnauthorized: true })` 启用 401"
+      "context": "`fetchMeApi` 的恢复由 `ensureSession()` 协调。`fetchProfileApi` 和 `updateProfileApi` 使用产品客户端的 401 重试流程。旧会话不能用新会话的令牌重试。"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
       "line": 75,
       "type": "symbol",
       "value": "updateProfileApi",
-      "context": "`fetchMeApi` / `fetchProfileApi` / `updateProfileApi` 通过 `sendAuthApiRequest(..., { retryOnUnauthorized: true })` 启用 401"
+      "context": "`fetchMeApi` 的恢复由 `ensureSession()` 协调。`fetchProfileApi` 和 `updateProfileApi` 使用产品客户端的 401 重试流程。旧会话不能用新会话的令牌重试。"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 100,
+      "line": 101,
       "type": "file-path",
       "value": "app/api/auth.ts",
       "context": "实现位置：`app/api/auth.ts` 的 `refreshAccessTokenOnce`。"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 110,
+      "line": 111,
       "type": "env-var",
       "value": "NUXT_REVALIDATE_SECRET",
       "context": "  Header: x-revalidate-secret: <NUXT_REVALIDATE_SECRET>"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 118,
+      "line": 119,
       "type": "symbol",
       "value": "SUPPORTED_LOCALES",
       "context": "`slug` 快捷方式会展开为 **全部 `SUPPORTED_LOCALES`（15 种）的新闻列表 + 详情，共 30 条路径**"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 119,
+      "line": 120,
       "type": "file-path",
       "value": "tests/unit/revalidate.test.ts",
       "context": "（`getNewsRevalidatePaths()`，见 `tests/unit/revalidate.test.ts` 的 `SUPPORTED_LOCALES.length * 2` 断言）。"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 120,
+      "line": 121,
       "type": "symbol",
       "value": "revalidateSecret",
       "context": "未配置 `revalidateSecret`（`NUXT_REVALIDATE_SECRET`）时返回 503。"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 120,
+      "line": 121,
       "type": "symbol",
       "value": "NUXT_REVALIDATE_SECRET",
       "context": "未配置 `revalidateSecret`（`NUXT_REVALIDATE_SECRET`）时返回 503。"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 128,
+      "line": 129,
       "type": "file-path",
       "value": "config/content/faq.ts",
       "context": "| `getFaqItems`               | —    | 本地 `config/content/faq.ts` |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 128,
+      "line": 129,
       "type": "symbol",
       "value": "getFaqItems",
       "context": "| `getFaqItems`               | —    | 本地 `config/content/faq.ts` |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 129,
+      "line": 130,
       "type": "symbol",
       "value": "fetchNewsArticles",
       "context": "| `fetchNewsArticles`         | GET  | `/content/news`              |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 130,
+      "line": 131,
       "type": "symbol",
       "value": "fetchLocalizedNewsArticle",
       "context": "| `fetchLocalizedNewsArticle` | GET  | `/content/news/:slug`        |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 131,
+      "line": 132,
       "type": "symbol",
       "value": "fetchPricingPage",
       "context": "| `fetchPricingPage`          | GET  | `/content/pricing`           |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 137,
+      "line": 138,
       "type": "symbol",
       "value": "registerApi",
       "context": "| `registerApi`      | POST  | `/register`   |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 138,
+      "line": 139,
       "type": "symbol",
       "value": "loginApi",
       "context": "| `loginApi`         | POST  | `/login`      |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 139,
+      "line": 140,
       "type": "symbol",
       "value": "refreshApi",
       "context": "| `refreshApi`       | POST  | `/refresh`    |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 140,
+      "line": 141,
       "type": "symbol",
       "value": "logoutApi",
       "context": "| `logoutApi`        | POST  | `/logout`     |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 149,
+      "line": 150,
       "type": "symbol",
       "value": "fetchWorkspaceProjects",
       "context": "| `fetchWorkspaceProjects` | GET    | `/projects`     |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 150,
+      "line": 151,
       "type": "symbol",
       "value": "fetchWorkspaceProject",
       "context": "| `fetchWorkspaceProject`  | GET    | `/projects/:id` |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 151,
+      "line": 152,
       "type": "symbol",
       "value": "createWorkspaceProject",
       "context": "| `createWorkspaceProject` | POST   | `/projects`     |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 152,
+      "line": 153,
       "type": "symbol",
       "value": "updateWorkspaceProject",
       "context": "| `updateWorkspaceProject` | PATCH  | `/projects/:id` |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 153,
+      "line": 154,
       "type": "symbol",
       "value": "deleteWorkspaceProject",
       "context": "| `deleteWorkspaceProject` | DELETE | `/projects/:id` |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 155,
+      "line": 156,
       "type": "route",
       "value": "/docs/new",
       "context": "`createWorkspaceProject` 返回 `{ project, document }`；`WORKSPACE_NEW_PROJECT_ID = 'new'` 用于 `/docs/new` 路由。"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 161,
+      "line": 162,
       "type": "symbol",
       "value": "fetchEditorDocument",
       "context": "| `fetchEditorDocument` | GET   | `/documents/:documentId` |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 162,
+      "line": 163,
       "type": "symbol",
       "value": "saveEditorDocument",
       "context": "| `saveEditorDocument`  | PATCH | `/documents/:documentId` |"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 165,
+      "line": 166,
       "type": "env-var",
       "value": "NUXT_PUBLIC_API_BASE",
       "context": "`NUXT_PUBLIC_API_BASE` 已含 `/api/v1` 前缀，适配器里写 `/projects` 而非 `/api/v1/projects`。"
     },
     {
       "docFile": "docs-site/architecture/data-flow.md",
-      "line": 165,
+      "line": 166,
       "type": "symbol",
       "value": "NUXT_PUBLIC_API_BASE",
       "context": "`NUXT_PUBLIC_API_BASE` 已含 `/api/v1` 前缀，适配器里写 `/projects` 而非 `/api/v1/projects`。"
@@ -3776,7 +3776,7 @@
       "docFile": "docs-site/guide/overview.md",
       "line": 92,
       "type": "test-count",
-      "value": "55/329",
+      "value": "55/354",
       "context": "| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
     },
     {
@@ -5043,8 +5043,8 @@
       "docFile": "docs-site/tech-stack/overview.md",
       "line": 13,
       "type": "version",
-      "value": "@yanivjs/yaniv-editor=0.5.2",
-      "context": "| `@yanivjs/yaniv-editor`                       | 0.5.2 | PPT/幻灯片编辑器（`mode: edit`, `preset: full`） |"
+      "value": "@yanivjs/yaniv-editor=0.5.5",
+      "context": "| `@yanivjs/yaniv-editor`                       | 0.5.5 | PPT/幻灯片编辑器（`mode: edit`, `preset: full`） |"
     },
     {
       "docFile": "docs-site/tech-stack/overview.md",
@@ -9264,8 +9264,8 @@
       "docFile": "README.md",
       "line": 28,
       "type": "version",
-      "value": "@yanivjs/yaniv-editor=0.5.2",
-      "context": "| @yanivjs/yaniv-editor | 0.5.2   |"
+      "value": "@yanivjs/yaniv-editor=0.5.5",
+      "context": "| @yanivjs/yaniv-editor | 0.5.5   |"
     },
     {
       "docFile": "README.md",

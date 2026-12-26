@@ -22,7 +22,7 @@
   【边界与注意】
     createProductApiClient 定义在此文件，不在 app/api/clients.ts。
     refresh 仅在明确 401 时清除令牌；临时网络/服务端错误保留本地会话。
-    并发 401 共享同一 refreshPromise，该 Promise 挂在 nuxtApp 上而非模块单例，
+    并发 401 共享同一 refreshPromise，以 Nuxt 应用当前的会话信号作为键而非模块单例，
     避免 SSR 下跨请求共用同一次 refresh。
 
     app 内单飞只解决了一半：refresh token 在后端是一次性的，轮换后旧值再用一次
@@ -30,7 +30,7 @@
     因此 refresh 还要经 Web Locks 在**浏览器级别**串行，见 withCrossTabRefreshLock。
 */
 import { AUTH_API_ENDPOINTS, type AuthUser, type Permission, type Role } from '../../config/auth'
-import type { ApiResponse } from '../lib/http/types'
+import type { ApiRequestOptions, ApiResponse } from '../lib/http/types'
 import type { UserProfile, WritableUserProfileFields } from '../types/user-profile'
 import { createAuthApiClient, type AuthApiClientOptions } from './clients'
 import { useAuthSession } from '../utils/auth-session'
@@ -86,139 +86,128 @@ export type UpdateProfilePayload = Partial<WritableUserProfileFields>
 
 export type ProductApiClientOptions = Omit<AuthApiClientOptions, 'refreshAccessToken'>
 
-const REFRESH_PROMISE_KEY = '_authRefreshPromise'
-
-type NuxtAppWithRefresh = ReturnType<typeof useNuxtApp> & {
-  [REFRESH_PROMISE_KEY]?: Promise<string | null>
-}
-
-/** 无 Nuxt 上下文时（如纯工具单测）退化为模块级单飞 */
-let fallbackRefreshPromise: Promise<string | null> | null = null
-
-/** 同一浏览器内所有标签页共用的锁名 */
-const REFRESH_LOCK_NAME = 'nuxt-modern-starter:auth-refresh'
-
-/** 等锁上限：某个标签页的 refresh 卡住时，不能让其他标签页跟着一起挂死 */
-const REFRESH_LOCK_WAIT_MS = 10_000
-
-/**
- * 跨标签页串行执行一次 refresh。
- *
- * 后端的 refresh token 是一次性的：轮换之后旧值再被使用一次会判定为重放，
- * 于是**整条 token 家族**被撤销（OAuth 2.0 Security BCP 的标准做法）。
- * 而同一个浏览器的多个标签页共用同一份 cookie —— 两个标签页同时遇到 401 时，
- * 各自的 app 内单飞谁也拦不住对方，两边拿着同一个 refresh token 各发一次请求：
- * 先到的那次正常轮换，后到的那次被判成重放，两个标签页一起被登出。
- * 所以互斥必须做在浏览器级别，而不是 app 实例级别。
- *
- * Web Locks 不可用（SSR、老浏览器）或等待超时时退化为直接执行：
- * 此时仍有 app 内单飞，且锁内那次「别人是不是已经换过了」的检查同样会跑。
- */
-const withCrossTabRefreshLock = async <T>(run: () => Promise<T>): Promise<T> => {
-  const locks = globalThis.navigator?.locks
-
-  if (!locks) {
-    return run()
-  }
-
-  try {
-    return await locks.request(
-      REFRESH_LOCK_NAME,
-      { signal: AbortSignal.timeout(REFRESH_LOCK_WAIT_MS) },
-      run
-    )
-  } catch (error) {
-    // 只有「等锁超时」才退化执行；run 自己抛的错必须原样向上抛。
-    if (error instanceof DOMException && error.name === 'TimeoutError') {
-      return run()
-    }
-
-    throw error
-  }
-}
-
 type AuthSession = ReturnType<typeof useAuthSession>
 
-/**
- * 锁内的实际动作：先确认这次要用的 refresh token 还是不是浏览器里当前那一份。
- * 等锁期间别的标签页可能已经轮换过一轮，此时旧值已经作废，
- * 再拿它去换就是在自己触发重放检测 —— 直接采用对方换回来的那一对即可。
- */
-const rotateOrAdoptTokens = async (session: AuthSession, attemptedRefreshToken: string) => {
+// 每次身份变更都会替换 signal。清理旧任务时不会误删新会话的刷新任务。
+const refreshTasks = new WeakMap<AbortSignal, Promise<string | null>>()
+const REFRESH_LOCK_NAME = 'nuxt-modern-starter:auth-refresh'
+const REFRESH_LOCK_WAIT_MS = 10_000
+const SESSION_REQUEST_TIMEOUT_MS = 15_000
+
+const rotateOrAdoptTokens = async (
+  session: AuthSession,
+  signal: AbortSignal,
+  attempted: string
+) => {
+  session.assertCurrent(signal)
   const persisted = session.readPersisted()
-
-  if (
-    persisted.refreshToken &&
-    persisted.refreshToken !== attemptedRefreshToken &&
-    persisted.accessToken
-  ) {
-    session.write({
-      accessToken: persisted.accessToken,
-      refreshToken: persisted.refreshToken
-    })
-
+  if (persisted.refreshToken && persisted.refreshToken !== attempted && persisted.accessToken) {
+    session.write({ accessToken: persisted.accessToken, refreshToken: persisted.refreshToken })
     return persisted.accessToken
   }
 
-  // 浏览器里那一份优先：它比进锁前读到的值更新
-  const refreshToken = persisted.refreshToken || attemptedRefreshToken
-
+  const refreshToken = persisted.refreshToken || attempted
   try {
     const response = await refreshApi(refreshToken)
+    session.assertCurrent(signal)
     session.write(response.data)
     return response.data.accessToken
   } catch (error) {
-    if (isUnauthorizedError(error)) {
+    if (
+      session.isCurrent(signal) &&
+      isUnauthorizedError(error) &&
+      session.refreshToken.value === refreshToken
+    ) {
       session.clear()
     }
     throw error
   }
 }
 
-const refreshAccessToken = async (): Promise<string | null> => {
+export const refreshAccessTokenOnce = (
+  failedAccessToken?: string | null
+): Promise<string | null> => {
   const session = useAuthSession()
-
-  if (!session.refreshToken.value) {
+  const { signal } = session.generation.value
+  session.assertCurrent(signal)
+  const running = refreshTasks.get(signal)
+  if (running) return running
+  // 一个较慢的 401 可能在同一会话已完成刷新之后才返回。
+  if (
+    failedAccessToken &&
+    session.accessToken.value &&
+    session.accessToken.value !== failedAccessToken
+  ) {
+    return Promise.resolve(session.accessToken.value)
+  }
+  const attempted = session.refreshToken.value
+  if (!attempted) {
     session.clear()
-    return null
+    return Promise.resolve(null)
   }
 
-  const attemptedRefreshToken = session.refreshToken.value
-  // 锁的回调在 await 之后才执行，Nuxt 上下文已经丢了；
-  // createAuthApiClient 要读 runtimeConfig，因此把上下文显式带进去。
-  const nuxtApp = tryUseNuxtApp()
-  const run = () => rotateOrAdoptTokens(session, attemptedRefreshToken)
-
-  return withCrossTabRefreshLock(() => (nuxtApp ? nuxtApp.runWithContext(run) : run()))
+  const app = tryUseNuxtApp()
+  const rotate = () => rotateOrAdoptTokens(session, signal, attempted)
+  const run = () => (app ? app.runWithContext(rotate) : rotate())
+  // 只有不支持 Web Locks 时才退到应用内合并。排队或执行超时都不能再轮换一次。
+  const locks = globalThis.navigator?.locks
+  const acquire = async () =>
+    locks
+      ? await locks.request(
+          REFRESH_LOCK_NAME,
+          { signal: AbortSignal.any([signal, AbortSignal.timeout(REFRESH_LOCK_WAIT_MS)]) },
+          run
+        )
+      : run()
+  const result = acquire().finally(() => refreshTasks.delete(signal))
+  refreshTasks.set(signal, result)
+  return result
 }
 
-export const refreshAccessTokenOnce = () => {
-  // 401 单飞：并发请求共享同一 refresh Promise，避免 token 风暴。
-  // Promise 按 Nuxt app 实例隔离，SSR 下不同请求不会共用同一次 refresh。
-  const nuxtApp = tryUseNuxtApp() as NuxtAppWithRefresh | undefined
+export const createProductApiClient = (options: ProductApiClientOptions = {}) => {
+  const session = useAuthSession()
+  const { signal } = session.generation.value
+  const token = options.accessToken ?? session.accessToken.value
+  const request = async <T>(path: Parameters<typeof $fetch>[0], init: ApiRequestOptions = {}) => {
+    session.assertCurrent(signal)
+    // ofetch 仅在未提供 signal 时创建 timeout，接入会话取消不能丢掉上传等调用方的超时。
+    const signals = [signal]
+    if (init.signal) signals.push(init.signal)
+    if (init.timeout) signals.push(AbortSignal.timeout(init.timeout))
+    const requestSignal = signals.length > 1 ? AbortSignal.any(signals) : signal
 
-  if (!nuxtApp) {
-    fallbackRefreshPromise ||= refreshAccessToken().finally(() => {
-      fallbackRefreshPromise = null
+    let retriedWith: string | null = null
+    const client = createAuthApiClient({
+      ...options,
+      accessToken: token,
+      refreshAccessToken: async () => {
+        requestSignal.throwIfAborted()
+        session.assertCurrent(signal)
+        const next = await refreshAccessTokenOnce(token)
+        session.assertCurrent(signal)
+        requestSignal.throwIfAborted()
+        retriedWith = next
+        return next
+      }
     })
-
-    return fallbackRefreshPromise
+    try {
+      const result = await client.request<T>(path, { ...init, signal: requestSignal })
+      session.assertCurrent(signal)
+      return result
+    } catch (error) {
+      if (
+        retriedWith &&
+        session.isCurrent(signal) &&
+        session.accessToken.value === retriedWith &&
+        isUnauthorizedError(error)
+      ) {
+        session.clear()
+      }
+      throw error
+    }
   }
-
-  // 置 undefined 而非 delete：同样让下一次 401 重新发起 refresh，且不触发动态 key 删除
-  nuxtApp[REFRESH_PROMISE_KEY] ||= refreshAccessToken().finally(() => {
-    nuxtApp[REFRESH_PROMISE_KEY] = undefined
-  })
-
-  return nuxtApp[REFRESH_PROMISE_KEY]
+  return { request }
 }
-
-export const createProductApiClient = (options: ProductApiClientOptions = {}) =>
-  createAuthApiClient({
-    ...options,
-    accessToken: options.accessToken ?? useAuthSession().accessToken.value,
-    refreshAccessToken: refreshAccessTokenOnce
-  })
 
 const sendAuthApiRequest = async <T>(
   path: string,
@@ -228,15 +217,18 @@ const sendAuthApiRequest = async <T>(
     accessToken?: string | null
     /** true 时 401 走 refreshAccessTokenOnce 并重试一次（用于产品资料请求） */
     retryOnUnauthorized?: boolean
+    signal?: AbortSignal
+    timeout?: number
   } = {}
 ) => {
-  const client = createAuthApiClient({
-    accessToken: options.accessToken,
-    refreshAccessToken: options.retryOnUnauthorized ? refreshAccessTokenOnce : undefined
-  })
+  const client = options.retryOnUnauthorized
+    ? createProductApiClient({ accessToken: options.accessToken })
+    : createAuthApiClient({ accessToken: options.accessToken })
 
   return client.request<T>(path, {
     method: options.method || 'GET',
+    ...(options.signal && { signal: options.signal }),
+    ...(options.timeout && { timeout: options.timeout }),
     body: options.body as BodyInit | Record<string, unknown> | null | undefined
   })
 }
@@ -270,18 +262,24 @@ export const registerApi = (payload: RegisterPayload) =>
 
 export const loginApi = (payload: LoginPayload) =>
   sendAuthApiRequest<TokenResponse>(AUTH_API_ENDPOINTS.login, {
+    signal: useAuthSession().generation.value.signal,
     method: 'POST',
     body: payload
   })
 
 export const refreshApi = (refreshToken: string) =>
   sendAuthApiRequest<TokenResponse>(AUTH_API_ENDPOINTS.refresh, {
+    signal: AbortSignal.any([
+      useAuthSession().generation.value.signal,
+      AbortSignal.timeout(SESSION_REQUEST_TIMEOUT_MS)
+    ]),
     method: 'POST',
     body: { refreshToken }
   })
 
 export const logoutApi = (accessToken: string | null, refreshToken: string | null) =>
   sendAuthApiRequest<AuthEnvelope>(AUTH_API_ENDPOINTS.logout, {
+    timeout: SESSION_REQUEST_TIMEOUT_MS,
     method: 'POST',
     accessToken,
     body: { refreshToken }
@@ -289,6 +287,7 @@ export const logoutApi = (accessToken: string | null, refreshToken: string | nul
 
 export const fetchMeApi = (accessToken: string) =>
   sendAuthApiRequest<MeResponse>(AUTH_API_ENDPOINTS.me, {
+    signal: useAuthSession().generation.value.signal,
     accessToken
   })
 

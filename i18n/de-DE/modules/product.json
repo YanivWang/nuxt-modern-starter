@@ -24,7 +24,8 @@
     },
     "logout": {
       "submit": "Abmelden",
-      "success": "Abgemeldet"
+      "success": "Abgemeldet",
+      "localOnly": "Auf diesem Gerät abgemeldet. Die Abmeldung auf dem Server konnte nicht bestätigt werden."
     },
     "account": {
       "title": "Konto",

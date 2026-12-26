@@ -107,22 +107,22 @@ sign-in 页使用 `resolveSafeRedirectPath()` 校验 redirect，拒绝 `//evil.c
 
 ## 注册与归因
 
-- `registerApi()` 自动 `mergeAttributionIntoBody()` 合并 UTM 等参数
+- `registerApi()` 仅发送注册契约字段，归因数据独立保存在本地
 - 注册 **不会** 自动登录，成功后跳转 sign-in 并可选 `?username=` 预填
 
 ## 登出
 
-`authStore.logout()` 流程：
-
-1. `POST /logout`（带 refreshToken）
-2. `clearAttributionParams()` — **仅 logout 清归因**，不在 `reset()` 里清
-3. `reset()` — 清 user 状态，并将 access/refresh cookie 置空
-
-`logout()` **不负责路由跳转**。`AccountPage`、`UserAccountMenu` 等在 `await logout()` 后调用 `router.push(localePath('/'))` 回到首页。
+1. `authStore.logout()` 先保留本次撤销所需的凭据，立即清除本地身份并使旧请求失效。用户资料、列表、项目详情和编辑器缓存一起失效，主题和语言保留。
+2. 主动退出时尝试清理归因，存储异常不阻断退出。用原凭据发送 `POST /logout`。
+3. `AccountPage` 和 `UserAccountMenu` 通过 `useSignOut()` 立即回到本地化首页。远端失败会提示只确认了本地退出。再次登录后不显示旧回调的提示。
 
 ## Session 恢复
 
-`plugins/auth.client.ts`：启动时若 cookie 有 token → `ensureSession()` → fetchMe 或 refresh。
+`app/plugins/auth.client.ts` 仅在客户端有凭据时恢复会话。登录批次以不含令牌的随机 Cookie 区分，续期不切换批次。每次换号、重新登录、退出和失效都替换应用内取消信号。跨标签页换号会让旧产品页回到首页。
+
+`ensureSession()` 与产品 401 共享当前会话的刷新任务。浏览器支持 Web Locks 时在锁内重读 Cookie，已轮换就复用结果。等待或请求超时后都不额外发送一次刷新。无锁环境只保证同一应用内合并。原请求最多重试一次，网络或服务临时故障保留可恢复凭据。
+
+跨多次异步操作的视图通过 `useSessionTask()` 绑定当前会话和组件作用域。旧文档不能在后续账号下自动保存。上传续传标识按用户和文件隔离，历史无归属记录不会自动复用。已经送到服务端的写入无法由前端撤回。
 
 ## 为什么会话状态不进 SSR
 

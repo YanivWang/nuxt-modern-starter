@@ -109,6 +109,8 @@ const startMd5PrepProgress = (progress: { value: number }, ceiling: number): (()
 }
 
 export const useLargeFileUpload = (options: LargeFileUploadOptions = {}) => {
+  const owner = useSessionTask()
+  const userId = useAuthStore().user?.id
   const api = createLargeFileUploadApi()
 
   const chunkSize = options.chunkSize ?? LARGE_UPLOAD_DEFAULT_CHUNK_SIZE
@@ -160,10 +162,25 @@ export const useLargeFileUpload = (options: LargeFileUploadOptions = {}) => {
     progress.value = 0
   }
 
+  const dispose = () => {
+    cancel()
+    currentUploadId.value = null
+    lastFile.value = null
+    resultUrl.value = null
+  }
+  owner.signal.addEventListener('abort', dispose, { once: true })
+  onScopeDispose(() => {
+    owner.signal.removeEventListener('abort', dispose)
+    dispose()
+  })
+
   const uploadFile = async (
     file: File,
     fileOpts: LargeFileUploadFileOptions = {}
   ): Promise<{ url: string }> => {
+    owner.check()
+    if (userId == null) throw new DOMException('No upload owner', 'AbortError')
+    const key = String(userId)
     const ac = new AbortController()
     abortRef.value = ac
     errorMessage.value = null
@@ -195,9 +212,10 @@ export const useLargeFileUpload = (options: LargeFileUploadOptions = {}) => {
           uploadId = fileOpts.resumeUploadId
           lastFile.value = file
           status = await api.getStatus(uploadId)
+          owner.check()
 
           if (status.status === 'done' && status.publicUrl) {
-            clearPendingUploadId(file)
+            clearPendingUploadId(key, file)
             progress.value = 100
             phase.value = 'done'
             resultUrl.value = status.publicUrl
@@ -216,12 +234,13 @@ export const useLargeFileUpload = (options: LargeFileUploadOptions = {}) => {
           currentUploadId.value = uploadId
         } else {
           currentUploadId.value = null
-          const storedId = readPendingUploadId(file)
+          const storedId = readPendingUploadId(key, file)
           if (storedId) {
             try {
               const probe = await api.getStatus(storedId)
+              owner.check()
               if (probe.status === 'done' && probe.publicUrl) {
-                clearPendingUploadId(file)
+                clearPendingUploadId(key, file)
               } else if (
                 probe.fileName != null &&
                 probe.fileSize != null &&
@@ -230,10 +249,11 @@ export const useLargeFileUpload = (options: LargeFileUploadOptions = {}) => {
               ) {
                 return await uploadFile(file, { resumeUploadId: storedId })
               } else {
-                clearPendingUploadId(file)
+                clearPendingUploadId(key, file)
               }
             } catch {
-              clearPendingUploadId(file)
+              owner.check()
+              clearPendingUploadId(key, file)
             }
           }
 
@@ -241,6 +261,7 @@ export const useLargeFileUpload = (options: LargeFileUploadOptions = {}) => {
           const stopMd5Prep = startMd5PrepProgress(progress, UPLOAD_PROGRESS_PREP_FLOOR)
           try {
             const { md5: fileMd5 } = await computeFileMd5(file, ac.signal)
+            owner.check()
             const init: LargeUploadInitResponse = await api.init({
               fileName: file.name,
               fileSize: file.size,
@@ -248,15 +269,17 @@ export const useLargeFileUpload = (options: LargeFileUploadOptions = {}) => {
               mimeType: file.type || undefined,
               fileMd5
             })
+            owner.check()
             if (!init.instant) {
               uploadId = init.uploadId
               currentUploadId.value = uploadId
               lastFile.value = file
-              writePendingUploadId(file, uploadId)
+              writePendingUploadId(key, file, uploadId)
               status = await api.getStatus(uploadId)
+              owner.check()
             } else {
               const instantUrl = init.publicUrl
-              clearPendingUploadId(file)
+              clearPendingUploadId(key, file)
               progress.value = 100
               phase.value = 'done'
               resultUrl.value = instantUrl
@@ -302,7 +325,9 @@ export const useLargeFileUpload = (options: LargeFileUploadOptions = {}) => {
           while (true) {
             await waitWhilePaused(ac)
             try {
+              owner.check()
               await api.putChunk(uploadId, index, blob, chunkMd5, { signal: ac.signal })
+              owner.check()
               completed += 1
               progress.value = Math.min(
                 95,
@@ -330,15 +355,18 @@ export const useLargeFileUpload = (options: LargeFileUploadOptions = {}) => {
 
         phase.value = 'merging'
         progress.value = 96
+        owner.check()
         const merged = await api.merge(uploadId)
+        owner.check()
         progress.value = 100
         phase.value = 'done'
         resultUrl.value = merged.url
-        clearPendingUploadId(file)
+        clearPendingUploadId(key, file)
         currentUploadId.value = null
         lastFile.value = null
         return { url: merged.url }
       } catch (e) {
+        if (!owner.current()) throw e
         const canceled =
           e instanceof DOMException && e.name === 'AbortError'
             ? true
@@ -353,7 +381,7 @@ export const useLargeFileUpload = (options: LargeFileUploadOptions = {}) => {
           if (id) {
             await api.abort(id).catch(() => {})
           }
-          clearPendingUploadId(file)
+          clearPendingUploadId(key, file)
           currentUploadId.value = null
           lastFile.value = null
         } else {

@@ -19,7 +19,7 @@
     CSR；产品区语言切换不改变 URL path，仅换 UI locale。
 
   【边界与注意】
-    handleSignOut：先 closeMenu，再 logout，再 pushSafely 跳转 — 与 auth store 职责分离。
+    handleSignOut：先 closeMenu，再用 useSignOut 退出 — 与 auth store 职责分离。
     跳转不用裸 router.push：这个 handler 由 click fire-and-forget 调用，
     push 一旦 reject 就没人接得住，只会变成一条 unhandled rejection。
     语言选项列表与公开站 LanguageSwitcher 共用 LanguageOptionList；本组件只负责子面板定位与开合。
@@ -127,12 +127,11 @@
 
 <script setup lang="ts">
 import { GlobalOutlined, LogoutOutlined, RightOutlined, UserOutlined } from '../../utils/antdIcon'
-import { pushSafely } from '../../utils/navigate-safely'
 import type { SupportedLocale } from '../../../config/site'
 
-const router = useRouter()
 const { localePath } = useLocalePath()
-const { authStore, logout } = useAuth()
+const { authStore } = useAuth()
+const signOut = useSignOut()
 const { displayName, avatarUrl, initials } = useUserAvatar()
 const { switchLanguage, languages, currentLanguage } = useLanguageSwitch()
 const { isCoarsePointer } = useCoarsePointer()
@@ -254,9 +253,7 @@ const handleLanguageSelect = async (locale: SupportedLocale) => {
 
 const handleSignOut = async () => {
   closeMenu()
-  await logout()
-  // store logout 不跳转；UI 层 push 回公开首页。会话已经清掉了，跳转失败不该再抛出去
-  await pushSafely(router, localePath('/'))
+  await signOut()
 }
 </script>
 

@@ -36,7 +36,8 @@ export const AUTH_API_ENDPOINTS = {
 
 export const AUTH_COOKIE_KEYS = {
   accessToken: 'nuxt-modern-starter-access-token',
-  refreshToken: 'nuxt-modern-starter-refresh-token'
+  refreshToken: 'nuxt-modern-starter-refresh-token',
+  sessionId: 'nuxt-modern-starter-session-id'
 } as const
 
 export const AUTH_REDIRECTS = {

@@ -21,7 +21,7 @@
     @pinia/nuxt 写进 nuxtApp.payload.pinia，也就是 SSR HTML，缓存路由会因此把令牌发给其他访客。
 
   【边界与注意】
-    logout() 只清 token / user / 归因，不 router.push；AccountPage、UserAccountMenu 在 await logout() 后跳转。
+    logout() 在远端响应前清理本地身份，离开受保护页由 useSignOut 负责。
     register 不写令牌、不 fetchMe。修改 action 需同步 tests/unit/auth-store.test.ts。
     新增 state 前先确认它对匿名访客可见也无害：state 会进入 SSR payload，见 tests/unit/ssr-cache-safety.test.ts。
 */
@@ -29,7 +29,7 @@ import {
   loginApi,
   logoutApi,
   normalizeAuthUser,
-  refreshApi,
+  refreshAccessTokenOnce,
   registerApi,
   fetchMeApi,
   type LoginPayload,
@@ -38,7 +38,7 @@ import {
 } from '~/api/auth'
 import { useAuthSession } from '../utils/auth-session'
 import { clearAttributionParams } from '../utils/attribution-params'
-import { createApiError, isUnauthorizedError } from '../lib/http/error'
+import { createApiError } from '../lib/http/error'
 import type { AuthUser, Permission, Role } from '../../config/auth'
 
 type AuthStatus = 'idle' | 'loading' | 'authenticated' | 'unauthenticated' | 'refreshing'
@@ -55,83 +55,87 @@ export const useAuthStore = defineStore('auth', () => {
   const hasPermission = (permission: Permission) =>
     Boolean(user.value?.permissions.includes(permission))
 
-  const setTokens = (response: TokenResponse) => {
-    session.write(response.data)
-  }
+  const app = useNuxtApp()
+  watch(
+    session.generation,
+    () => {
+      user.value = null
+      status.value = 'unauthenticated'
+      app.runWithContext(() =>
+        clearNuxtData(
+          (key) =>
+            key === 'auth-profile' ||
+            key === 'workspace-projects' ||
+            key.startsWith('workspace-project:') ||
+            key.startsWith('editor-document:')
+        )
+      )
+    },
+    { flush: 'sync' }
+  )
 
-  const reset = () => {
-    user.value = null
-    session.clear()
-    status.value = 'unauthenticated'
+  const setTokens = (response: TokenResponse) => {
+    session.clear('login')
+    session.start(response.data)
   }
+  const reset = () => session.clear()
 
   const fetchMe = async () => {
+    const { signal } = session.generation.value
+    session.assertCurrent(signal)
     if (!session.accessToken.value) {
       status.value = 'unauthenticated'
-      throw createApiError({
-        statusCode: 401,
-        message: 'Missing access token'
-      })
+      throw createApiError({ statusCode: 401, message: 'Missing access token' })
     }
-
     const response = await fetchMeApi(session.accessToken.value)
+    session.assertCurrent(signal)
     user.value = normalizeAuthUser(response.data.user)
     status.value = 'authenticated'
     return user.value
   }
 
-  const refresh = async () => {
-    if (!session.refreshToken.value) {
-      reset()
-      return false
-    }
-
+  const refresh = async (failedAccessToken?: string | null) => {
+    const { signal } = session.generation.value
     status.value = 'refreshing'
-
     try {
-      const response = await refreshApi(session.refreshToken.value)
-      setTokens(response)
-      status.value = user.value ? 'authenticated' : 'idle'
-      return true
-    } catch (error) {
-      if (isUnauthorizedError(error)) {
-        reset()
-      } else {
-        // 临时网络/服务端错误不能销毁仍可能有效的 refresh token。
-        status.value = user.value ? 'authenticated' : 'idle'
-      }
-      throw error
+      const token = await refreshAccessTokenOnce(failedAccessToken)
+      return Boolean(token && session.isCurrent(signal))
+    } finally {
+      if (session.isCurrent(signal)) status.value = user.value ? 'authenticated' : 'idle'
     }
   }
 
   const login = async (payload: LoginPayload) => {
+    session.clear('login')
+    const { signal } = session.generation.value
     status.value = 'loading'
-
     try {
       const response = await loginApi(payload)
-      setTokens(response)
-      await fetchMe()
-      return user.value
+      session.assertCurrent(signal)
+      session.start(response.data)
+      const profile = await fetchMe()
+      session.assertCurrent(signal)
+      return profile
     } catch (error) {
-      // 登录与用户初始化是一个原子动作；任一步失败都不能遗留 loading 或半会话。
+      session.assertCurrent(signal)
       reset()
       throw error
     }
   }
 
-  // register 仅调 API，不写令牌 / 不 fetchMe；登录由 sign-in 页 login 完成
   const register = (payload: RegisterPayload) => registerApi(payload)
 
   const logout = async () => {
+    session.assertCurrent(session.generation.value.signal)
+    const access = session.accessToken.value
+    const refreshToken = session.refreshToken.value
+    session.clear('logout')
     try {
-      if (session.accessToken.value) {
-        await logoutApi(session.accessToken.value, session.refreshToken.value)
-      }
-    } finally {
       clearAttributionParams()
-      // 清 session 不跳转；UI 层负责 router.push(localePath('/'))
-      reset()
+    } catch {
+      // 归因存储不可用不影响本地退出或服务端撤销。
     }
+    if (access || refreshToken) await logoutApi(access, refreshToken)
   }
 
   return {

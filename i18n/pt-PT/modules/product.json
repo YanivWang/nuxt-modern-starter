@@ -24,7 +24,8 @@
     },
     "logout": {
       "submit": "Terminar sessão",
-      "success": "Sessão terminada"
+      "success": "Sessão terminada",
+      "localOnly": "Terminou a sessão neste dispositivo. Não foi possível confirmar o fim da sessão no servidor."
     },
     "account": {
       "title": "Conta",

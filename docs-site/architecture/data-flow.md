@@ -72,7 +72,7 @@ export const loginApi = (payload) => sendAuthApiRequest('/login', { method: 'POS
 
 `createProductApiClient()` 也在 `auth.ts` 导出，内部组合 `createAuthApiClient` + `refreshAccessTokenOnce` 单飞 refresh（并发 401 共享同一 `refreshPromise`）。
 
-`fetchMeApi` / `fetchProfileApi` / `updateProfileApi` 通过 `sendAuthApiRequest(..., { retryOnUnauthorized: true })` 启用 401 自动 refresh 重试。
+`fetchMeApi` 的恢复由 `ensureSession()` 协调。`fetchProfileApi` 和 `updateProfileApi` 使用产品客户端的 401 重试流程。旧会话不能用新会话的令牌重试。
 
 ### Product 客户端
 
@@ -89,12 +89,13 @@ export const fetchWorkspaceProjects = () =>
 ```
 请求失败 401
     ↓
-refreshAccessTokenOnce()  ← 并发请求共享同一个 Promise
+refreshAccessTokenOnce()  ← 同一会话的并发请求共享同一个 Promise
     ↓
 POST /refresh { refreshToken }
     ↓
 成功 → 写 cookie → 用新 token 重试原请求一次
-失败（401）→ useAuthSession().clear() → 抛错
+失败（401）→ 仅清除仍匹配的失效会话 → 抛错
+临时故障 → 保留凭据 → 抛错
 ```
 
 实现位置：`app/api/auth.ts` 的 `refreshAccessTokenOnce`。

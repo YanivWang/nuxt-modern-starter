@@ -32,7 +32,7 @@
   - AccountPage（app/features/account）
 
   【边界与注意】
-    authStore.logout() 仅清 session；AccountPage handleLogout 在 await logout() 后 router.push(localePath('/'))。
+    AccountPage 使用 useSignOut，本地退出立即返回首页，远端失败另行提示。
     仅用户菜单入口，不影响 workspace → editor 主流程。
 -->
 <script setup lang="ts">

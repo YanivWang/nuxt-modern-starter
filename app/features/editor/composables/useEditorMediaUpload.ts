@@ -22,6 +22,8 @@ import { uploadImages } from '../upload-api'
 import { useLargeFileUpload } from '../upload/useLargeFileUpload'
 
 export const useEditorMediaUpload = () => {
+  const owner = useSessionTask()
+  const sendImages = owner.guard(uploadImages)
   const { t } = useI18n()
   const { uploadFile, phase, progress } = useLargeFileUpload()
 
@@ -43,11 +45,12 @@ export const useEditorMediaUpload = () => {
 
   const handleUploadImage = async (file: File): Promise<string> => {
     try {
-      const { urls } = await uploadImages([file])
+      const { urls } = await sendImages([file])
       const url = urls[0]
       if (!url) throw new Error(t('editor.upload.imageFailed'))
       return url
     } catch (e) {
+      if (!owner.current()) throw e
       const msg = resolveErrorMessage(e, t('editor.upload.imageFailed'))
       message.error(msg)
       throw e instanceof Error ? e : new Error(msg)
@@ -65,9 +68,11 @@ export const useEditorMediaUpload = () => {
 
     try {
       const { url } = await uploadFile(file)
+      owner.check()
       message.success(t('editor.upload.videoSuccess'))
       return url
     } catch (e) {
+      if (!owner.current()) throw e
       const msg = resolveErrorMessage(e, t('editor.upload.videoFailed'))
       message.error(msg)
       throw e instanceof Error ? e : new Error(msg)

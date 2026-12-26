@@ -21,26 +21,52 @@
     服务端从不需要登录态，因此 client-only 不损失任何能力。
 
   【边界与注意】
-    不在此 plugin 做路由跳转；401 / 未登录由 app/middleware/auth.ts 处理。
+    首次导航由 auth 中间件处理，运行中换号或会话失效时离开旧产品页。
     公开页启动遇到临时 API 故障时保留令牌，由受保护路由 middleware 再向上暴露错误。
     依赖登录态的 UI 必须包在 <ClientOnly> 内，否则 SSR 输出与 hydration 结果不一致。
 */
 import { useAuthSession } from '../utils/auth-session'
+import { isProductPath } from '../../config/routes'
+import { replaceSafely } from '../utils/navigate-safely'
 
-export default defineNuxtPlugin(async () => {
+export default defineNuxtPlugin(async (app) => {
   const { authStore, ensureSession } = useAuth()
   const session = useAuthSession()
+  const router = useRouter()
+  const { localePath } = useLocalePath()
 
-  // 无任何令牌 cookie 时直接标记未登录，跳过 /me 与 refresh 请求
-  if (!session.accessToken.value && !session.refreshToken.value) {
-    authStore.status = 'unauthenticated'
-    return
+  const restore = async () => {
+    const { signal } = session.generation.value
+    if (!session.accessToken.value && !session.refreshToken.value) {
+      authStore.status = 'unauthenticated'
+      return
+    }
+    try {
+      await ensureSession()
+    } catch {
+      // 网络故障允许受保护路由稍后重试，旧任务不得覆盖新登录状态。
+      if (session.isCurrent(signal)) authStore.status = 'idle'
+    }
   }
 
-  // 启动恢复不能让页面因鉴权 API 临时故障整体报错，也不能清除仍可能有效的令牌。
-  try {
-    await ensureSession()
-  } catch {
-    authStore.status = 'idle'
+  // Nuxt 在 Cookie 变化时通知其他标签页。页面从后台或 bfcache 恢复时也核对持久标识。
+  const synchronize = () => {
+    if (session.syncExternal()) void app.runWithContext(restore)
   }
+  const stopId = watch(session.sessionId, synchronize, { flush: 'post' })
+  const stopGeneration = watch(session.generation, (current, previous) => {
+    if (!session.isCurrent(current.signal) || app.isHydrating) return
+    if (previous.signal.reason !== 'external' && previous.signal.reason !== 'expired') return
+    if (isProductPath(router.currentRoute.value.path)) void replaceSafely(router, localePath('/'))
+  })
+  window.addEventListener('pageshow', synchronize)
+  window.addEventListener('focus', synchronize)
+  app.vueApp.onUnmount(() => {
+    stopId()
+    stopGeneration()
+    window.removeEventListener('pageshow', synchronize)
+    window.removeEventListener('focus', synchronize)
+  })
+
+  await restore()
 })

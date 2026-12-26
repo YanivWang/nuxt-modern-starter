@@ -24,6 +24,14 @@
 */
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 
+import { effectScope } from 'vue'
+import { useAuthSession } from '../../app/utils/auth-session'
+import {
+  clearPendingUploadId,
+  readPendingUploadId,
+  writePendingUploadId
+} from '../../app/features/editor/upload/large-upload-persistence'
+
 const request = vi.fn()
 
 vi.mock('../../app/api/auth', async (importOriginal) => {
@@ -138,4 +146,50 @@ describe('editor upload api', () => {
       publicUrl: `${origin}/uploads/large/2026/07/v.mp4`
     })
   })
+})
+describe('upload ownership', () => {
+  const file = new File(['same contents'], 'same-file.mp4', {
+    type: 'video/mp4',
+    lastModified: 123
+  })
+  it('keeps resume identifiers separate even for the same file', () => {
+    writePendingUploadId('alice', file, 'alice-id')
+    expect(readPendingUploadId('bob', file)).toBeNull()
+    writePendingUploadId('bob', file, 'bob-id')
+    clearPendingUploadId('bob', file)
+    expect(readPendingUploadId('alice', file)).toBe('alice-id')
+    clearPendingUploadId('alice', file)
+  })
+
+  it.each(['sign-out', 'unmount'])(
+    'stops pending uploads after %s without aborting under another owner',
+    async (mode) => {
+      const { useLargeFileUpload } =
+        await import('../../app/features/editor/upload/useLargeFileUpload')
+      request.mockReset()
+      const session = useAuthSession()
+      session.write({ accessToken: 'alice', refreshToken: 'old' })
+      const store = useAuthStore()
+      store.user = { id: 1, username: 'alice', roles: [], permissions: [] }
+      const scope = effectScope()
+      const upload = scope.run(() => useLargeFileUpload())!
+      let finish!: (response: unknown) => void
+      request.mockReturnValueOnce(
+        new Promise((resolve) => {
+          finish = resolve
+        })
+      )
+      const pending = upload.uploadFile(file, { resumeUploadId: 'alice-id' })
+      if (mode === 'unmount') scope.stop()
+      else store.reset()
+      finish({ data: { status: 'done', publicUrl: '/uploads/private.mp4' } })
+      await expect(pending).rejects.toMatchObject({ name: 'AbortError' })
+      expect(upload.phase.value).toBe('canceled')
+      expect(upload.resultUrl.value).toBeNull()
+      expect(upload.lastFile.value).toBeNull()
+      expect(request).toHaveBeenCalledOnce()
+      scope.stop()
+      store.reset()
+    }
+  )
 })

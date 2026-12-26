@@ -8,7 +8,7 @@
     本模块不认识 Pinia，也不 import 任何 store；依赖方向永远是 store/api → session。
 
   【主要导出 / 路由】
-    useAuthSession（accessToken / refreshToken / readPersisted / write / clear）、
+    useAuthSession（令牌、跨页标识、会话版本与取消信号）、
     tokenCookieOptions、requiresSecureCookie、TokenResponseData
 
   【依赖关系】
@@ -30,7 +30,7 @@
     readPersisted 读的是 document.cookie 而不是 ref：跨标签页比对令牌时，
     ref 可能还停在本标签页的旧快照上，见该函数注释。
 */
-import { effectScope, type Ref } from 'vue'
+import { effectScope, nextTick, shallowRef } from 'vue'
 import { ACCESS_TOKEN_MAX_AGE, AUTH_COOKIE_KEYS, REFRESH_TOKEN_MAX_AGE } from '../../config/auth'
 
 export type TokenResponseData = {
@@ -103,71 +103,111 @@ export const tokenCookieOptions = (maxAge: number) => {
   }
 }
 
-type AuthSessionRefs = {
-  accessToken: Ref<string | null>
-  refreshToken: Ref<string | null>
-}
+type SessionChange = 'login' | 'logout' | 'expired' | 'external'
 
-/** nuxtApp 上的私有缓存键；每个请求 / 每个客户端 app 各持一份 */
-const AUTH_SESSION_REFS_KEY = '_authSessionRefs'
+// 标识只区分登录批次，不能用于鉴权。普通续期保持原值，旧版会话允许没有标识。
+const createAuthSession = () => {
+  const accessToken = useCookie<string | null>(
+    AUTH_COOKIE_KEYS.accessToken,
+    tokenCookieOptions(ACCESS_TOKEN_MAX_AGE)
+  )
+  const refreshToken = useCookie<string | null>(
+    AUTH_COOKIE_KEYS.refreshToken,
+    tokenCookieOptions(REFRESH_TOKEN_MAX_AGE)
+  )
+  const sessionId = useCookie<string | null>(
+    AUTH_COOKIE_KEYS.sessionId,
+    tokenCookieOptions(REFRESH_TOKEN_MAX_AGE)
+  )
+  let localId = sessionId.value ?? null
+  let writing = false
+  const generation = shallowRef(new AbortController())
 
-type NuxtAppWithSession = ReturnType<typeof useNuxtApp> & {
-  [AUTH_SESSION_REFS_KEY]?: AuthSessionRefs
-}
+  const readPersisted = () => ({
+    accessToken: readPersistedToken(AUTH_COOKIE_KEYS.accessToken),
+    refreshToken: readPersistedToken(AUTH_COOKIE_KEYS.refreshToken)
+  })
 
-const createAuthSessionRefs = (): AuthSessionRefs => {
-  // detached scope：cookie ref 与 app 同寿命，不随首个调用方组件卸载而失效
-  const scope = effectScope(true)
+  const change = (reason: SessionChange) => {
+    const previous = generation.value
+    generation.value = new AbortController()
+    previous.abort(reason)
+  }
 
-  return scope.run(() => ({
-    accessToken: useCookie<string | null>(
-      AUTH_COOKIE_KEYS.accessToken,
-      tokenCookieOptions(ACCESS_TOKEN_MAX_AGE)
-    ),
-    refreshToken: useCookie<string | null>(
-      AUTH_COOKIE_KEYS.refreshToken,
-      tokenCookieOptions(REFRESH_TOKEN_MAX_AGE)
-    )
-  })) as AuthSessionRefs
-}
+  const mark = (id: string | null) => {
+    localId = id
+    sessionId.value = id
+    // useCookie 在 Vue 刷新队列里落盘，本次同步操作期间以刚写入的标识为准。
+    writing = true
+    void nextTick(() => {
+      writing = false
+    })
+  }
 
-const useAuthSessionRefs = () => {
-  const nuxtApp = useNuxtApp() as NuxtAppWithSession
+  const isCurrent = (signal: AbortSignal) =>
+    signal === generation.value.signal &&
+    (writing ||
+      typeof document === 'undefined' ||
+      readPersistedToken(AUTH_COOKIE_KEYS.sessionId) === localId)
 
-  nuxtApp[AUTH_SESSION_REFS_KEY] ||= createAuthSessionRefs()
-
-  return nuxtApp[AUTH_SESSION_REFS_KEY]
-}
-
-/**
- * 令牌访问入口。accessToken / refreshToken 是响应式 ref：
- * 任意一层调用 clear() 后，依赖它们的 computed（如 authStore.isAuthenticated）立即失效，
- * 无需 api 层反向通知 store。
- */
-export const useAuthSession = () => {
-  const { accessToken, refreshToken } = useAuthSessionRefs()
+  const assertCurrent = (signal: AbortSignal) => {
+    if (!isCurrent(signal)) throw new DOMException('Session changed', 'AbortError')
+  }
 
   const write = (tokens: TokenResponseData) => {
     accessToken.value = tokens.accessToken
     refreshToken.value = tokens.refreshToken
   }
 
-  const clear = () => {
-    accessToken.value = null
-    refreshToken.value = null
+  const start = (tokens: TokenResponseData) => {
+    write(tokens)
+    // getRandomValues 也适用于开发环境的 HTTP 页面。
+    mark('s-' + crypto.getRandomValues(new Uint32Array(4)).join('-'))
   }
 
-  /** 浏览器里当前真正存着的那一对令牌；SSR / 无 document 时为 null */
-  const readPersisted = () => ({
-    accessToken: readPersistedToken(AUTH_COOKIE_KEYS.accessToken),
-    refreshToken: readPersistedToken(AUTH_COOKIE_KEYS.refreshToken)
-  })
+  const clear = (reason: SessionChange = 'expired') => {
+    accessToken.value = null
+    refreshToken.value = null
+    mark(null)
+    change(reason)
+  }
 
+  // 另一标签页已写入新身份。只接管浏览器中实际存在的数据，不能清掉对方的新凭据。
+  const syncExternal = () => {
+    if (isCurrent(generation.value.signal)) return false
+    localId = readPersistedToken(AUTH_COOKIE_KEYS.sessionId)
+    const tokens = readPersisted()
+    accessToken.value = tokens.accessToken
+    refreshToken.value = tokens.refreshToken
+    change('external')
+    return true
+  }
   return {
     accessToken,
     refreshToken,
+    sessionId,
+    generation,
     readPersisted,
+    isCurrent,
+    assertCurrent,
     write,
-    clear
+    start,
+    clear,
+    syncExternal
   }
+}
+
+type NuxtAppWithSession = ReturnType<typeof useNuxtApp> & {
+  _authSessionRefs?: ReturnType<typeof createAuthSession>
+}
+
+export const useAuthSession = () => {
+  const app = useNuxtApp() as NuxtAppWithSession
+  // 与 app 同寿命，避免首个消费者卸载时回收 Cookie 监听，也不在不同 SSR 请求间共享。
+  if (!app._authSessionRefs) {
+    const scope = effectScope(true)
+    app._authSessionRefs = scope.run(createAuthSession)!
+    app.vueApp.onUnmount(() => scope.stop())
+  }
+  return app._authSessionRefs
 }

@@ -314,7 +314,7 @@ Editor behavior:
 Account behavior:
 
 - `/account` uses the `account` layout with `AccountShell` and mounts `AccountPage`.
-- Profile data loads through `fetchProfileApi()`; extended profile fields render as key-value rows. API failures show an alert with retry. Logout is available on this page and via `UserAccountMenu`; both call `authStore.logout()` to clear attribution params and session state, then `router.push(localePath('/'))` to return to the localized home page.
+- Profile data loads through `fetchProfileApi()`; extended profile fields render as key-value rows. API failures show an alert with retry. Both the account page and `UserAccountMenu` call `useSignOut()` to leave the protected page as soon as local credentials are cleared. A failed remote logout displays a warning for that session only.
 
 Local full-stack defaults:
 
@@ -332,7 +332,7 @@ Auth is implemented as an opt-in Bearer Token module for the current application
 - HTTP endpoint paths are centralized in `config/auth.ts`: `/register`, `/login`, `/refresh`, `/logout`, `/me`, and `/me/profile`. Frontend auth pages use `/sign-in` and `/sign-up`; `AUTH_REDIRECTS.login = '/sign-in'`.
 - `POST /api/v1/register` creates an account but does not log the user in. The sign-up page redirects users to sign-in after success.
 - `POST /api/v1/login` and `POST /api/v1/refresh` return `accessToken` and `refreshToken`. Tokens are stored in JS-readable Nuxt cookies for client-side product workflows.
-- `createAuthApiClient()` and `createProductApiClient()` may attach the access token for authenticated business requests. A 401 triggers a single-flight `POST /api/v1/refresh` and retries the failed request once; refresh failure clears the local session.
+- `createAuthApiClient()` and `createProductApiClient()` may attach the access token for authenticated business requests. Product requests and session restoration share one refresh per active session. A failed request retries at most once. Temporary errors preserve credentials. A new login cancels previous session work even for the same user.
 - `app/stores/auth.ts` owns `user`, `status`, `login`, `register`, `logout`, `fetchMe`, `refresh`, and `reset`. It never holds the tokens themselves: Pinia state is serialized into the SSR payload, so credentials stay in `app/utils/auth-session.ts` and are reached through `useAuthSession()`.
 - `app/composables/useAuth.ts` exposes the store plus `ensureSession()`, `can()`, and `hasRole()` for pages and middleware.
 - `app/plugins/auth.client.ts` hydrates `/api/v1/me` on startup when token cookies are present. It is client-only on purpose: prerendered and SWR-cached HTML must not depend on who is signed in.

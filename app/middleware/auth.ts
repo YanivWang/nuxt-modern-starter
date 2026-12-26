@@ -27,6 +27,7 @@
     这是既定分工，不是等后端补字段 —— 需要按角色控制 UI 时应引入专门的能力标识。
     登录 redirect 安全校验在 sign-in 页 resolveSafeRedirectPath，不在此 middleware。
 */
+import { useAuthSession } from '../utils/auth-session'
 import { AUTH_REDIRECTS, type AuthRouteMeta } from '../../config/auth'
 import { localizedPath } from '../../config/routes'
 
@@ -106,7 +107,16 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const { ensureSession, hasRole, can } = useAuth()
   const languageStore = useLanguageStore()
   // ensureSession：有 token 则 fetchMe，401 时尝试 refresh 后再 fetchMe
+  const session = useAuthSession()
+  const generation = session.generation.value
   const hasSession = await ensureSession()
+  // 仅属于当前导航的失效允许跳登录。换号后迟到的旧导航直接中止。
+  const expiredHere =
+    generation.signal.reason === 'expired' &&
+    !session.accessToken.value &&
+    !session.refreshToken.value &&
+    session.isCurrent(session.generation.value.signal)
+  if (!session.isCurrent(generation.signal) && !expiredHere) return false
   // definePageMeta({ auth: { roles, permissions } }) 才参与 RBAC；非 object 视为无要求
   const authMeta = typeof to.meta.auth === 'object' ? (to.meta.auth as AuthRouteMeta) : undefined
   const decision = resolveAuthMiddlewareDecision(

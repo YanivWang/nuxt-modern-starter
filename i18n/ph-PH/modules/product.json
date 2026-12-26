@@ -24,7 +24,8 @@
     },
     "logout": {
       "submit": "Mag-log out",
-      "success": "Naka-log out na"
+      "success": "Naka-log out na",
+      "localOnly": "Naka-sign out ka na sa device na ito. Hindi makumpirma ang pag-sign out sa server."
     },
     "account": {
       "title": "Account",

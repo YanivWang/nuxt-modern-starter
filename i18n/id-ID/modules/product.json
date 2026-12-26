@@ -24,7 +24,8 @@
     },
     "logout": {
       "submit": "Keluar",
-      "success": "Telah keluar"
+      "success": "Telah keluar",
+      "localOnly": "Anda telah keluar di perangkat ini. Proses keluar di server belum dapat dikonfirmasi."
     },
     "account": {
       "title": "Akun",

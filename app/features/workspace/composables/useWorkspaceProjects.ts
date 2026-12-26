@@ -55,7 +55,11 @@ export const useWorkspaceProjects = ({
   notifyDeleteSuccess,
   notifyDeleteError
 }: UseWorkspaceProjectsOptions = {}) => {
+  const owner = useSessionTask()
+  const loadProjects = owner.guard(fetchProjects)
   const { t } = useI18n()
+  const onDeleted = notifyDeleteSuccess ?? (() => message.success(t('workspace.deleteSuccess')))
+  const onError = notifyDeleteError ?? (() => message.error(t('common.error')))
   const deletingProjectId = ref<string | null>(null)
   const extraProjects = ref<WorkspaceProject[]>([])
   const pagination = ref<WorkspaceProjectPagination | null>(null)
@@ -68,7 +72,7 @@ export const useWorkspaceProjects = ({
     error,
     refresh
   } = useAsyncData('workspace-projects', async () => {
-    const response = await fetchProjects({ limit: WORKSPACE_PROJECTS_PAGE_SIZE, offset: 0 })
+    const response = await loadProjects({ limit: WORKSPACE_PROJECTS_PAGE_SIZE, offset: 0 })
     pagination.value = response.data.pagination
     // 重新拉第一页时丢弃后续页，避免与新的服务端顺序错位。
     extraProjects.value = []
@@ -76,10 +80,9 @@ export const useWorkspaceProjects = ({
     return response.data.projects
   })
 
-  const projects = computed<WorkspaceProject[]>(() => [
-    ...(firstPage.value ?? []),
-    ...extraProjects.value
-  ])
+  const projects = computed<WorkspaceProject[]>(() =>
+    !owner.current() ? [] : [...(firstPage.value ?? []), ...extraProjects.value]
+  )
 
   const total = computed(() => pagination.value?.total ?? projects.value.length)
   const hasMore = computed(() => pagination.value?.hasMore ?? false)
@@ -90,7 +93,7 @@ export const useWorkspaceProjects = ({
       loaded: projects.value,
       pageSize: WORKSPACE_PROJECTS_PAGE_SIZE,
       hasMore: hasMore.value,
-      fetchProjects: (query) => fetchProjects(query),
+      fetchProjects: loadProjects,
       extraProjects,
       pagination,
       loadingMore,
@@ -101,12 +104,15 @@ export const useWorkspaceProjects = ({
   const deleteProject = (projectId: string) =>
     performWorkspaceProjectDelete({
       projectId,
-      removeProject,
-      refresh,
+      removeProject: owner.guard(removeProject),
+      refresh: owner.guard(() => refresh()),
       deletingProjectId,
-      notifyDeleteSuccess:
-        notifyDeleteSuccess ?? (() => message.success(t('workspace.deleteSuccess'))),
-      notifyDeleteError: notifyDeleteError ?? (() => message.error(t('common.error')))
+      notifyDeleteSuccess: () => {
+        if (owner.current()) onDeleted()
+      },
+      notifyDeleteError: () => {
+        if (owner.current()) onError()
+      }
     })
 
   return {

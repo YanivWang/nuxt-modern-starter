@@ -24,7 +24,8 @@
     },
     "logout": {
       "submit": "Log out",
-      "success": "Logged out"
+      "success": "Logged out",
+      "localOnly": "Signed out on this device. Server sign-out could not be confirmed."
     },
     "account": {
       "title": "Account",

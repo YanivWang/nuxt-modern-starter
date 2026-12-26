@@ -53,6 +53,11 @@ const form = reactive({
   password: ''
 })
 const loading = ref(false)
+const session = useAuthSession()
+let disposed = false
+onScopeDispose(() => {
+  disposed = true
+})
 
 usePageSeo({
   path: '/sign-in',
@@ -71,14 +76,19 @@ const redirectTarget = computed(() =>
 )
 
 const handleSubmit = async () => {
+  if (loading.value) return
   loading.value = true
 
   try {
-    await login(form)
+    const pending = login(form)
+    const { signal } = session.generation.value
+    await pending
+    if (disposed || !session.isCurrent(signal)) return
     message.success(t('auth.login.success'))
     // 登录已经成功了：跳转失败不该被 catch 成「登录失败」提示，那是误导
     await pushSafely(router, redirectTarget.value)
   } catch (error) {
+    if (disposed || (error instanceof DOMException && error.name === 'AbortError')) return
     message.error(getApiErrorMessage(error, t('auth.errors.loginFailed')))
   } finally {
     loading.value = false

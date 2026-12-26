@@ -576,6 +576,24 @@
     "zh-HK": "登入"
   },
   {
+    "key": "auth.logout.localOnly",
+    "de-DE": "Auf diesem Gerät abgemeldet. Die Abmeldung auf dem Server konnte nicht bestätigt werden.",
+    "en-US": "Signed out on this device. Server sign-out could not be confirmed.",
+    "es-ES": "Sesión cerrada en este dispositivo. No se pudo confirmar el cierre en el servidor.",
+    "fr-FR": "Déconnexion effectuée sur cet appareil. La déconnexion du serveur n’a pas pu être confirmée.",
+    "id-ID": "Anda telah keluar di perangkat ini. Proses keluar di server belum dapat dikonfirmasi.",
+    "ja-JP": "この端末でログアウトしました。サーバーでのログアウトは確認できませんでした。",
+    "ko-KR": "이 기기에서 로그아웃했습니다. 서버 로그아웃은 확인되지 않았습니다.",
+    "ms-MY": "Anda telah log keluar pada peranti ini. Log keluar pada pelayan tidak dapat disahkan.",
+    "ph-PH": "Naka-sign out ka na sa device na ito. Hindi makumpirma ang pag-sign out sa server.",
+    "pt-BR": "Você saiu neste dispositivo. Não foi possível confirmar a saída no servidor.",
+    "pt-PT": "Terminou a sessão neste dispositivo. Não foi possível confirmar o fim da sessão no servidor.",
+    "ru-RU": "Вы вышли на этом устройстве. Подтвердить выход на сервере не удалось.",
+    "th-TH": "ออกจากระบบบนอุปกรณ์นี้แล้ว แต่ยืนยันการออกจากระบบบนเซิร์ฟเวอร์ไม่ได้",
+    "zh-CN": "已在本机退出，未能确认服务器已退出。",
+    "zh-HK": "已在本機登出，未能確認伺服器已登出。"
+  },
+  {
     "key": "auth.logout.submit",
     "de-DE": "Abmelden",
     "en-US": "Log out",

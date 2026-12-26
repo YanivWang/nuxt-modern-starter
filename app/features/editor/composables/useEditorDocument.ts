@@ -39,6 +39,7 @@ const syncLastSavedAt = (
 }
 
 export const useEditorDocument = (effectiveDocumentId: Ref<string | null>) => {
+  const loadDocument = useSessionTask().guard(fetchEditorDocument)
   const editorInitialContent = ref(EMPTY_EDITOR_HTML)
   const lastSavedAt = ref<number | null>(null)
 
@@ -52,7 +53,7 @@ export const useEditorDocument = (effectiveDocumentId: Ref<string | null>) => {
         return null
       }
 
-      const response = await fetchEditorDocument(effectiveDocumentId.value)
+      const response = await loadDocument(effectiveDocumentId.value)
       return response.data.document
     },
     { watch: [effectiveDocumentId] }

@@ -24,7 +24,8 @@
     },
     "logout": {
       "submit": "Se déconnecter",
-      "success": "Déconnecté"
+      "success": "Déconnecté",
+      "localOnly": "Déconnexion effectuée sur cet appareil. La déconnexion du serveur n’a pas pu être confirmée."
     },
     "account": {
       "title": "Compte",

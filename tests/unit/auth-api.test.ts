@@ -17,19 +17,20 @@
 
   【边界与注意】
     不覆盖完整 login 页面流；并发 refresh 单飞行为必测。
-    单飞 Promise 挂在 nuxtApp 上，跨 vi.resetModules() 仍共享同一次 refresh。
+    单飞任务按当前 app 会话信号区分。
 
-    happy-dom 没有 navigator.locks，因此这里跑的是 withCrossTabRefreshLock 的退化分支。
-    锁本身（跨标签页互斥）不在单测覆盖范围内 —— 那需要两个真实的浏览器上下文；
-    这里覆盖的是锁内那段判断：拿到锁之后是接着换，还是采用别人已经换好的。
+    模拟锁等待和执行超时，真实跨页互斥另由 Playwright 验证。
 */
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const sessionMocks = vi.hoisted(() => ({
   accessToken: { value: null as string | null },
   refreshToken: { value: null as string | null },
   /** 浏览器 cookie 里当前那一对令牌；跨标签页用例通过它模拟「别的标签页已经换过了」 */
   persisted: { accessToken: null as string | null, refreshToken: null as string | null },
+  generation: { value: new AbortController() },
+  isCurrent: () => true,
+  assertCurrent: vi.fn(),
   readPersisted: vi.fn(() => sessionMocks.persisted),
   write: vi.fn(),
   clear: vi.fn()
@@ -57,6 +58,24 @@ describe('auth api', () => {
     // 默认：cookie 里就是本标签页手上这一对，没有别的标签页动过
     sessionMocks.persisted = { accessToken: 'access-token', refreshToken: 'refresh-token' }
   })
+
+  afterEach(() => vi.unstubAllGlobals())
+  it.each(['waiting', 'running'])(
+    'never starts a competing refresh after timeout while %s',
+    async (where) => {
+      const timeout = new DOMException('deadline', 'TimeoutError')
+      const request = vi.fn((_key, _options, run) => {
+        if (where === 'waiting') return Promise.reject(timeout)
+        return run()
+      })
+      vi.stubGlobal('navigator', { locks: { request } })
+      clientMocks.request.mockRejectedValue(timeout)
+      const { refreshAccessTokenOnce } = await import('../../app/api/auth')
+      await expect(refreshAccessTokenOnce()).rejects.toBe(timeout)
+      expect(clientMocks.request).toHaveBeenCalledTimes(where === 'waiting' ? 0 : 1)
+      expect(sessionMocks.clear).not.toHaveBeenCalled()
+    }
+  )
 
   it('deduplicates concurrent refresh requests', async () => {
     let resolveRefresh: ((value: unknown) => void) | undefined
@@ -142,6 +161,7 @@ describe('auth api', () => {
 
     expect(clientMocks.request).toHaveBeenCalledWith('/refresh', {
       method: 'POST',
+      signal: expect.any(AbortSignal),
       body: { refreshToken: 'refresh-token-from-cookie' }
     })
   })

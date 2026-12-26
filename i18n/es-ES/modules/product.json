@@ -24,7 +24,8 @@
     },
     "logout": {
       "submit": "Cerrar sesión",
-      "success": "Sesión cerrada"
+      "success": "Sesión cerrada",
+      "localOnly": "Sesión cerrada en este dispositivo. No se pudo confirmar el cierre en el servidor."
     },
     "account": {
       "title": "Cuenta",

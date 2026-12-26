@@ -50,6 +50,8 @@ export const useEditorWorkspace = ({
   onProjectCreated,
   onProjectUpdated
 }: UseEditorWorkspaceOptions) => {
+  const owner = useSessionTask()
+  const saveDocument = owner.guard(saveEditorDocument)
   const { t } = useI18n()
   const { localePath } = useLocalePath()
   const router = useRouter()
@@ -81,10 +83,10 @@ export const useEditorWorkspace = ({
     effectiveDocumentId,
     lastSavedAt,
     getContentHtml: getEditorContentHtml,
-    saveDocument: saveEditorDocument,
-    updateProject: updateWorkspaceProject,
+    saveDocument,
+    updateProject: owner.guard(updateWorkspaceProject),
     onProjectUpdated,
-    notifyError: () => message.error(t('editor.rename.failed'))
+    notifyError: () => owner.current() && message.error(t('editor.rename.failed'))
   })
 
   const getTitle = () => localTitle.value || defaultTitleText.value
@@ -94,10 +96,10 @@ export const useEditorWorkspace = ({
     draftDocumentId,
     document,
     getTitle,
-    createProject: createWorkspaceProject,
-    saveDocument: saveEditorDocument,
+    createProject: owner.guard(createWorkspaceProject),
+    saveDocument,
     navigateToProject: (projectId) =>
-      replaceSafely(router, localePath(getWorkspaceDocPath(projectId))),
+      owner.current() && replaceSafely(router, localePath(getWorkspaceDocPath(projectId))),
     onProjectCreated
   })
 
@@ -120,8 +122,8 @@ export const useEditorWorkspace = ({
     getContentHtml: getEditorContentHtml,
     getTitle,
     ensureDraftProject,
-    saveDocument: saveEditorDocument,
-    notifyError: () => message.error(t('editor.autosave.failed')),
+    saveDocument,
+    notifyError: () => owner.current() && message.error(t('editor.autosave.failed')),
     formatSaving: () => t('editor.autosave.saving'),
     formatFailed: () => t('editor.autosave.failed'),
     formatSaved: (time) => t('editor.autosave.saved', { time }),
@@ -131,7 +133,7 @@ export const useEditorWorkspace = ({
   bindDocumentToEditor(editorReady)
 
   const onEditorHtmlUpdate = () => {
-    scheduleAutosave()
+    if (!owner.signal.aborted) scheduleAutosave()
   }
 
   const bindEditorLifecycle = () => {
@@ -141,17 +143,20 @@ export const useEditorWorkspace = ({
       }
 
       await nextTick()
+      if (!owner.current()) return
       markEditorReady()
       resetDirtyBaseline()
     })
 
+    owner.signal.addEventListener('abort', clearAutosaveTimer, { once: true })
     onBeforeUnmount(() => {
+      owner.signal.removeEventListener('abort', clearAutosaveTimer)
       clearAutosaveTimer()
     })
 
     // 路由离开前同步落盘：取消 debounce timer 并 flush dirty（见 useEditorAutosave.flushAutosave）
     onBeforeRouteLeave(async () => {
-      if (saving.value) {
+      if (!owner.current() || saving.value) {
         return true
       }
 

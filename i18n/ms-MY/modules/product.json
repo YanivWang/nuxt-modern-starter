@@ -24,7 +24,8 @@
     },
     "logout": {
       "submit": "Log keluar",
-      "success": "Telah log keluar"
+      "success": "Telah log keluar",
+      "localOnly": "Anda telah log keluar pada peranti ini. Log keluar pada pelayan tidak dapat disahkan."
     },
     "account": {
       "title": "Akaun",

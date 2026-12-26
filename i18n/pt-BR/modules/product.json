@@ -24,7 +24,8 @@
     },
     "logout": {
       "submit": "Sair",
-      "success": "Sessão encerrada"
+      "success": "Sessão encerrada",
+      "localOnly": "Você saiu neste dispositivo. Não foi possível confirmar a saída no servidor."
     },
     "account": {
       "title": "Conta",

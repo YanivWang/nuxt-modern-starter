@@ -114,3 +114,163 @@ test.describe('authentication', () => {
     await expect(page).toHaveURL(/\/sign-in\?redirect=/)
   })
 })
+
+for (const width of [1440, 1024, 390]) {
+  test(`registration, keyboard navigation and account logout at ${width}px`, async ({
+    page,
+    request
+  }) => {
+    await resetStub(request)
+    await page.setViewportSize({ width, height: 840 })
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    const prefix = width === 1024 ? '/de' : ''
+    await page.goto(prefix || '/')
+    await waitForHydration(page)
+    await expect(page.locator('.app-header__sign-in').first()).toBeAttached()
+    await page.goto(prefix + '/sign-up')
+    await waitForHydration(page)
+    await page.locator('input[autocomplete="username"]').fill(CREDENTIALS.username)
+    for (const input of await page.locator('input[autocomplete="new-password"]').all()) {
+      await input.fill(CREDENTIALS.password)
+    }
+    await page.locator('form button[type="submit"]').press('Enter')
+    await expect(page).toHaveURL(/sign-in\?username=alice/)
+    await expect(page.locator('input[autocomplete="username"]')).toHaveValue('alice')
+    await page.locator('input[autocomplete="current-password"]').fill(CREDENTIALS.password)
+    await page.locator('form button[type="submit"]').press('Enter')
+    await expect(page).toHaveURL(/\/workspace$/)
+    const menu = page.locator('.user-account-menu__trigger')
+    await menu.press('Enter')
+    await expect(menu).toHaveAttribute('aria-expanded', 'true')
+    await menu.press('Enter')
+    await expect(menu).toBeFocused()
+    await menu.press('Enter')
+    await page.locator('.user-account-menu__item--link').press('Enter')
+    await expect(page).toHaveURL(/\/account$/)
+    await expect(page.locator('.account-settings')).toContainText('alice')
+    if (width === 390) await page.addStyleTag({ content: 'html { zoom: 1.25; }' })
+    const logout = page.locator('.account-settings__logout')
+    await logout.scrollIntoViewIfNeeded()
+    await expect(logout).toBeInViewport()
+    await logout.press('Enter')
+    await expect(page).toHaveURL(APP_ORIGIN + (prefix || '/'))
+    await expect(page.locator('.app-header__workspace')).toHaveCount(0)
+    expect(errors).toEqual([])
+  })
+}
+const ok = (data: unknown) => ({ json: { code: 200, message: 'ok', data } })
+const rotated = {
+  accessToken: 'rotated-access',
+  refreshToken: 'rotated-refresh',
+  accessTokenExpiresIn: 900,
+  refreshTokenExpiresIn: 2592000
+}
+
+test.describe('session boundaries', () => {
+  test.beforeEach(async ({ request }) => {
+    await resetStub(request)
+  })
+
+  test('two tabs rotate once and both keep the same signed-in identity', async ({
+    context,
+    page
+  }) => {
+    await signIn(page)
+    await expect(page).toHaveURL(/\/workspace$/)
+    const second = await context.newPage()
+    const before = (await context.cookies()).find((c) => c.name.endsWith('-session-id'))?.value
+    expect(before).toBeTruthy()
+    expect(await page.evaluate(() => !!navigator.locks)).toBe(true)
+    let seen = 0
+    let release!: () => void
+    const both = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    await context.route('**/api/v1/me', async (route) => {
+      if (route.request().headers().authorization === 'Bearer ' + rotated.accessToken) {
+        await route.fulfill(
+          ok({ user: { id: 1, username: 'alice', nickname: 'Alice', avatar: null } })
+        )
+        return
+      }
+      if (++seen === 2) release()
+      await both
+      await route.fulfill({ json: { code: 401, message: 'expired', data: null } })
+    })
+    let rotations = 0
+    await context.route('**/api/v1/refresh', async (route) => {
+      rotations++
+      await route.fulfill(ok(rotated))
+    })
+    await Promise.all([page.goto('/workspace/templates'), second.goto('/workspace/templates')])
+    for (const tab of [page, second]) {
+      await expect(tab.locator('.user-account-menu__trigger')).toBeVisible()
+      await expect(tab).toHaveURL(/\/workspace\/templates$/)
+    }
+    expect(seen).toBe(2)
+    expect(rotations).toBe(1)
+    const cookies = await context.cookies()
+    expect(cookies.find((c) => c.name.endsWith('-refresh-token'))?.value).toBe(rotated.refreshToken)
+    expect(cookies.find((c) => c.name.endsWith('-session-id'))?.value).toBe(before)
+  })
+
+  test('changing user in a second tab discards the old account and does not save a dirty draft as the new user', async ({
+    context,
+    page
+  }) => {
+    await signIn(page)
+    await expect(page).toHaveURL(/\/workspace$/)
+    await page.goto('/docs/new')
+    const edit = page.locator('[contenteditable="true"]').first()
+    await expect(edit).toBeVisible()
+    const writes: string[] = []
+    page.on('request', (request) => {
+      if (request.method() === 'POST' && request.url().endsWith('/projects'))
+        writes.push(request.url())
+    })
+    const second = await context.newPage()
+    await second.goto('/sign-in?redirect=/account')
+    await waitForHydration(second)
+    await second.locator('input[autocomplete="username"]').fill('bob')
+    await second.locator('input[autocomplete="current-password"]').fill('new-password')
+    await second.route('**/api/v1/login', (route) => route.fulfill(ok(rotated)))
+    await context.route('**/api/v1/me', (route) =>
+      route.fulfill(ok({ user: { id: 2, username: 'bob', nickname: 'Bob', avatar: null } }))
+    )
+    await context.route('**/api/v1/me/profile', (route) => route.fulfill(ok({ profile: null })))
+    await edit.click()
+    await edit.pressSequentially('private draft')
+    await second.locator('form button[type="submit"]').click()
+    await expect(second.locator('.account-settings')).toContainText('bob')
+    await expect(page).toHaveURL(APP_ORIGIN + '/')
+    await expect(page.locator('.app-header__workspace')).toBeVisible()
+    expect(writes).toEqual([])
+    await page.goto('/account')
+    await expect(page.locator('.account-settings')).toContainText('bob')
+    await expect(page.locator('.account-settings')).not.toContainText('Acme')
+    await second.locator('.account-settings__logout').click()
+    await expect(second).toHaveURL(APP_ORIGIN + '/')
+    await expect(page).toHaveURL(APP_ORIGIN + '/')
+    await expect(page.locator('.app-header__sign-in')).toBeVisible()
+  })
+
+  test('a remote logout failure still returns home and explains the local sign-out', async ({
+    page
+  }) => {
+    await signIn(page)
+    await expect(page).toHaveURL(/\/workspace$/)
+    await page.route('**/api/v1/logout', (route) =>
+      route.fulfill({ status: 503, json: { code: 503, message: 'unavailable', data: null } })
+    )
+    await page.locator('.user-account-menu__trigger').click()
+    await page
+      .locator('.user-account-menu__flyout')
+      .getByText(/退出登录|Sign out/i)
+      .click()
+    await expect(page).toHaveURL(APP_ORIGIN + '/')
+    await expect(page.getByText(/已在本机退出|Signed out on this device/)).toBeVisible()
+    await page.goto('/account')
+    await expect(page).toHaveURL(/\/sign-in\?redirect=/)
+  })
+})
