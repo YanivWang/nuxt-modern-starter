@@ -3,7 +3,7 @@
     新闻文章卡片列表 + 归档翻页导航。索引页（/news）与归档页（/news/page/N）共用同一实现。
 
   【架构位置】
-    通用 — app/components/base，auto-import 为 NewsArticleList（pathPrefix: false）。
+    通用 — app/features/news/components，auto-import 为 NewsArticleList（pathPrefix: false）。
 
   【主要导出 / 路由】
     NewsArticleList
@@ -23,10 +23,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ArrowRightOutlined } from '~/utils/antdIcon'
-import { NEWS_PAGE_SIZE, newsArchivePath, newsTotalPages } from '../../../config/routes'
-import { formatPublishedDate } from '../../utils/formatDate'
+import { NEWS_PAGE_SIZE, newsArchivePath, newsTotalPages } from '~~/config/routes'
+import { formatPublishedDate } from '~/utils/formatDate'
 import type { LocalizedNewsArticleSummary } from '~/api/public'
-import type { SupportedLocale } from '../../../config/site'
+import type { SupportedLocale } from '~~/config/site'
 
 const props = defineProps<{
   articles: LocalizedNewsArticleSummary[]

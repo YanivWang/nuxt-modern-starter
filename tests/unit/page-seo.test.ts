@@ -25,7 +25,7 @@ import {
   buildPageSeoMeta,
   buildPageSeoScripts
 } from '../../app/composables/usePageSeo'
-import { SITE_HREFLANG_MAP, SITE_NAME, SITE_ORG, SUPPORTED_LOCALES } from '../../config/site'
+import { SITE_HREFLANG_MAP, SITE_NAME, SITE_ORG, CONTENT_LOCALES } from '../../config/site'
 
 const siteUrl = 'https://example.com'
 const resolvedTitle = 'Pricing · Nuxt Modern Starter'
@@ -58,7 +58,7 @@ describe('page seo links', () => {
       hreflang: SITE_HREFLANG_MAP['en-US'],
       href: 'https://example.com/en/pricing'
     })
-    expect(links).toContainEqual({
+    expect(links).not.toContainEqual({
       rel: 'alternate',
       hreflang: SITE_HREFLANG_MAP['ko-KR'],
       href: 'https://example.com/kr/pricing'
@@ -68,7 +68,7 @@ describe('page seo links', () => {
       hreflang: 'x-default',
       href: 'https://example.com/pricing'
     })
-    expect(links).toHaveLength(SUPPORTED_LOCALES.length + 2)
+    expect(links).toHaveLength(CONTENT_LOCALES.length + 2)
   })
 
   it('does not generate alternate language links for noindex product pages', () => {
@@ -195,7 +195,7 @@ describe('page seo scripts', () => {
       '@type': 'Organization',
       name: SITE_ORG.name,
       url: 'https://example.com',
-      logo: 'https://example.com/og-default.png'
+      logo: 'https://example.com' + SITE_ORG.logo
     })
   })
 

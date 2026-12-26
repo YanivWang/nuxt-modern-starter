@@ -282,6 +282,12 @@ const pricingPage = {
  */
 const routes = [
   {
+    contract: null,
+    method: 'GET',
+    match: (p) => p === '/__ready',
+    handle: (_req, res) => send(res, 200, { ready: true })
+  },
+  {
     // 桩自己的测试夹具，真实后端没有；contract 为 null 表示不参与契约校验
     contract: null,
     method: 'POST',

@@ -24,7 +24,7 @@
   【边界与注意】
     修改 SUPPORTED_LOCALES / SITE_LOCALE_PREFIX_MAP 需同步 i18n 文案、app/middleware/locale.global.ts
     与 tests/unit/locale-routing.test.ts、tests/unit/seo-routes.test.ts、tests/unit/page-seo.test.ts。
-    新增公开 SEO 页须追加 PUBLIC_PAGE_PATHS 并更新 config/routes.ts 的 prerender / SWR 规则。
+    新增公开 SEO 页须登记页面规则 并更新 config/routes.ts 的 prerender / SWR 规则。
 */
 export const SITE_NAME = 'Nuxt Modern Starter'
 
@@ -218,16 +218,24 @@ export const SITE_LOCALE_OPTIONS: Record<SupportedLocale, { id: string; label: s
   }
 }
 
-export const PUBLIC_PAGE_PATHS = ['/', '/pricing', '/about', '/help', '/news'] as const
-
-export const NAV_ITEMS = [
-  { labelKey: 'nav.home', path: '/' },
-  { labelKey: 'nav.pricing', path: '/pricing' },
-  { labelKey: 'nav.about', path: '/about' },
-  { labelKey: 'nav.help', path: '/help' },
-  { labelKey: 'nav.news', path: '/news' }
-] as const
-
+// 下游通过这里发布语言和模块。SUPPORTED_LOCALES 保留全部翻译资源，未发布的语言不生成 URL。
+export const ACTIVE_LOCALES: readonly SupportedLocale[] = SUPPORTED_LOCALES
+export const PROJECT_ID = 'nuxt-modern-starter'
+export const SITE_LOGO = '/brand.svg'
+export const SITE_LAYOUT = { showHeader: true, showFooter: true }
+export const LEGAL_LINKS = { privacy: '', terms: '' }
+export const LOGIN_DESTINATION = '/workspace'
+export const OPTIONAL_PAGES = { about: true, help: true, news: true, pricing: true }
+export const preferenceKey = (key: string) => PROJECT_ID + '-' + key
+export const CONTENT_LOCALES = ACTIVE_LOCALES.filter(
+  (locale) => SITE_CONTENT_LOCALE_MAP[locale] === locale
+)
+if (!ACTIVE_LOCALES.includes(DEFAULT_LOCALE)) throw new Error('Publish the default locale')
+if (
+  (OPTIONAL_PAGES.news || OPTIONAL_PAGES.pricing || OPTIONAL_PAGES.help) &&
+  !CONTENT_LOCALES.length
+)
+  throw new Error('Publish a content locale')
 export const DEFAULT_SEO = {
   title: SITE_NAME,
   description: SITE_DESCRIPTION,
@@ -237,5 +245,8 @@ export const DEFAULT_SEO = {
 /** JSON-LD Organization：url 运行时 absoluteUrl(siteUrl, '/')；logo 运行时 absoluteUrl(siteUrl, logo 路径) */
 export const SITE_ORG = {
   name: SITE_NAME,
-  logo: '/og-default.png'
+  logo: SITE_LOGO
 } as const
+
+export const ATTRIBUTION_CONSUMER: undefined | ((params: Record<string, string>) => boolean) =
+  undefined

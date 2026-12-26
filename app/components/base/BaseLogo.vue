@@ -21,7 +21,7 @@
 -->
 <template>
   <NuxtLink class="base-logo" :to="localePath('/')">
-    <span class="base-logo__mark">N</span>
+    <img class="base-logo__mark" :src="appConfig.brand.logo" alt="" width="40" height="40" />
     <span>{{ appConfig.brand.name }}</span>
   </NuxtLink>
 </template>

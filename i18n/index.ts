@@ -30,12 +30,13 @@ import {
   DEFAULT_LOCALE,
   SITE_LOCALE_OPTIONS,
   SITE_LOCALE_PREFIX_MAP,
-  SUPPORTED_LOCALES,
+  preferenceKey,
+  ACTIVE_LOCALES,
   type SupportedLocale
 } from '../config/site'
 import { isProductPath } from '../config/routes'
 
-export const STORAGE_KEY_LANGUAGE = 'nuxt-modern-starter-language'
+export const STORAGE_KEY_LANGUAGE = preferenceKey('language')
 export const LANGUAGE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 type LocaleMessages = typeof zhCN
 type AppI18n = I18n<
@@ -74,7 +75,7 @@ type LocaleLanguageModule = (typeof SITE_LOCALE_OPTIONS)[SupportedLocale] & {
   resolve: () => Promise<LocaleMessages>
 }
 
-const localeLanguageModules = SUPPORTED_LOCALES.reduce(
+const localeLanguageModules = ACTIVE_LOCALES.reduce(
   (modules, locale) => {
     modules[locale] = {
       ...SITE_LOCALE_OPTIONS[locale],
@@ -88,10 +89,10 @@ const localeLanguageModules = SUPPORTED_LOCALES.reduce(
 )
 
 export const isSupportedLocale = (locale: string): locale is SupportedLocale =>
-  SUPPORTED_LOCALES.includes(locale as SupportedLocale)
+  ACTIVE_LOCALES.includes(locale as SupportedLocale)
 
 export const localeFromPrefix = (prefix?: string) =>
-  SUPPORTED_LOCALES.find((locale) => SITE_LOCALE_PREFIX_MAP[locale] === prefix)
+  ACTIVE_LOCALES.find((locale) => SITE_LOCALE_PREFIX_MAP[locale] === prefix)
 
 export const resolveStoredLocale = (locale?: string | null) =>
   locale && isSupportedLocale(locale) ? locale : undefined

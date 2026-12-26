@@ -213,10 +213,14 @@ export const buildRouteIndex = ({ pageRoutes }) => {
   const siteContent = readText('config/site.ts') ?? ''
   const routesContent = readText('config/routes.ts') ?? ''
 
-  const publicPaths = [...siteContent.matchAll(/PUBLIC_PAGE_PATHS\s*=\s*\[([\s\S]*?)\]/g)].flatMap(
-    (m) => [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1])
-  )
-
+  // 配置声明和文件缺一不可。可选页面在启用说明中仍需要可验证。
+  const publicPaths = [...routesContent.matchAll(/path:\s*'(\/[^']*)'/g)]
+    .map((m) => m[1])
+    .filter(
+      (p) =>
+        readText('app/pages/[[language]]' + (p === '/' ? '/index' : p) + '.vue') ||
+        readText('app/pages/[[language]]' + p + '/index.vue')
+    )
   for (const p of publicPaths) {
     routes.add(p)
     // 单括号参数（[slug].vue / [page].vue）不由上面的文件名推导覆盖，这里显式登记。

@@ -18,7 +18,6 @@
     - 被引用：server/routes/sitemap.xml.ts、server/routes/robots.txt.ts、tests/unit/seo-server-routes.test.ts
 
   【渲染 / 数据】
-    Nitro 路由 GET /sitemap.xml、GET /robots.txt；新闻 slug API 失败时 fallback 到 FALLBACK_NEWS_SLUGS。
 
   【边界与注意】
     sitemap 不含 /workspace、/docs/**、/sign-in、/sign-up；与 usePageSeo hreflang 公开页集合一致。
@@ -29,10 +28,14 @@ import {
   DEFAULT_LOCALE,
   DEFAULT_SITE_URL,
   SITE_LOCALE_PREFIX_MAP,
-  SUPPORTED_LOCALES
+  ACTIVE_LOCALES,
+  CONTENT_LOCALES,
+  OPTIONAL_PAGES
 } from '../../config/site'
 import {
   NEWS_PAGE_SIZE,
+  isNewsSlug,
+  activeRules,
   localizedPath,
   newsArchivePath,
   newsTotalPages,
@@ -42,13 +45,6 @@ import {
 export type SitemapEntry = {
   loc: string
 }
-
-const FALLBACK_NEWS_SLUGS = [
-  'starter-release',
-  'deployment-guide',
-  'i18n-routing',
-  'auth-module'
-] as const
 
 const xmlEscape = (value: string) =>
   value
@@ -66,7 +62,7 @@ export const normalizeSiteUrl = (siteUrl?: string) => {
 const absoluteUrl = (siteUrl: string, path: string) => `${normalizeSiteUrl(siteUrl)}${path}`
 
 const publicContentDetailPaths = (slugs: readonly string[]) =>
-  SUPPORTED_LOCALES.flatMap((locale) => slugs.map((slug) => localizedPath(`/news/${slug}`, locale)))
+  CONTENT_LOCALES.flatMap((locale) => slugs.map((slug) => localizedPath(`/news/${slug}`, locale)))
 
 /**
  * 新闻归档页路径：/news/page/2 起。
@@ -77,7 +73,7 @@ const publicContentDetailPaths = (slugs: readonly string[]) =>
 const publicNewsArchivePaths = (totalArticles: number, pageSize: number) => {
   const totalPages = newsTotalPages(totalArticles, pageSize)
 
-  return SUPPORTED_LOCALES.flatMap((locale) =>
+  return CONTENT_LOCALES.flatMap((locale) =>
     Array.from({ length: totalPages - 1 }, (_, index) =>
       localizedPath(newsArchivePath(index + 2), locale)
     )
@@ -92,7 +88,6 @@ const publicNewsArchivePaths = (totalArticles: number, pageSize: number) => {
  * 于是任何人反复拉 sitemap 都在消耗全站 SSR 共享的那一份后端配额。
  * slug 集合变化频率以天计，缓存一小时既不影响收录，也让请求量与爬虫频率脱钩。
  *
- * 失败结果不缓存：后端恢复后下一次请求就该拿到真实数据，而不是继续用一小时的兜底列表。
  */
 const NEWS_SLUGS_TTL_MS = 60 * 60 * 1000
 let newsSlugsCache: { slugs: string[]; expiresAt: number } | null = null
@@ -127,6 +122,7 @@ export type NewsIndex = {
  * 只有对着后端总数比一遍才看得出来少收录了。
  */
 export const fetchNewsSlugs = async (apiBase: string, now = Date.now()): Promise<NewsIndex> => {
+  if (!OPTIONAL_PAGES.news) return { slugs: [], total: 0 }
   if (newsSlugsCache && newsSlugsCache.expiresAt > now) {
     return { slugs: [...newsSlugsCache.slugs], total: newsSlugsCache.slugs.length }
   }
@@ -147,7 +143,8 @@ export const fetchNewsSlugs = async (apiBase: string, now = Date.now()): Promise
         }
       })
 
-      slugs.push(...response.data.articles.map((article) => article.slug))
+      if (response.code !== 200) throw new Error('News index unavailable')
+      slugs.push(...response.data.articles.map((article) => article.slug).filter(isNewsSlug))
       total = response.data.pagination.total
 
       if (!response.data.pagination.hasMore || response.data.articles.length === 0) break
@@ -159,7 +156,7 @@ export const fetchNewsSlugs = async (apiBase: string, now = Date.now()): Promise
     return { slugs: [...slugs], total }
   } catch {
     // API 不可用时用静态 fallback，保证 sitemap 仍可生成；不写缓存，后端恢复后立即回到真实数据
-    return { slugs: [...FALLBACK_NEWS_SLUGS], total: FALLBACK_NEWS_SLUGS.length }
+    return { slugs: [], total: 0 }
   }
 }
 
@@ -170,13 +167,13 @@ export const resetNewsSlugsCacheForTests = () => {
 
 export const getSitemapEntries = (
   siteUrl?: string,
-  newsSlugs: readonly string[] = FALLBACK_NEWS_SLUGS,
+  newsSlugs: readonly string[] = [],
   totalArticles = newsSlugs.length
 ): SitemapEntry[] => {
   const paths = [
     ...publicLocalizedPaths(),
-    ...publicContentDetailPaths(newsSlugs),
-    ...publicNewsArchivePaths(totalArticles, NEWS_PAGE_SIZE)
+    ...(OPTIONAL_PAGES.news ? publicContentDetailPaths(newsSlugs.filter(isNewsSlug)) : []),
+    ...(OPTIONAL_PAGES.news ? publicNewsArchivePaths(totalArticles, NEWS_PAGE_SIZE) : [])
   ]
 
   return paths.map((path) => ({
@@ -197,43 +194,27 @@ export const buildSitemapXml = (
 }
 
 export const buildSitemapXmlAsync = async (siteUrl?: string, apiBase?: string) => {
-  const index = apiBase
-    ? await fetchNewsSlugs(apiBase)
-    : { slugs: [...FALLBACK_NEWS_SLUGS], total: FALLBACK_NEWS_SLUGS.length }
+  const index = apiBase ? await fetchNewsSlugs(apiBase) : { slugs: [], total: 0 }
   return buildSitemapXml(siteUrl, index.slugs, index.total)
 }
 
-const localizedAuthDisallowRules = () => {
-  const nonDefaultPrefixes = SUPPORTED_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).map(
-    (locale) => SITE_LOCALE_PREFIX_MAP[locale]
-  )
-
-  return nonDefaultPrefixes.flatMap((prefix) => [
-    `Disallow: /${prefix}/workspace`,
-    `Disallow: /${prefix}/workspace/`,
-    `Disallow: /${prefix}/docs/`,
-    `Disallow: /${prefix}/account`,
-    `Disallow: /${prefix}/sign-in`,
-    `Disallow: /${prefix}/sign-up`
-  ])
-}
-
+// 仅私有页面和认证页禁止抓取，语言前缀变体同样排除。
 export const buildRobotsTxt = (siteUrl?: string) => {
-  const normalizedSiteUrl = normalizeSiteUrl(siteUrl)
-
-  // 产品区、鉴权页 noindex；同时 block 各语言前缀变体以防爬虫收录带前缀 URL
+  const prefixes = ACTIVE_LOCALES.map((l) =>
+    l === DEFAULT_LOCALE ? '' : '/' + SITE_LOCALE_PREFIX_MAP[l]
+  )
+  const excluded = activeRules.filter((r) => !r.indexed)
   return [
     'User-agent: *',
     'Allow: /',
-    'Disallow: /workspace',
-    'Disallow: /workspace/',
-    'Disallow: /docs/',
-    'Disallow: /account',
-    ...localizedAuthDisallowRules(),
-    'Disallow: /sign-in',
-    'Disallow: /sign-up',
+    ...prefixes.flatMap((prefix) =>
+      excluded.flatMap((r) => {
+        const rule = 'Disallow: ' + prefix + r.path
+        return r.children ? [rule, rule + '/'] : [rule]
+      })
+    ),
     '',
-    `Sitemap: ${normalizedSiteUrl}/sitemap.xml`,
+    'Sitemap: ' + normalizeSiteUrl(siteUrl) + '/sitemap.xml',
     ''
   ].join('\n')
 }

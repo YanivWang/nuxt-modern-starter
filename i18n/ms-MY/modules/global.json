@@ -5,7 +5,9 @@
     "about": "Perihal",
     "help": "Bantuan",
     "news": "Berita",
-    "primary": "Navigasi utama"
+    "primary": "Navigasi utama",
+    "terms": "Terma",
+    "privacy": "Privasi"
   },
   "brand": {
     "tagline": "Starter Nuxt moden untuk laman web awam"

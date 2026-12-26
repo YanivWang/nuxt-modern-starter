@@ -25,6 +25,7 @@
     REGISTER_* 是客户端校验的唯一来源，且必须与后端一致 —— 比服务端宽的客户端校验，
     只会把「输入不合法」推迟到一次失败的请求之后才告诉用户。
 */
+import { preferenceKey } from './site'
 export const AUTH_API_ENDPOINTS = {
   register: '/register',
   login: '/login',
@@ -35,9 +36,9 @@ export const AUTH_API_ENDPOINTS = {
 } as const
 
 export const AUTH_COOKIE_KEYS = {
-  accessToken: 'nuxt-modern-starter-access-token',
-  refreshToken: 'nuxt-modern-starter-refresh-token',
-  sessionId: 'nuxt-modern-starter-session-id'
+  accessToken: preferenceKey('access-token'),
+  refreshToken: preferenceKey('refresh-token'),
+  sessionId: preferenceKey('session-id')
 } as const
 
 export const AUTH_REDIRECTS = {

@@ -20,6 +20,7 @@
     仅顶部「创建项目」按钮创建；无空白卡片入口；不直接 import editor feature，避免跨 feature 运行时耦合。
 -->
 <script setup lang="ts">
+import { failureMessageKey } from '~/lib/http/error'
 import { PlusOutlined } from '~/utils/antdIcon'
 import { getWorkspaceDocPath, getWorkspaceNewDocPath } from '~/api/workspace-project'
 import { useWorkspaceProjects } from '../composables/useWorkspaceProjects'
@@ -70,9 +71,8 @@ const handleCreateProject = async () => {
 </script>
 
 <template>
-  <section class="workspace-dashboard">
-    <div class="app-product-page__header workspace-dashboard__header">
-      <h1 class="app-product-page__title">{{ $t('workspace.title') }}</h1>
+  <WorkspacePanel class="workspace-dashboard" :title="$t('workspace.title')">
+    <template #actions>
       <a-button
         type="primary"
         size="large"
@@ -84,7 +84,7 @@ const handleCreateProject = async () => {
         <PlusOutlined aria-hidden="true" />
         {{ $t('workspace.create') }}
       </a-button>
-    </div>
+    </template>
 
     <div v-if="pending" class="workspace-loading">
       <a-spin />
@@ -94,7 +94,7 @@ const handleCreateProject = async () => {
       v-else-if="error"
       type="error"
       show-icon
-      :message="$t('common.loadFailed')"
+      :message="$t(failureMessageKey(error))"
       class="workspace-error"
     >
       <template #action>
@@ -126,7 +126,7 @@ const handleCreateProject = async () => {
         </a-button>
       </div>
     </template>
-  </section>
+  </WorkspacePanel>
 </template>
 
 <style scoped lang="scss">
@@ -140,7 +140,7 @@ const handleCreateProject = async () => {
   justify-content: center;
 }
 
-.workspace-dashboard__header {
+:deep(.workspace-dashboard__header) {
   margin-bottom: 0;
 }
 

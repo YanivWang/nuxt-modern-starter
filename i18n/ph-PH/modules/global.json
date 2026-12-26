@@ -5,7 +5,9 @@
     "about": "Tungkol sa amin",
     "help": "Tulong",
     "news": "Balita",
-    "primary": "Pangunahing navigation"
+    "primary": "Pangunahing navigation",
+    "terms": "Mga tuntunin",
+    "privacy": "Privacy"
   },
   "brand": {
     "tagline": "Modernong Nuxt starter para sa pampublikong website"

@@ -25,15 +25,9 @@
     /sign-in、/sign-up 不在 PUBLIC_PAGE_PATHS，但仍走 locale 解析（默认 zh-CN 或 /en 前缀）。
     不支持的语言前缀（如 /xx/*）返回 404（error.unsupportedLanguage）。
 */
-import { DEFAULT_LOCALE, SITE_LOCALE_PREFIX_MAP, type SupportedLocale } from '../../config/site'
-import {
-  hasTrailingSlash,
-  localizedProductPathToCanonical,
-  withoutTrailingSlash
-} from '../../config/routes'
+import type { SupportedLocale } from '../../config/site'
+import { canonicalRequestPath } from '../../config/routes'
 import { localeFromPrefix, resolvePreferredLocale } from '../../i18n'
-
-const DEFAULT_PREFIX = SITE_LOCALE_PREFIX_MAP[DEFAULT_LOCALE]
 
 /** 形如 en、kr、zh-hk 的路径段但不在 SUPPORTED_LOCALES 时用于判定 unsupportedLanguage 404 */
 const isLocaleLikePrefix = (segment?: string) =>
@@ -63,42 +57,9 @@ export const resolveLocaleRouteDecision = (
   path: string,
   persistedLocale?: string | null
 ): LocaleRouteDecision => {
-  // 尾斜杠统一 301 去除（根路径 / 除外）
-  if (hasTrailingSlash(path)) {
-    return {
-      type: 'redirect',
-      path: withoutTrailingSlash(path),
-      redirectCode: 301
-    }
-  }
-
-  const segments = path.split('/').filter(Boolean)
-  const [firstSegment] = segments
-  const productCanonicalPath = localizedProductPathToCanonical(path)
-
-  // 默认语言（zh-CN）URL 不带前缀；/zh/* 301 到无前缀 canonical
-  if (firstSegment === DEFAULT_PREFIX) {
-    const segmentsWithoutDefaultPrefix = segments.slice(1)
-    const pathWithoutDefaultPrefix = segmentsWithoutDefaultPrefix.length
-      ? `/${segmentsWithoutDefaultPrefix.join('/')}`
-      : '/'
-
-    return {
-      type: 'redirect',
-      path: pathWithoutDefaultPrefix,
-      redirectCode: 301
-    }
-  }
-
-  // 产品区 URL 语言中性：/en/workspace → /workspace（与 server/middleware/canonical-path.ts 同规则）
-  if (productCanonicalPath) {
-    return {
-      type: 'redirect',
-      path: productCanonicalPath,
-      redirectCode: 301
-    }
-  }
-
+  const target = canonicalRequestPath(path)
+  if (target) return { type: 'redirect', path: target, redirectCode: 301 }
+  const firstSegment = path.split('/').filter(Boolean)[0]
   const locale = firstSegment ? localeFromPrefix(firstSegment) : undefined
 
   // 形如 /xx/pricing 的两字母前缀但不在 SUPPORTED_LOCALES → 404
@@ -120,8 +81,11 @@ export const resolveLocaleRouteDecision = (
 }
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  const preferred = useLanguagePreference().read()
-  const persistedLocale = preferred
+  // SSR 已经选好 404 错误页。水合时重复抛错会把正常的缺页变成初始化错误。
+  if (import.meta.client && useNuxtApp().isHydrating && useError().value?.statusCode === 404) return
+  if (to.params.language && !localeFromPrefix(String(to.params.language)))
+    throw createError({ statusCode: 404, statusMessage: 'error.unsupportedLanguage' })
+  const persistedLocale = useLanguagePreference().read()
   const decision = resolveLocaleRouteDecision(to.path, persistedLocale)
 
   if (decision.type === 'redirect') {

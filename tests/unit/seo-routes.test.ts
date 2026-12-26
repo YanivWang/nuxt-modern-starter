@@ -22,8 +22,9 @@
     h3 router 的 '/x/**' 不匹配 '/x'，漏掉裸路径会让列表页静默失去缓存。
 */
 import { describe, expect, it } from 'vitest'
-import { PUBLIC_PAGE_PATHS, SUPPORTED_LOCALES } from '../../config/site'
 import {
+  PUBLIC_PAGE_PATHS,
+  localesFor,
   PRERENDER_BASE_PATHS,
   PRERENDER_LOCALES,
   SWR_BASE_PATHS,
@@ -32,6 +33,7 @@ import {
   publicLocalizedPaths,
   swrRouteRules
 } from '../../config/routes'
+import { SUPPORTED_LOCALES } from '../../config/site'
 
 describe('public SEO routes', () => {
   it('generates localized public paths from the public page list', () => {
@@ -47,7 +49,7 @@ describe('public SEO routes', () => {
     expect(paths).toContain('/en/about')
     expect(paths).toContain('/en/help')
     expect(paths).toContain('/en/news')
-    expect(paths).toHaveLength(PUBLIC_PAGE_PATHS.length * SUPPORTED_LOCALES.length)
+    expect(paths).toHaveLength(PUBLIC_PAGE_PATHS.reduce((n, p) => n + localesFor(p).length, 0))
   })
 
   it('prerenders the marketing pages of the primary markets only', () => {

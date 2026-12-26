@@ -27,7 +27,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import AppHeader from '../../app/components/layout/AppHeader.vue'
 import { useAuthStore } from '../../app/stores/auth'
 import { useAuthSession } from '../../app/utils/auth-session'
-import { NAV_ITEMS } from '../../config/site'
+import { NAV_ITEMS } from '../../config/routes'
 
 const signIn = () => {
   useAuthSession().write({ accessToken: 'access', refreshToken: 'refresh' })
@@ -81,6 +81,6 @@ describe('AppHeader', () => {
 
     // 产品 URL 语言中性：/workspace 不加 /en 前缀；公开导航则加
     expect(wrapper.find('.app-header__workspace').attributes('href')).toBe('/workspace')
-    expect(wrapper.findAll('.app-nav a')[1]?.attributes('href')).toBe('/en/pricing')
+    expect(wrapper.findAll('.app-nav a')[0]?.attributes('href')).toBe('/en')
   })
 })

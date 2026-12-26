@@ -19,18 +19,17 @@
   【边界与注意】
     brand.tagline 与 i18n brand.tagline 独立；Logo 用 appConfig.brand.name。
 */
+import { SITE_NAME, SITE_LOGO, SITE_LAYOUT } from '../config/site'
 import { DEFAULT_THEME_MODE } from '../config/theme'
 
 // brand.name 供 BaseLogo；tagline 走 i18n，不读 appConfig
 export default defineAppConfig({
   brand: {
-    name: 'Nuxt Modern Starter',
+    name: SITE_NAME,
+    logo: SITE_LOGO,
     tagline: 'Modern Nuxt starter for public websites'
   },
-  layout: {
-    showHeader: true,
-    showFooter: true
-  },
+  layout: SITE_LAYOUT,
   theme: {
     defaultMode: DEFAULT_THEME_MODE
   }

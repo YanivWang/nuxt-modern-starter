@@ -601,8 +601,8 @@ describe('backend API contract', () => {
     const stub = readRepoFile('tests/e2e/stub-api/server.mjs')
     const stubPaths = [...stub.matchAll(/p === '(\/[^']*)'/g)]
       .map((match) => match[1]!)
-      // __reset 是桩自己的测试夹具，真实后端没有
-      .filter((path) => path !== '/__reset')
+      // __reset 与 __ready 是桩自己的测试夹具，真实后端没有
+      .filter((path) => path !== '/__reset' && path !== '/__ready')
 
     const consumedPaths = new Set(CONSUMED_ENDPOINTS.map((endpoint) => endpoint.split(' ')[1]))
     const unexpected = stubPaths.filter((path) => !consumedPaths.has(path))

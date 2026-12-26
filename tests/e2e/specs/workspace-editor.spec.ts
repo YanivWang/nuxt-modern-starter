@@ -15,11 +15,59 @@
     不依赖它的内部 DOM 结构，否则升级编辑器版本就会误报。
 */
 import { expect, test } from '../fixtures'
-import { resetStub, signInToWorkspace as signIn } from '../support'
+import { APP_ORIGIN, waitForHydration, resetStub, signInToWorkspace as signIn } from '../support'
+
+const ok = (data: unknown) => ({ json: { code: 200, message: 'ok', data } })
+const rotated = {
+  accessToken: 'rotated-access',
+  refreshToken: 'rotated-refresh',
+  accessTokenExpiresIn: 900,
+  refreshTokenExpiresIn: 2592000
+}
 
 test.describe('workspace and editor', () => {
   test.beforeEach(async ({ request }) => {
     await resetStub(request)
+  })
+
+  test('changing user in a second tab discards the old account and does not save a dirty draft as the new user', async ({
+    context,
+    page
+  }) => {
+    await signIn(page)
+    await expect(page).toHaveURL(/\/workspace$/)
+    await page.goto('/docs/new')
+    const edit = page.locator('[contenteditable="true"]').first()
+    await expect(edit).toBeVisible()
+    const writes: string[] = []
+    page.on('request', (request) => {
+      if (request.method() === 'POST' && request.url().endsWith('/projects'))
+        writes.push(request.url())
+    })
+    const second = await context.newPage()
+    await second.goto('/sign-in?redirect=/account')
+    await waitForHydration(second)
+    await second.locator('input[autocomplete="username"]').fill('bob')
+    await second.locator('input[autocomplete="current-password"]').fill('new-password')
+    await second.route('**/api/v1/login', (route) => route.fulfill(ok(rotated)))
+    await context.route('**/api/v1/me', (route) =>
+      route.fulfill(ok({ user: { id: 2, username: 'bob', nickname: 'Bob', avatar: null } }))
+    )
+    await context.route('**/api/v1/me/profile', (route) => route.fulfill(ok({ profile: null })))
+    await edit.click()
+    await edit.pressSequentially('private draft')
+    await second.locator('form button[type="submit"]').click()
+    await expect(second.locator('.account-settings')).toContainText('bob')
+    await expect(page).toHaveURL(APP_ORIGIN + '/')
+    await expect(page.locator('.app-header__workspace')).toBeVisible()
+    expect(writes).toEqual([])
+    await page.goto('/account')
+    await expect(page.locator('.account-settings')).toContainText('bob')
+    await expect(page.locator('.account-settings')).not.toContainText('Acme')
+    await second.locator('.account-settings__logout').click()
+    await expect(second).toHaveURL(APP_ORIGIN + '/')
+    await expect(page).toHaveURL(APP_ORIGIN + '/')
+    await expect(page.locator('.app-header__sign-in')).toBeVisible()
   })
 
   test('lists projects and opens one in the editor', async ({ page }) => {

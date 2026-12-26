@@ -5,7 +5,9 @@
     "about": "소개",
     "help": "도움말",
     "news": "뉴스",
-    "primary": "주요 내비게이션"
+    "primary": "주요 내비게이션",
+    "terms": "이용약관",
+    "privacy": "개인정보 보호"
   },
   "brand": {
     "tagline": "공개 웹사이트를 위한 모던 Nuxt 스타터"

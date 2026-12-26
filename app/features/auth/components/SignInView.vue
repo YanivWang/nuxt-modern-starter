@@ -1,6 +1,7 @@
 <!-- 【文件职责】SignInView 表单校验、会话提交与安全回跳。 -->
 <script setup lang="ts">
 import { useLoginRedirect } from '../composables/useLoginRedirect'
+import { LOGIN_DESTINATION } from '~~/config/site'
 import { message } from 'ant-design-vue'
 import { useI18n } from 'vue-i18n'
 import { getApiErrorMessage } from '~/lib/http/error'
@@ -35,7 +36,7 @@ const handleSubmit = async () => {
     if (disposed || !session.isCurrent(signal)) return
     message.success(t('auth.login.success'))
     // 登录已经成功了：跳转失败不该被 catch 成「登录失败」提示，那是误导
-    await pushSafely(router, resolveTarget() ?? '/workspace')
+    await pushSafely(router, resolveTarget() ?? LOGIN_DESTINATION)
   } catch (error) {
     if (disposed || (error instanceof DOMException && error.name === 'AbortError')) return
     message.error(getApiErrorMessage(error, t('auth.errors.loginFailed')))

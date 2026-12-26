@@ -5,7 +5,9 @@
     "about": "Tentang",
     "help": "Bantuan",
     "news": "Berita",
-    "primary": "Navigasi utama"
+    "primary": "Navigasi utama",
+    "terms": "Ketentuan",
+    "privacy": "Privasi"
   },
   "brand": {
     "tagline": "Starter Nuxt modern untuk situs publik"

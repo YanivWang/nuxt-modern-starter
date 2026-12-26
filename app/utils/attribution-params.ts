@@ -25,7 +25,10 @@
     但它们既不在 OpenAPI 的 /register 请求体里、后端也不消费，是一条从未接通的暗管。
     要做服务端归因，应当新建带契约与存储的独立功能，不要再从这里往请求里塞字段。
 */
-export const ATTRIBUTION_STORAGE_KEY = 'attribution_params'
+import { PROJECT_ID } from '../../config/site'
+export const ATTRIBUTION_STORAGE_KEY =
+  PROJECT_ID === 'nuxt-modern-starter' ? 'attribution_params' : PROJECT_ID + '-attribution'
+export const ATTRIBUTION_TTL = 7 * 24 * 60 * 60 * 1000
 
 /** 精确匹配或正则；任意命中即视为渠道参数 */
 export const ATTRIBUTION_KEY_PATTERNS: Array<string | RegExp> = [
@@ -57,7 +60,7 @@ const normalizeQueryValue = (value: unknown): string | null => {
 }
 
 const readStoredParams = (): Record<string, string> => {
-  if (import.meta.server || typeof localStorage === 'undefined') {
+  if (import.meta.server) {
     return {}
   }
 
@@ -67,7 +70,12 @@ const readStoredParams = (): Record<string, string> => {
       return {}
     }
 
-    const parsed = JSON.parse(raw) as unknown
+    const stored = JSON.parse(raw)
+    if (!Number.isFinite(stored?.expiresAt) || stored.expiresAt <= Date.now()) {
+      localStorage.removeItem(ATTRIBUTION_STORAGE_KEY)
+      return {}
+    }
+    const parsed = stored.params as unknown
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return {}
     }
@@ -83,16 +91,23 @@ const readStoredParams = (): Record<string, string> => {
 }
 
 const writeStoredParams = (params: Record<string, string>) => {
-  if (import.meta.server || typeof localStorage === 'undefined') {
+  if (import.meta.server) {
     return
   }
 
-  if (Object.keys(params).length === 0) {
-    localStorage.removeItem(ATTRIBUTION_STORAGE_KEY)
+  try {
+    if (Object.keys(params).length === 0) {
+      localStorage.removeItem(ATTRIBUTION_STORAGE_KEY)
+      return
+    }
+
+    localStorage.setItem(
+      ATTRIBUTION_STORAGE_KEY,
+      JSON.stringify({ params, expiresAt: Date.now() + ATTRIBUTION_TTL })
+    )
+  } catch {
     return
   }
-
-  localStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(params))
 }
 
 /** 从 query 提取渠道 key；按 key last-touch：本次 query 中的 key 覆盖 storage 同 key；无渠道 key 时不写 storage */
@@ -120,10 +135,4 @@ export const saveAttributionParams = (query: Record<string, unknown>): void => {
 
 export const getAttributionParams = (): Record<string, string> => readStoredParams()
 
-export const clearAttributionParams = (): void => {
-  if (import.meta.server || typeof localStorage === 'undefined') {
-    return
-  }
-
-  localStorage.removeItem(ATTRIBUTION_STORAGE_KEY)
-}
+export const clearAttributionParams = () => writeStoredParams({})

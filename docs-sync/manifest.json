@@ -1,6 +1,6 @@
 {
   "findCommand": "find app server config docker scripts nuxt.config.ts vitest.config.ts playwright.config.ts -type f \\( -name \"*.ts\" -o -name \"*.vue\" -o -name \"*.js\" -o -name \"*.mjs\" -o -name \"*.scss\" -o -name \"*.yaml\" -o -name \"*.conf\" \\) 2>/dev/null | sort",
-  "sourceFileCount": 162,
+  "sourceFileCount": 178,
   "docFileCount": 34,
   "sourceFiles": [
     {
@@ -151,13 +151,6 @@
       "hasHeaderComment": true
     },
     {
-      "path": "app/components/base/NewsArticleList.vue",
-      "type": "vue",
-      "module": "components",
-      "batch": 4,
-      "hasHeaderComment": true
-    },
-    {
       "path": "app/components/base/PageContainer.vue",
       "type": "vue",
       "module": "components",
@@ -221,6 +214,13 @@
       "hasHeaderComment": true
     },
     {
+      "path": "app/components/layout/WorkspacePanel.vue",
+      "type": "vue",
+      "module": "components",
+      "batch": 4,
+      "hasHeaderComment": true
+    },
+    {
       "path": "app/composables/useAuth.ts",
       "type": "ts",
       "module": "composables",
@@ -274,6 +274,20 @@
       "type": "vue",
       "module": "app-root",
       "batch": 4,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/about/components/AboutView.vue",
+      "type": "vue",
+      "module": "feature-about",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/about/index.ts",
+      "type": "ts",
+      "module": "feature-about",
+      "batch": 6,
       "hasHeaderComment": true
     },
     {
@@ -342,6 +356,13 @@
     {
       "path": "app/features/editor/api.ts",
       "type": "ts",
+      "module": "feature-editor",
+      "batch": 5,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/editor/components/EditorView.vue",
+      "type": "vue",
       "module": "feature-editor",
       "batch": 5,
       "hasHeaderComment": true
@@ -491,6 +512,97 @@
       "type": "ts",
       "module": "feature-editor",
       "batch": 5,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/help/components/HelpView.vue",
+      "type": "vue",
+      "module": "feature-help",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/help/index.ts",
+      "type": "ts",
+      "module": "feature-help",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/home/components/HomeView.vue",
+      "type": "vue",
+      "module": "feature-home",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/home/index.ts",
+      "type": "ts",
+      "module": "feature-home",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/news/components/NewsArchiveView.vue",
+      "type": "vue",
+      "module": "feature-news",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/news/components/NewsArticleList.vue",
+      "type": "vue",
+      "module": "feature-news",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/news/components/NewsDetailView.vue",
+      "type": "vue",
+      "module": "feature-news",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/news/components/NewsView.vue",
+      "type": "vue",
+      "module": "feature-news",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/news/index.ts",
+      "type": "ts",
+      "module": "feature-news",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/not-found/components/NotFoundView.vue",
+      "type": "vue",
+      "module": "feature-not-found",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/not-found/index.ts",
+      "type": "ts",
+      "module": "feature-not-found",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/pricing/components/PricingView.vue",
+      "type": "vue",
+      "module": "feature-pricing",
+      "batch": 6,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "app/features/pricing/index.ts",
+      "type": "ts",
+      "module": "feature-pricing",
+      "batch": 6,
       "hasHeaderComment": true
     },
     {

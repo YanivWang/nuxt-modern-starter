@@ -48,15 +48,15 @@
       "claim": "/pricing 走默认 SSR，不在 prerender 或 SWR 列表中",
       "symbols": ["PUBLIC_PAGE_PATHS", "prerenderRoutes", "swrRouteRules"],
       "sourceFiles": ["config/site.ts", "config/routes.ts", "nuxt.config.ts"],
-      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:10 (prerenderRoutes); config/routes.ts:10 (swrRouteRules)"
+      "evidenceHint": "config/routes.ts:1 (PUBLIC_PAGE_PATHS); config/routes.ts:10 (prerenderRoutes); config/routes.ts:10 (swrRouteRules)"
     },
     {
       "id": "routing-007",
       "docFile": "docs-site/architecture/routing.md",
       "claim": "PUBLIC_PAGE_PATHS 不含 /sign-in、/sign-up",
       "symbols": ["PUBLIC_PAGE_PATHS"],
-      "sourceFiles": ["config/site.ts"],
-      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS)"
+      "sourceFiles": ["config/site.ts", "config/routes.ts"],
+      "evidenceHint": "config/routes.ts:1 (PUBLIC_PAGE_PATHS)"
     },
     {
       "id": "routing-008",
@@ -270,7 +270,7 @@
       "claim": "sitemap 含公开页，排除 sign-in/sign-up 与产品路由",
       "symbols": ["PUBLIC_PAGE_PATHS", "isProductPath"],
       "sourceFiles": ["config/site.ts", "config/routes.ts", "server/routes/sitemap.xml.ts"],
-      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)"
+      "evidenceHint": "config/routes.ts:1 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)"
     },
     {
       "id": "config-002",
@@ -362,7 +362,7 @@
       "claim": "公开页在 app/pages/[[language]]，产品页在 workspace/docs/account.vue",
       "symbols": ["PUBLIC_PAGE_PATHS", "isProductPath"],
       "sourceFiles": ["config/site.ts", "config/routes.ts"],
-      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)"
+      "evidenceHint": "config/routes.ts:1 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)"
     },
     {
       "id": "directory-002",
@@ -407,7 +407,7 @@
     {
       "id": "guide-ov-001",
       "docFile": "docs-site/guide/overview.md",
-      "claim": "Vitest 55 个测试文件、365 个用例",
+      "claim": "Vitest 56 个测试文件、370 个用例",
       "symbols": ["include"],
       "sourceFiles": ["vitest.config.ts"],
       "evidenceHint": "vitest.config.ts:4 (include)"
@@ -425,8 +425,8 @@
       "docFile": "docs-site/development/add-page.md",
       "claim": "新公开页须加入 PUBLIC_PAGE_PATHS",
       "symbols": ["PUBLIC_PAGE_PATHS"],
-      "sourceFiles": ["config/site.ts"],
-      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS)"
+      "sourceFiles": ["config/site.ts", "config/routes.ts"],
+      "evidenceHint": "config/routes.ts:1 (PUBLIC_PAGE_PATHS)"
     },
     {
       "id": "addpage-002",

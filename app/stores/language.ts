@@ -24,7 +24,7 @@ import {
   DEFAULT_LOCALE,
   SITE_LOCALE_OPTIONS,
   SITE_LOCALE_PREFIX_MAP,
-  SUPPORTED_LOCALES,
+  ACTIVE_LOCALES,
   type SupportedLocale
 } from '../../config/site'
 import { useLanguagePreference } from '../utils/language-preference'
@@ -33,7 +33,7 @@ export const useLanguageStore = defineStore('language', () => {
   const preference = useLanguagePreference()
   const currentLanguage = ref<SupportedLocale>(preference.read() || DEFAULT_LOCALE)
   const currentLanguageId = computed(() => SITE_LOCALE_OPTIONS[currentLanguage.value].id)
-  const languages = SUPPORTED_LOCALES.map((locale) => ({
+  const languages = ACTIVE_LOCALES.map((locale) => ({
     locale,
     ...SITE_LOCALE_OPTIONS[locale],
     pathPrefix: SITE_LOCALE_PREFIX_MAP[locale]

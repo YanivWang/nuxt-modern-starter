@@ -24,7 +24,7 @@
     测试环境追加 @nuxt/test-utils/module；修改 routeRules 须同步 config/routes 与单测。
 */
 import { defineNuxtConfig } from 'nuxt/config'
-import { csrRouteRules, prerenderRoutes, swrRouteRules } from './config/routes'
+import { enabledPageFile, csrRouteRules, prerenderRoutes, swrRouteRules } from './config/routes'
 import { resolveCacheStorage } from './config/cache'
 
 const isTest = process.env.NODE_ENV === 'test' || process.env.VITEST
@@ -64,6 +64,19 @@ const resolveVendorChunk = (id: string) => {
 }
 
 export default defineNuxtConfig({
+  hooks: {
+    'pages:extend'(pages) {
+      // 同时过滤嵌套文件路由，防止关闭列表后详情仍可直达。
+      function filter(routes: typeof pages) {
+        for (let i = routes.length - 1; i >= 0; i--) {
+          const page = routes[i]!
+          if (page.file && !enabledPageFile(page.file)) routes.splice(i, 1)
+          else if (page.children) filter(page.children)
+        }
+      }
+      filter(pages)
+    }
+  },
   compatibilityDate: '2026-07-04',
   devtools: { enabled: true },
   modules: [

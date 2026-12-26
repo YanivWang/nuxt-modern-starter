@@ -23,6 +23,7 @@ import {
   ApiError,
   createApiError,
   assertApiSuccess,
+  failureMessageKey,
   getApiErrorMessage,
   isUnauthorizedError,
   normalizeApiError,
@@ -212,4 +213,20 @@ describe('resolveUpstreamPageStatus', () => {
     expect(resolveUpstreamPageStatus(null)).toBe(503)
     expect(resolveUpstreamPageStatus(undefined)).toBe(503)
   })
+})
+
+it('maps normalized and wrapped failures to translated recovery messages', () => {
+  for (const [status, key] of [
+    [403, 'error.forbidden'],
+    [404, 'error.title'],
+    [429, 'common.rateLimit'],
+    [408, 'common.timeout'],
+    [504, 'common.timeout'],
+    [503, 'common.loadFailed']
+  ] as const) {
+    expect(failureMessageKey({ cause: { statusCode: status } })).toBe(key)
+  }
+  expect(failureMessageKey(normalizeApiError(new DOMException('slow', 'TimeoutError')))).toBe(
+    'common.timeout'
+  )
 })

@@ -21,6 +21,7 @@
     账户入口不在侧栏，在 UserAccountMenu；/account 走 account-shell。
     新增 workspace 子路由时在此追加 path，勿创建 /en/workspace 链接。
 */
+import { OPTIONAL_PAGES } from '~~/config/site'
 export type ProductNavItem = {
   path: string
   labelKey: string
@@ -32,7 +33,9 @@ export const productNavItems: ProductNavItem[] = [
   { path: '/workspace/templates', labelKey: 'productNav.themeTemplates', icon: 'LayoutOutlined' }
 ]
 
-export const productFooterNavItems: ProductNavItem[] = [
-  // 定价为公开 SEO 页；localePath 会加 /en 前缀，产品 path 本身保持语言中性
-  { path: '/pricing', labelKey: 'productNav.pricing', icon: 'TagOutlined' }
-]
+export const productFooterNavItems: ProductNavItem[] = OPTIONAL_PAGES.pricing
+  ? [
+      // 定价为公开 SEO 页；localePath 会加 /en 前缀，产品 path 本身保持语言中性
+      { path: '/pricing', labelKey: 'productNav.pricing', icon: 'TagOutlined' }
+    ]
+  : []

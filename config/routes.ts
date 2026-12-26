@@ -1,7 +1,7 @@
 /*
   【文件职责】
     路由分区与渲染策略单一来源：产品路径判定、多语言路径展开、prerender / SWR / CSR 规则列表。
-    publicLocalizedPaths 从 PUBLIC_PAGE_PATHS 展开全部 SUPPORTED_LOCALES 变体，供 sitemap 与 hreflang 使用。
+    publicLocalizedPaths 从 PUBLIC_PAGE_PATHS 展开全部 ACTIVE_LOCALES 变体，供 sitemap 与 hreflang 使用。
 
   【架构位置】
     config 层 — 被 nuxt.config.ts routeRules、locale middleware、useLocalePath、server SEO 工具消费。
@@ -30,33 +30,110 @@
 */
 import {
   DEFAULT_LOCALE,
-  PUBLIC_PAGE_PATHS,
+  OPTIONAL_PAGES,
+  CONTENT_LOCALES,
+  SITE_CONTENT_LOCALE_MAP,
   SITE_LOCALE_PREFIX_MAP,
-  SUPPORTED_LOCALES,
+  ACTIVE_LOCALES,
   type SupportedLocale
 } from './site'
 
-export type PublicPagePath = (typeof PUBLIC_PAGE_PATHS)[number]
-
-/** 用于 nuxt.config routeRules（CSR）与测试断言 */
-export const productRoutePatterns = ['/workspace/**', '/docs/**', '/account'] as const
-
-export const csrRouteRules = [...productRoutePatterns]
-
-export const isProductPath = (path: string): boolean => {
-  const p = path.startsWith('/') ? path : `/${path}`
-
-  if (p === '/account') return true
-  if (p === '/workspace' || p.startsWith('/workspace/')) return true
-  if (p === '/docs' || p.startsWith('/docs/')) return true
-
-  return false
+export type PageOptions = typeof OPTIONAL_PAGES
+type Rule = {
+  path: string
+  module: 'core' | 'auth' | 'product' | keyof PageOptions
+  render: 'prerender' | 'ssr' | 'swr' | 'csr'
+  children?: boolean
+  authenticated: boolean
+  language: 'ui' | 'content' | 'neutral'
+  indexed: boolean
+}
+const product = (path: string, children = false): Rule => ({
+  path,
+  module: 'product',
+  children,
+  authenticated: true,
+  language: 'neutral',
+  render: 'csr',
+  indexed: false
+})
+const published = {
+  authenticated: false,
+  language: 'ui',
+  render: 'prerender',
+  indexed: true
+} as const
+const auth = {
+  authenticated: false,
+  language: 'ui',
+  render: 'ssr',
+  indexed: false,
+  module: 'auth'
+} as const
+export const pageRules: readonly Rule[] = [
+  { path: '/', module: 'core', ...published },
+  { path: '/pricing', module: 'pricing', ...published, language: 'content', render: 'ssr' },
+  { path: '/about', module: 'about', ...published },
+  { path: '/help', module: 'help', ...published, language: 'content' },
+  {
+    path: '/news',
+    module: 'news',
+    ...published,
+    children: true,
+    language: 'content',
+    render: 'swr'
+  },
+  { path: '/sign-in', ...auth },
+  { path: '/sign-up', ...auth },
+  product('/workspace', true),
+  product('/docs', true),
+  product('/account')
+]
+export function enabledRules(options: PageOptions = OPTIONAL_PAGES) {
+  return pageRules.filter(
+    ({ module }) =>
+      module === 'core' || module === 'auth' || module === 'product' || options[module]
+  )
+}
+export const activeRules = enabledRules()
+export function resolveRule(path: string, rules: readonly Rule[] = activeRules) {
+  const p = path.startsWith('/') ? path : '/' + path
+  return rules.find((r) => p === r.path || (r.children && p.startsWith(r.path + '/')))
+}
+export const productRoutePatterns = activeRules
+  .filter((r) => r.authenticated)
+  .map((r) => r.path + (r.children ? '/**' : ''))
+export const csrRouteRules = activeRules
+  .filter((r) => r.render === 'csr')
+  .map((r) => r.path + (r.children ? '/**' : ''))
+export const isProductPath = (path: string) => resolveRule(path)?.language === 'neutral'
+export const PUBLIC_PAGE_PATHS = activeRules.filter((r) => r.indexed).map((r) => r.path)
+export type PublicPagePath = string
+export const navigationFor = (options: PageOptions) =>
+  enabledRules(options)
+    .filter((r) => r.indexed)
+    .map((r) => ({ path: r.path, labelKey: r.path === '/' ? 'nav.home' : 'nav.' + r.module }))
+export const NAV_ITEMS = navigationFor(OPTIONAL_PAGES)
+export const localesFor = (path: string) =>
+  resolveRule(path, pageRules)?.language === 'content' ? CONTENT_LOCALES : ACTIVE_LOCALES
+export const seoLocale = (path: string, locale: SupportedLocale) => {
+  const locales = localesFor(path)
+  return locales.includes(locale)
+    ? locale
+    : (locales.find((l) => l === SITE_CONTENT_LOCALE_MAP[locale]) ?? locales[0] ?? DEFAULT_LOCALE)
+}
+export const isNewsSlug = (slug: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+export const enabledPageFile = (file: string) => {
+  const match = file
+    .replaceAll('\\', '/')
+    .match(/\/pages\/\[\[language\]\]\/(about|help|pricing|news)(?:\.vue|\/)/)
+  return !match || !!resolveRule('/' + match[1])
 }
 
 export const localizedProductPathToCanonical = (path: string): string | null => {
   const segments = path.split('/').filter(Boolean)
   const [firstSegment, ...rest] = segments
-  const localePrefixes = Object.values(SITE_LOCALE_PREFIX_MAP)
+  const localePrefixes = ACTIVE_LOCALES.map((l) => SITE_LOCALE_PREFIX_MAP[l])
 
   if (!firstSegment || !localePrefixes.includes(firstSegment)) {
     return null
@@ -109,9 +186,10 @@ export const newsTotalPages = (totalArticles: number, pageSize: number = NEWS_PA
  * 只折 page/1：page/2 以上是各自独立的页面，自指 canonical。
  */
 const newsArchiveFirstPageToCanonical = (path: string): string | null => {
+  if (!OPTIONAL_PAGES.news) return null
   if (path === newsArchivePath(1)) return '/news'
 
-  const localePrefixes = Object.values(SITE_LOCALE_PREFIX_MAP)
+  const localePrefixes = ACTIVE_LOCALES.map((l) => SITE_LOCALE_PREFIX_MAP[l])
   const [firstSegment, ...rest] = path.split('/').filter(Boolean)
 
   if (!firstSegment || !localePrefixes.includes(firstSegment)) return null
@@ -166,20 +244,28 @@ export const localizedPath = (path: string, locale: SupportedLocale) => {
   return `/${SITE_LOCALE_PREFIX_MAP[locale]}${normalizedPath}`
 }
 
-export const publicLocalizedPaths = (locales: readonly SupportedLocale[] = SUPPORTED_LOCALES) =>
-  locales.flatMap((locale) => PUBLIC_PAGE_PATHS.map((path) => localizedPath(path, locale)))
+export const publicLocalizedPaths = (locales: readonly SupportedLocale[] = ACTIVE_LOCALES) =>
+  locales.flatMap((locale) =>
+    PUBLIC_PAGE_PATHS.filter((path) => localesFor(path).includes(locale)).map((path) =>
+      localizedPath(path, locale)
+    )
+  )
 
 /** 构建时生成静态 HTML 的营销页；其余语言公开页走默认 SSR */
-export const PRERENDER_BASE_PATHS = ['/', '/about', '/help'] as const
+export const PRERENDER_BASE_PATHS = activeRules
+  .filter((r) => r.render === 'prerender')
+  .map((r) => r.path)
 /** 只为主要市场预渲染，避免 15 个语言 × N 页把构建时间放大 */
-export const PRERENDER_LOCALES = ['zh-CN', 'en-US'] as const satisfies readonly SupportedLocale[]
+export const PRERENDER_LOCALES = ACTIVE_LOCALES.filter((l) => l === DEFAULT_LOCALE || l === 'en-US')
 
 export const prerenderRoutes = PRERENDER_LOCALES.flatMap((locale) =>
-  PRERENDER_BASE_PATHS.map((path) => localizedPath(path, locale))
+  PRERENDER_BASE_PATHS.filter((path) => localesFor(path).includes(locale)).map((path) =>
+    localizedPath(path, locale)
+  )
 )
 
 /** 走 SWR 的公开内容区根路径；新闻等内容走 API、更新频率低，适合缓存 SSR 结果 */
-export const SWR_BASE_PATHS = ['/news'] as const
+export const SWR_BASE_PATHS = activeRules.filter((r) => r.render === 'swr').map((r) => r.path)
 
 /**
  * 每条 SWR 根路径展开为「路径本身 + 子树」两条规则。
@@ -191,7 +277,7 @@ export const SWR_BASE_PATHS = ['/news'] as const
  * 所以 csrRouteRules 的 '/workspace/**' 对 '/workspace' 仍然生效。
  * 见 tests/unit/seo-routes.test.ts 的 SWR 规则断言。
  */
-export const swrRouteRules = SUPPORTED_LOCALES.flatMap((locale) =>
+export const swrRouteRules = ACTIVE_LOCALES.flatMap((locale) =>
   SWR_BASE_PATHS.flatMap((path) => {
     const localized = localizedPath(path, locale)
     return [localized, `${localized}/**`]

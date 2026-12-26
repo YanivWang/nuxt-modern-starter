@@ -19,13 +19,16 @@
   【边界与注意】
     产品区使用 product / account / editor layout，不用 default。
 -->
+<script setup lang="ts">
+const { layout } = useAppConfig()
+</script>
 <template>
   <!-- 公开 SEO 区默认壳：AppHeader + main + AppFooter -->
   <div class="app-shell">
-    <AppHeader />
+    <AppHeader v-if="layout.showHeader" />
     <main class="app-main">
       <slot />
     </main>
-    <AppFooter />
+    <AppFooter v-if="layout.showFooter" />
   </div>
 </template>

@@ -5,7 +5,9 @@
     "about": "会社概要",
     "help": "ヘルプ",
     "news": "ニュース",
-    "primary": "メインナビゲーション"
+    "primary": "メインナビゲーション",
+    "terms": "利用規約",
+    "privacy": "プライバシー"
   },
   "brand": {
     "tagline": "公開サイト向けのモダン Nuxt スターター"

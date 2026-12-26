@@ -5,7 +5,9 @@
     "about": "关于我们",
     "help": "帮助",
     "news": "新闻",
-    "primary": "主导航"
+    "primary": "主导航",
+    "terms": "服务条款",
+    "privacy": "隐私政策"
   },
   "brand": {
     "tagline": "面向公开站点的现代 Nuxt 基础骨架"

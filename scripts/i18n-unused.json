@@ -34,5 +34,41 @@
     "th-TH": "คำขอหมดเวลา",
     "zh-CN": "请求超时，请重试",
     "zh-HK": "請求逾時，請重試"
+  },
+  {
+    "key": "nav.home",
+    "de-DE": "Startseite",
+    "en-US": "Home",
+    "es-ES": "Inicio",
+    "fr-FR": "Accueil",
+    "id-ID": "Beranda",
+    "ja-JP": "ホーム",
+    "ko-KR": "홈",
+    "ms-MY": "Laman Utama",
+    "ph-PH": "Home",
+    "pt-BR": "Início",
+    "pt-PT": "Início",
+    "ru-RU": "Главная",
+    "th-TH": "หน้าแรก",
+    "zh-CN": "首页",
+    "zh-HK": "首頁"
+  },
+  {
+    "key": "nav.pricing",
+    "de-DE": "Preise",
+    "en-US": "Pricing",
+    "es-ES": "Precios",
+    "fr-FR": "Tarifs",
+    "id-ID": "Harga",
+    "ja-JP": "料金",
+    "ko-KR": "요금",
+    "ms-MY": "Harga",
+    "ph-PH": "Presyo",
+    "pt-BR": "Preços",
+    "pt-PT": "Preços",
+    "ru-RU": "Цены",
+    "th-TH": "ราคา",
+    "zh-CN": "价格",
+    "zh-HK": "價格"
   }
 ]

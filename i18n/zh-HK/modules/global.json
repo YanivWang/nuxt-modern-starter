@@ -5,7 +5,9 @@
     "about": "關於我們",
     "help": "幫助",
     "news": "新聞",
-    "primary": "主導航"
+    "primary": "主導航",
+    "terms": "服務條款",
+    "privacy": "私隱政策"
   },
   "brand": {
     "tagline": "面向公開網站的現代 Nuxt 基礎骨架"

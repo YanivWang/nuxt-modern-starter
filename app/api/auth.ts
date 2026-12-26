@@ -29,6 +29,7 @@
     会被判成重放并撤销整条 token 家族，而多个标签页共用同一份 cookie。
     因此 refresh 还要经 Web Locks 在**浏览器级别**串行，见 withCrossTabRefreshLock。
 */
+import { PROJECT_ID } from '../../config/site'
 import { AUTH_API_ENDPOINTS, type AuthUser, type Permission, type Role } from '../../config/auth'
 import type { ApiRequestOptions, ApiResponse } from '../lib/http/types'
 import type { UserProfile, WritableUserProfileFields } from '../types/user-profile'
@@ -90,7 +91,7 @@ type AuthSession = ReturnType<typeof useAuthSession>
 
 // 每次身份变更都会替换 signal。清理旧任务时不会误删新会话的刷新任务。
 const refreshTasks = new WeakMap<AbortSignal, Promise<string | null>>()
-const REFRESH_LOCK_NAME = 'nuxt-modern-starter:auth-refresh'
+const REFRESH_LOCK_NAME = PROJECT_ID + ':auth-refresh'
 const REFRESH_LOCK_WAIT_MS = 10_000
 const SESSION_REQUEST_TIMEOUT_MS = 15_000
 

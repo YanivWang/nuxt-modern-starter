@@ -65,7 +65,7 @@
 
 <script setup lang="ts">
 import { ArrowRightOutlined } from '../../utils/antdIcon'
-import { NAV_ITEMS } from '../../../config/site'
+import { NAV_ITEMS } from '../../../config/routes'
 const { localePath } = useLocalePath()
 const { authStore } = useAuth()
 

@@ -24,14 +24,21 @@
     <AppContainer class="app-footer__inner">
       <span>{{ $t('brand.tagline') }}</span>
       <div class="app-footer__links">
-        <NuxtLink :to="localePath('/about')">{{ $t('nav.about') }}</NuxtLink>
-        <NuxtLink :to="localePath('/help')">{{ $t('nav.help') }}</NuxtLink>
+        <NuxtLink v-if="OPTIONAL_PAGES.about" :to="localePath('/about')">{{
+          $t('nav.about')
+        }}</NuxtLink>
+        <NuxtLink v-if="OPTIONAL_PAGES.help" :to="localePath('/help')">{{
+          $t('nav.help')
+        }}</NuxtLink>
+        <a v-if="LEGAL_LINKS.terms" :href="LEGAL_LINKS.terms">{{ $t('nav.terms') }}</a
+        ><a v-if="LEGAL_LINKS.privacy" :href="LEGAL_LINKS.privacy">{{ $t('nav.privacy') }}</a>
       </div>
     </AppContainer>
   </footer>
 </template>
 
 <script setup lang="ts">
+import { OPTIONAL_PAGES, LEGAL_LINKS } from '~~/config/site'
 const { localePath } = useLocalePath()
 // 次要导航 about/help；链接须 localePath 以支持 /en 前缀
 </script>

@@ -26,10 +26,9 @@ import {
   SITE_HREFLANG_MAP,
   SITE_NAME,
   SITE_ORG,
-  SUPPORTED_LOCALES,
   type SupportedLocale
 } from '../../config/site'
-import { localizedPath } from '../../config/routes'
+import { localizedPath, localesFor, seoLocale } from '../../config/routes'
 
 /**
  * usePageSeo({ ... }) 页面入参。
@@ -160,7 +159,7 @@ export const buildHtmlLang = (locale: SupportedLocale) => SITE_HREFLANG_MAP[loca
 
 /** 生成 canonical 与 hreflang link；公开页输出完整 alternate，noindex 页仅 canonical */
 export const buildPageSeoLinks = (input: PageSeoLinkInput) => {
-  const locale = input.locale || DEFAULT_LOCALE
+  const locale = seoLocale(input.path, input.locale || DEFAULT_LOCALE)
   // canonical 对应当前 locale 的本地化 path（zh-CN 无前缀，en-US 为 /en/...，产品 path 不加前缀）
   const canonical = absoluteUrl(input.siteUrl, localizedPath(input.path, locale))
   const canonicalLink = { rel: 'canonical', href: canonical }
@@ -172,8 +171,8 @@ export const buildPageSeoLinks = (input: PageSeoLinkInput) => {
 
   return [
     canonicalLink,
-    // 为 SUPPORTED_LOCALES 各生成一条 alternate hreflang
-    ...SUPPORTED_LOCALES.map((targetLocale) => ({
+    // 为正文可用语言各生成一条 alternate hreflang
+    ...localesFor(input.path).map((targetLocale) => ({
       rel: 'alternate',
       hreflang: SITE_HREFLANG_MAP[targetLocale],
       href: absoluteUrl(input.siteUrl, localizedPath(input.path, targetLocale))
@@ -182,7 +181,10 @@ export const buildPageSeoLinks = (input: PageSeoLinkInput) => {
     {
       rel: 'alternate',
       hreflang: 'x-default',
-      href: absoluteUrl(input.siteUrl, localizedPath(input.path, DEFAULT_LOCALE))
+      href: absoluteUrl(
+        input.siteUrl,
+        localizedPath(input.path, seoLocale(input.path, DEFAULT_LOCALE))
+      )
     }
   ]
 }
@@ -280,7 +282,10 @@ export const usePageSeo = (input: PageSeoInput) => {
   const runtimeConfig = useRuntimeConfig()
 
   // locale 优先级：页面入参 → languageStore → DEFAULT_LOCALE
-  const locale = input.locale || useLanguageStore().currentLanguage || DEFAULT_LOCALE
+  const locale = seoLocale(
+    input.path,
+    input.locale || useLanguageStore().currentLanguage || DEFAULT_LOCALE
+  )
 
   // 自定义 title 追加「· SITE_NAME」；未传 title 时直接用 DEFAULT_SEO.title（已含站点名，不再拼接）
   const title = input.title ? `${input.title} · ${SITE_NAME}` : DEFAULT_SEO.title

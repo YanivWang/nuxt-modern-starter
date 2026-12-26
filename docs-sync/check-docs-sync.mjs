@@ -151,7 +151,11 @@ const authContent = read('config/auth.ts')
 const siteContent = read('config/site.ts')
 
 if (routesContent && authContent && siteContent) {
-  const productPatterns = ['/workspace/**', '/docs/**', '/account']
+  const productPatterns = [
+    "product('/workspace', true)",
+    "product('/docs', true)",
+    "product('/account')"
+  ]
   for (const pattern of productPatterns) {
     if (!routesContent.includes(pattern)) {
       errors.push(`config/routes.ts missing product pattern: ${pattern}`)

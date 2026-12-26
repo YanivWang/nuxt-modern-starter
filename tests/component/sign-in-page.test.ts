@@ -82,10 +82,10 @@ describe('sign-in page', () => {
   })
 
   it('honours a safe in-site redirect target', async () => {
-    const { push } = await submit('/sign-in?redirect=/workspace/templates')
+    const { push } = await submit('/sign-in?redirect=/account')
     await vi.waitFor(() => expect(push).toHaveBeenCalled())
 
-    expect(push).toHaveBeenCalledWith('/workspace/templates')
+    expect(push).toHaveBeenCalledWith('/account')
   })
 
   it.each(['/bad/missing', '/en/sign-up', '/sign-in', '/%252fhost', '/account/../sign-up'])(

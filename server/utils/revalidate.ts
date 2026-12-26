@@ -16,8 +16,8 @@
 */
 import { digest } from 'ohash'
 import { parseURL } from 'ufo'
-import { SUPPORTED_LOCALES } from '../../config/site'
-import { localizedPath, swrRouteRules } from '../../config/routes'
+import { ACTIVE_LOCALES, OPTIONAL_PAGES } from '../../config/site'
+import { isNewsSlug, localizedPath, swrRouteRules } from '../../config/routes'
 
 const ROUTE_CACHE_GROUP = 'nitro/routes'
 const ROUTE_CACHE_NAME = '_'
@@ -96,7 +96,8 @@ export function getNewsRevalidatePaths(slug: string) {
   const normalizedSlug = slug.trim()
 
   // slug 快捷方式展开为 15 语言 ×（列表 + 详情）共 30 条新闻路径
-  return SUPPORTED_LOCALES.flatMap((locale) => [
+  if (!OPTIONAL_PAGES.news || !isNewsSlug(normalizedSlug)) return []
+  return ACTIVE_LOCALES.flatMap((locale) => [
     localizedPath('/news', locale),
     localizedPath(`/news/${normalizedSlug}`, locale)
   ])

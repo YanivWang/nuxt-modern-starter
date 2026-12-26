@@ -35,13 +35,13 @@ describe('SEO server route helpers', () => {
   })
 
   it('builds sitemap entries only from public localized paths', () => {
-    const entries = getSitemapEntries('https://example.com/')
+    const entries = getSitemapEntries('https://example.com/', ['starter-release'])
     const urls = entries.map((entry) => entry.loc)
 
     expect(urls).toContain('https://example.com/')
     expect(urls).toContain('https://example.com/pricing')
     expect(urls).toContain('https://example.com/en/news')
-    expect(urls).toContain('https://example.com/kr/news')
+    expect(urls).not.toContain('https://example.com/kr/news')
     expect(urls).toContain('https://example.com/news/starter-release')
     expect(urls).toContain('https://example.com/en/news/starter-release')
     expect(urls.some((url) => url.includes('/workspace'))).toBe(false)
@@ -154,7 +154,7 @@ describe('news slug cache', () => {
     vi.stubGlobal('$fetch', $fetch)
 
     const first = await fetchNewsSlugs('http://api.test/api/v1')
-    expect(first.slugs.length).toBeGreaterThan(0)
+    expect(first).toEqual({ slugs: [], total: 0 })
 
     // 后端恢复：下一次就该拿真实数据，而不是继续用一小时的兜底列表
     $fetch.mockResolvedValue(newsPage(['live'], { total: 1, offset: 0 }))

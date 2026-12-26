@@ -9,6 +9,7 @@
   【边界与注意】
     色值唯一源为 config/theme-palette.json；改色后运行 pnpm generate:theme 生成 SCSS。
 */
+import { preferenceKey } from './site'
 import themePalette from './theme-palette.json'
 
 const { colorPalettes, themeTokenCssVarMap } = themePalette
@@ -62,7 +63,7 @@ export type ThemeTokens = {
 }
 
 export const DEFAULT_THEME_MODE: ThemeMode = 'system'
-export const THEME_STORAGE_KEY = 'nuxt-modern-starter-theme'
+export const THEME_STORAGE_KEY = preferenceKey('theme')
 
 const toThemeTokens = (palette: Record<string, string | number>): ThemeTokens => ({
   colorPrimary: String(palette.colorPrimary),

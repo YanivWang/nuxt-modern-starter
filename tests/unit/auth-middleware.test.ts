@@ -133,3 +133,19 @@ it('cancels a navigation if another login supersedes the session being restored'
   fetch.mockRestore()
   store.reset()
 })
+
+it('rejects invalid locale parameters and preserves the requested UI language for valid routes', async () => {
+  const { default: guard } = await import('../../app/middleware/locale.global')
+  const router = useRouter()
+  const from = router.currentRoute.value
+  const valid = router.resolve('/en/sign-in')
+  await guard(valid, from)
+  expect(useLanguageStore().currentLanguage).toBe('en-US')
+  await expect(guard({ ...valid, params: { language: 'unknown' } }, from)).rejects.toMatchObject({
+    statusCode: 404
+  })
+  await expect(guard({ ...valid, params: {}, path: '/xx/sign-in' }, from)).rejects.toMatchObject({
+    statusCode: 404
+  })
+  await guard(router.resolve('/'), from)
+})

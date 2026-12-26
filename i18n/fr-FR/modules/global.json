@@ -5,7 +5,9 @@
     "about": "À propos",
     "help": "Aide",
     "news": "Actualités",
-    "primary": "Navigation principale"
+    "primary": "Navigation principale",
+    "terms": "Conditions",
+    "privacy": "Confidentialité"
   },
   "brand": {
     "tagline": "Starter Nuxt moderne pour sites publics"
