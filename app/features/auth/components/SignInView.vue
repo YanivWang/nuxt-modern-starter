@@ -4,7 +4,7 @@ import { useLoginRedirect } from '../composables/useLoginRedirect'
 import { LOGIN_DESTINATION } from '~~/config/site'
 import { message } from 'ant-design-vue'
 import { useI18n } from 'vue-i18n'
-import { getApiErrorMessage } from '~/lib/http/error'
+import { ApiError, failureMessageKey } from '~/lib/http/error'
 import { pushSafely } from '~/utils/navigate-safely'
 
 const route = useRoute()
@@ -44,7 +44,12 @@ const handleSubmit = async () => {
     await pushSafely(router, resolveTarget() ?? LOGIN_DESTINATION)
   } catch (error) {
     if (disposed || (error instanceof DOMException && error.name === 'AbortError')) return
-    message.error(getApiErrorMessage(error, t('auth.errors.loginFailed')))
+    const key = failureMessageKey(error)
+    if (error instanceof ApiError && [400, 401, 409, 422].includes(error.statusCode)) {
+      message.error(t('auth.errors.loginFailed'))
+    } else {
+      message.error(t(key))
+    }
   } finally {
     loading.value = false
   }

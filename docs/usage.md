@@ -276,3 +276,9 @@ Auth is implemented as an opt-in Bearer Token module for the current application
 - The backend has account roles (`Users.role`: `user` / `admin`) but deliberately keeps them out of the JWT and `/api/v1/me`: shipping roles to the browser invites the frontend to treat them as authorization, while the real check happens server-side per request. `normalizeAuthUser()` therefore leaves `roles` and `permissions` empty, so `route.meta.auth.roles` never matches and such a page would 403 for everyone. This is the agreed split, not a gap waiting to be filled — if the UI ever needs to hide admin-only affordances, request a purpose-built capability signal and treat it as presentation only.
 - Development and production both use `NUXT_PUBLIC_API_BASE` to call the backend directly. Configure CORS on the backend or gateway when the API origin differs from the frontend origin.
 - Auth cookies use `secure: true` when `runtimeConfig.public.appEnv === 'production'` **or** `runtimeConfig.public.siteUrl` starts with `https://`, so an HTTPS staging environment does not silently drop the flag. Docker Compose sets `NUXT_PUBLIC_APP_ENV=production` for the production stack.
+
+## Verify a new brand and route set
+
+Choose the default locale from the active set. Verify the initial HTML and the hydrated view, menu, FAQ content language, canonical URLs and social preview for each published language. Marketing translations use the siteName placeholder. Review the remaining example prose and images for product-specific references.
+
+Keep default product assertions and add an explicit expected route and menu order for the downstream app. Verify its landing URL, cookie namespace, language set, redirects and private response headers independently. Run the full quality command, then the product browser suite. Exercise one changed landing page and one missing authorization guard in an isolated copy to confirm the tests detect both regressions.

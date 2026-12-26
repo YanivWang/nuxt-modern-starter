@@ -5,7 +5,7 @@
   },
   "about": {
     "title": "Dibangun untuk situs publik dan frontend SaaS ringan",
-    "lead": "Nuxt Modern Starter adalah fondasi Nuxt 4 yang dapat digunakan ulang untuk halaman marketing, hub konten, dan permukaan produk opsional dengan autentikasi.",
+    "lead": "{siteName} adalah fondasi Nuxt 4 yang dapat digunakan ulang untuk halaman marketing, hub konten, dan permukaan produk opsional dengan autentikasi.",
     "mission": {
       "title": "Misi kami",
       "body": "Kami mengorganisir kemampuan situs publik paling umum—routing i18n, SEO, halaman konten, contoh auth, dan pola deployment—menjadi titik awal yang dapat dijalankan agar tim fokus pada perbedaan produk."
@@ -28,7 +28,7 @@
     }
   },
   "help": {
-    "title": "Pelajari cara menggunakan Nuxt Modern Starter",
+    "title": "Pelajari cara menggunakan {siteName}",
     "lead": "Halaman ini mengumpulkan pertanyaan umum tentang setup, i18n, auth, SEO, dan deployment. Langkah quick start dan daftar sumber dari i18n; FAQ dari config lokal, dapat dipindah ke CMS atau API backend nanti.",
     "faqTitle": "FAQ",
     "quickStart": {
@@ -49,7 +49,7 @@
     }
   },
   "news": {
-    "title": "Rilis dan catatan Nuxt Modern Starter",
+    "title": "Rilis dan catatan {siteName}",
     "lead": "Lacak rilis starter, praktik deployment, dan panduan ekstensi. Halaman ini juga mendemonstrasikan daftar/detail berita, Article JSON-LD, dan aturan cache SWR.",
     "notFound": "Artikel berita ini tidak ditemukan",
     "archiveTitle": "Arsip berita · Halaman {page}",

@@ -88,7 +88,7 @@ Nuxt 页面文件（`app/pages/*`）只做：
 | UI     | Ant Design Vue 4                                                                                                                             |
 | 样式   | SCSS 分层 token（`tokens/` + `patterns/` + `--app-*`）                                                                                       |
 | i18n   | vue-i18n（自建路由，不用 @nuxtjs/i18n）                                                                                                      |
-| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts`（45 测试文件 / 318 用例） |
+| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts`（47 测试文件 / 331 用例） |
 | 部署   | Nitro node-server + Docker + Nginx 样例                                                                                                      |
 
 详见 [技术栈总览](/tech-stack/overview)。

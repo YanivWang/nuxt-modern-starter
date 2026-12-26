@@ -23,6 +23,7 @@
 */
 import { beforeEach, describe, expect, it } from 'vitest'
 import { setActivePinia } from 'pinia'
+import { LOGIN_DESTINATION } from '../../config/site'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import AppHeader from '../../app/components/layout/AppHeader.vue'
 import { useAuthStore } from '../../app/stores/auth'
@@ -70,7 +71,7 @@ describe('AppHeader', () => {
     signIn()
     const wrapper = await mountSuspended(AppHeader)
 
-    expect(wrapper.find('.app-header__workspace').attributes('href')).toBe('/workspace')
+    expect(wrapper.find('.app-header__workspace').attributes('href')).toBe(LOGIN_DESTINATION)
     expect(wrapper.find('.app-header__sign-in').exists()).toBe(false)
   })
 
@@ -80,7 +81,7 @@ describe('AppHeader', () => {
     const wrapper = await mountSuspended(AppHeader)
 
     // 产品 URL 语言中性：/workspace 不加 /en 前缀；公开导航则加
-    expect(wrapper.find('.app-header__workspace').attributes('href')).toBe('/workspace')
+    expect(wrapper.find('.app-header__workspace').attributes('href')).toBe(LOGIN_DESTINATION)
     expect(wrapper.findAll('.app-nav a')[0]?.attributes('href')).toBe('/en')
   })
 })

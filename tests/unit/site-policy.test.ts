@@ -1,5 +1,5 @@
 // 【文件职责】将 16 种模块组合与导航、产品鉴权及实际源码对照。
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { fetchNewsSlugs, buildRobotsTxt } from '../../server/utils/seo'
 import { getNewsRevalidatePaths } from '../../server/utils/revalidate'
 import { describe, it, expect, vi } from 'vitest'
@@ -50,11 +50,34 @@ describe('publishing rules', () => {
     expect(resolveRule('/account/security', fixture)?.authenticated).toBe(true)
     expect(resolveRule('/accounting', fixture)).toBeUndefined()
     expect(resolveRule(LOGIN_DESTINATION)?.authenticated).toBe(true)
-    for (const path of ['account.vue', 'workspace/index.vue']) {
-      const page = readFileSync('app/pages/' + path, 'utf8')
-      expect(page).toMatch(/middleware:\s*'auth'/)
-      expect(page).toMatch(/noindex:\s*true/)
+    const pages = readdirSync('app/pages', { recursive: true, encoding: 'utf8' }).filter(
+      (path) => path.endsWith('.vue') && !path.startsWith('[[language]]/')
+    )
+    const found = new Set<string>()
+    for (const path of pages) {
+      const url = '/' + path.replace(/(?:\/index)?\.vue$/, '').replace(/\[[^\]]+\]/g, 'sample')
+      const rule = resolveRule(url)
+      expect(rule, path).toMatchObject({
+        authenticated: true,
+        indexed: false,
+        language: 'neutral',
+        render: 'csr'
+      })
+      found.add(rule!.path)
+      const page = readFileSync('app/pages/' + path, 'utf8').replace(
+        /<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,
+        ''
+      )
+      expect(page, path).toMatch(/definePageMeta\(\s*\{[^}]*middleware:\s*['"]auth['"]/)
+      const seo = page
+      expect(seo, path).toMatch(/noindex:\s*true/)
     }
+    expect([...found].sort()).toEqual(
+      activeRules
+        .filter((rule) => rule.module === 'product')
+        .map((rule) => rule.path)
+        .sort()
+    )
   })
   it('shares canonical paths between direct and in-app visits', () => {
     const path = '/en/news/page/1'

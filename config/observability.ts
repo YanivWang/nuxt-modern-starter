@@ -63,6 +63,10 @@ export const SENSITIVE_KEY_PATTERNS = [
   'password',
   'secret',
   'credential',
+  'sessionid',
+  'session-id',
+  'session_id',
+  'passwd',
   'apikey',
   'api_key'
 ] as const
@@ -140,17 +144,21 @@ export function redactDiagnostic(input: string) {
       break
     }
   }
-  return text
-    .replace(/[?#][^\s)]*/g, '')
-    .replace(/\b(Bearer|Basic)\s+[^\s"']+/gi, '$1 [redacted]')
-    .replace(
-      /(["']?(?:password|passwd|authorization|cookie|(?:access|refresh)[_-]?token|token|secret|api[_-]?key|session(?:id)?|email)["']?\s*[:=]\s*)(?:"[^"\n]*"|'[^'\n]*'|[^\s,}]+)/gi,
-      '$1[redacted]'
-    )
-    .replace(/[^\s/"'<>:]+@[^\s/"'<>:]+/g, '[redacted]')
-    .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+/g, '[redacted]')
-    .replace(/(\/(?:users?|accounts?|reset|invite|token|docs)\/)[^/\s)]+/gi, '$1[redacted]')
-    .replace(/(\/(?:Users|home)\/)[^/\s]+/g, '$1[redacted]')
+  return (
+    text
+      // Cookie 可包含空格和多组键值，按整行处理。
+      .replace(/\b(?:set-)?cookie\s*[:=][^\r\n]*/gi, 'Cookie: [redacted]')
+      .replace(/[?#][^\s)]*/g, '')
+      .replace(/\b(Bearer|Basic)\s+[^\s"']+/gi, '$1 [redacted]')
+      .replace(
+        /(["']?(?:password|passwd|credentials?|authorization|cookie|(?:access|refresh)[_-]?token|token|secret|api[_-]?key|session(?:[_-]?id)?|email)["']?\s*[:=]\s*)(?:"[^"\n]*"|'[^'\n]*'|[^\s,}]+)/gi,
+        '$1[redacted]'
+      )
+      .replace(/[^\s/"'<>:]+@[^\s/"'<>:]+/g, '[redacted]')
+      .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+/g, '[redacted]')
+      .replace(/(\/(?:users?|accounts?|reset|invite|token|docs)\/)[^/\s)]+/gi, '$1[redacted]')
+      .replace(/(\/(?:Users|home)\/)[^/\s]+/g, '$1[redacted]')
+  )
 }
 
 export function diagnosticContext(input: unknown) {

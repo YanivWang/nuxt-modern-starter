@@ -31,6 +31,15 @@ const handleLogout = useSignOut()
 const session = useAuthSession()
 const owner = useSessionTask()
 const { signal } = owner
+// 页面长期保持打开时，访问凭据可能已经到期，不会再经过路由中间件。
+async function currentAccess() {
+  owner.check()
+  if (!session.accessToken.value) await authStore.refresh()
+  owner.check()
+  const token = session.accessToken.value
+  if (!token) throw new Error('Session unavailable')
+  return token
+}
 let revision = 0
 let confirmed: UserProfile | null = null
 const { avatarUrl, initials } = useUserAvatar()
@@ -41,15 +50,18 @@ const {
   error,
   refresh
 } = await useAsyncData('auth-profile', async () => {
-  if (!session.isCurrent(signal) || !session.accessToken.value) {
+  if (!session.isCurrent(signal) || (!session.accessToken.value && !session.refreshToken.value)) {
     return null
   }
 
   const readRevision = revision
-  const response = await fetchProfileApi(session.accessToken.value)
+  const token = await currentAccess()
+  owner.check()
+  const response = await fetchProfileApi(token)
   owner.check()
   if (readRevision !== revision) return confirmed
   confirmed = response.data.profile
+  if (confirmed && authStore.user) authStore.user.nickname = confirmed.nickname
   return confirmed
 })
 
@@ -70,11 +82,12 @@ function toggleEdit(open: boolean) {
 }
 
 async function save() {
-  const token = session.accessToken.value
-  if (!token || !owner.current() || !editing.value || saving.value || tooLong.value) return
+  if (!owner.current() || !editing.value || saving.value || tooLong.value) return
   saving.value = true
   failed.value = false
   try {
+    const token = await currentAccess()
+    owner.check()
     const { data } = await updateProfileApi(token, { nickname: draft.value.trim() || null })
     owner.check()
     if (!data.profile || !authStore.user) throw new Error('Missing profile')

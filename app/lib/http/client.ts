@@ -64,14 +64,18 @@ export const createApiClient = ({
     attempt: 'initial' | 'retry'
   ) => {
     try {
+      fetchOptions.signal?.throwIfAborted()
       const result = await fetcher<T>(path, toFetchOptions(fetchOptions))
 
+      fetchOptions.signal?.throwIfAborted()
       assertApiSuccess(assertApiEnvelope(result))
 
       return result
     } catch (error) {
       // HTTP 边界统一收口；边界外不泄漏 ofetch/raw object 错误形状。
-      const failure = normalizeApiError(error)
+      const failure = normalizeApiError(
+        fetchOptions.signal?.aborted ? fetchOptions.signal.reason : error
+      )
       failure.operationId = operationId
       failure.attempt = attempt
       failure.apiRequestId = fetchOptions.headers.get('x-request-id') ?? undefined
@@ -104,6 +108,13 @@ export const createApiClient = ({
       headers
     }
 
+    // ofetch 有 signal 时不创建 timeout。合并最终期限，调用方和会话仍可主动中断。
+    if (fetchOptions.timeout && fetchOptions.signal) {
+      fetchOptions.signal = AbortSignal.any([
+        fetchOptions.signal,
+        AbortSignal.timeout(fetchOptions.timeout)
+      ])
+    }
     try {
       return await execute<T>(path, fetchOptions, operationId, 'initial')
     } catch (error) {

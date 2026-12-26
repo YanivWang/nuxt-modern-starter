@@ -18,6 +18,7 @@
   【边界与注意】
     不覆盖 GET /sitemap.xml handler；断言不含 workspace/docs/sign-in。
 */
+import { DEFAULT_SITE_URL } from '../../config/site'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   buildRobotsTxt,
@@ -36,7 +37,7 @@ vi.mock('../../config/site', async (importOriginal) => ({
 describe('SEO server route helpers', () => {
   it('normalizes site URLs without trailing slashes', () => {
     expect(normalizeSiteUrl('https://example.com/')).toBe('https://example.com')
-    expect(normalizeSiteUrl('')).toBe('https://example.com')
+    expect(normalizeSiteUrl('')).toBe(DEFAULT_SITE_URL)
   })
 
   it('builds sitemap entries only from public localized paths', () => {

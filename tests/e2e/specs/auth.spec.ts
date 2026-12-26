@@ -21,6 +21,51 @@ test.describe('authentication', () => {
     await resetStub(request)
   })
 
+  test('renews a session in a mounted nickname editor and commits once', async ({ page }) => {
+    await page.clock.install()
+    const calls: string[] = []
+    page.on('request', (r) => {
+      if (r.url().endsWith('/refresh') || r.method() === 'PATCH') calls.push(r.method())
+    })
+    await signIn(page, '/sign-in?redirect=/account')
+    await page.getByTestId('edit').click()
+    await page.locator('.account-settings input').fill('Still here')
+    await page.clock.fastForward(901000)
+    await page.getByTestId('save').click()
+    await expect(page.locator('.user-account-menu__trigger')).toHaveAttribute(
+      'aria-label',
+      'Still here'
+    )
+    expect(calls).toEqual(['POST', 'PATCH'])
+  })
+  test('a fresh signup action still works after login in another tab', async ({
+    page,
+    context
+  }) => {
+    await page.goto('/sign-up')
+    await waitForHydration(page)
+    const other = await context.newPage()
+    await signIn(other)
+    await expect(other).toHaveURL(/\/workspace$/)
+    await page.bringToFront()
+    await page.locator('input[autocomplete=username]').fill('another-user')
+    for (const input of await page.locator('input[autocomplete=new-password]').all())
+      await input.fill(CREDENTIALS.password)
+    const result = page.waitForResponse(
+      (r) => r.request().method() === 'POST' && r.url().endsWith('/register')
+    )
+    await page.locator('form button[type=submit]').click()
+    expect((await result).status()).toBe(200)
+    await expect(page).toHaveURL(/sign-in.*username=another-user/)
+  })
+  test('translates a login rate limit', async ({ page, allowFailure }) => {
+    allowFailure('/api/v1/login', 429, 'POST')
+    await page.route('**/api/v1/login', (route) =>
+      route.fulfill({ status: 429, json: { code: 429, message: 'Too many requests', data: null } })
+    )
+    await signIn(page)
+    await expect(page.locator('.ant-message')).toContainText('请求过于频繁')
+  })
   test('preserves a deep link through registration and persists a nickname independently of credentials', async ({
     page
   }) => {
@@ -273,7 +318,7 @@ test.describe('session boundaries', () => {
     page,
     allowFailure
   }) => {
-    allowFailure('/api/v1/logout', 503)
+    allowFailure('/api/v1/logout', 503, 'POST')
     await signIn(page)
     await expect(page).toHaveURL(/\/workspace$/)
     await page.route('**/api/v1/logout', (route) =>

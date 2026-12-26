@@ -18,6 +18,7 @@
   【边界与注意】
     不覆盖 nuxt.config routeRules 集成；修改 csrRouteRules 须同步。
 */
+import { LOGIN_DESTINATION } from '../../config/site'
 import { describe, expect, it, vi } from 'vitest'
 import {
   canonicalRequestPath,
@@ -31,13 +32,16 @@ import {
 // 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
 vi.mock('../../config/site', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../config/site')>()),
+  ACTIVE_LOCALES: (await importOriginal<typeof import('../../config/site')>()).SUPPORTED_LOCALES,
   OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
 }))
 
 describe('product route boundaries', () => {
   it('keeps authenticated product routes language-neutral', () => {
-    expect(productRoutePatterns).toEqual(['/workspace', '/account'])
-    expect(csrRouteRules).toEqual(['/workspace', '/account'])
+    expect(productRoutePatterns).toEqual([
+      ...new Set(['/workspace', LOGIN_DESTINATION, '/account'])
+    ])
+    expect(csrRouteRules).toEqual([...new Set(['/workspace', LOGIN_DESTINATION, '/account'])])
   })
 
   it('normalizes localized product paths to canonical product paths', () => {

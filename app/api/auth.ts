@@ -114,11 +114,8 @@ const rotateOrAdoptTokens = async (
     session.write(response.data)
     return response.data.accessToken
   } catch (error) {
-    if (
-      session.isCurrent(signal) &&
-      isUnauthorizedError(error) &&
-      session.refreshToken.value === refreshToken
-    ) {
+    session.assertCurrent(signal)
+    if (isUnauthorizedError(error) && session.refreshToken.value === refreshToken) {
       session.clear()
     }
     throw error
@@ -171,11 +168,7 @@ export const createProductApiClient = (options: ProductApiClientOptions = {}) =>
   const token = options.accessToken ?? session.accessToken.value
   const request = async <T>(path: Parameters<typeof $fetch>[0], init: ApiRequestOptions = {}) => {
     session.assertCurrent(signal)
-    // ofetch 仅在未提供 signal 时创建 timeout，接入会话取消不能丢掉上传等调用方的超时。
-    const signals = [signal]
-    if (init.signal) signals.push(init.signal)
-    if (init.timeout) signals.push(AbortSignal.timeout(init.timeout))
-    const requestSignal = signals.length > 1 ? AbortSignal.any(signals) : signal
+    const requestSignal = init.signal ? AbortSignal.any([signal, init.signal]) : signal
 
     let retriedWith: string | null = null
     const client = createAuthApiClient({
@@ -335,10 +328,8 @@ export const loginApi = (payload: LoginPayload) =>
 
 export const refreshApi = (refreshToken: string) =>
   sendAuthApiRequest<TokenResponse>(AUTH_API_ENDPOINTS.refresh, {
-    signal: AbortSignal.any([
-      useAuthSession().generation.value.signal,
-      AbortSignal.timeout(SESSION_REQUEST_TIMEOUT_MS)
-    ]),
+    signal: useAuthSession().generation.value.signal,
+    timeout: SESSION_REQUEST_TIMEOUT_MS,
     method: 'POST',
     body: { refreshToken }
   })

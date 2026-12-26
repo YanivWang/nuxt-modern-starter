@@ -725,7 +725,9 @@ describe('auth store', () => {
     store.setTokens(tokenPair('alice'))
     const controller = new AbortController()
     const timeout = new AbortController()
-    const deadline = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(timeout.signal)
+    const deadline = vi
+      .spyOn(AbortSignal, 'timeout')
+      .mockImplementation((ms) => (ms === 60000 ? timeout.signal : new AbortController().signal))
     const send = vi.fn().mockResolvedValue(me('alice'))
     try {
       const client = createProductApiClient({ fetcher: send as unknown as typeof $fetch })
@@ -733,7 +735,7 @@ describe('auth store', () => {
       await client.request('/uploads/large/1/status', { signal: controller.signal })
       await client.request('/me/profile')
       const [timed, manual, bound] = send.mock.calls.map(([, options]) => options.signal)
-      expect(deadline).toHaveBeenCalledWith(60000)
+      expect(deadline.mock.calls.map(([ms]) => ms)).toEqual([60000, 15000, 15000])
       timeout.abort()
       expect(timed.aborted).toBe(true)
       expect(manual.aborted).toBe(false)

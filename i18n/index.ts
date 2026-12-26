@@ -173,18 +173,21 @@ export const createAppI18n = (): AppI18nContext => {
     locale: DEFAULT_LOCALE,
     fallbackLocale: DEFAULT_LOCALE,
     messages: {
-      [DEFAULT_LOCALE]: zhCN
+      'zh-CN': zhCN
     }
   }) as AppI18n
-  const loadedLocales = new Set<SupportedLocale>([DEFAULT_LOCALE])
+  const loadedLocales = new Set<SupportedLocale>(['zh-CN'])
 
-  const loadLocaleMessages = async (locale: SupportedLocale) => {
+  const ensureMessages = async (locale: SupportedLocale) => {
     if (!loadedLocales.has(locale)) {
       const messages = await localeLanguageModules[locale].resolve()
       i18n.global.setLocaleMessage(locale, messages)
       loadedLocales.add(locale)
     }
-
+  }
+  const loadLocaleMessages = async (locale: SupportedLocale) => {
+    if (locale === DEFAULT_LOCALE) await ensureMessages(locale)
+    else await Promise.all([ensureMessages(DEFAULT_LOCALE), ensureMessages(locale)])
     const currentLocale = i18n.global.locale as unknown as Ref<SupportedLocale>
     currentLocale.value = locale
   }

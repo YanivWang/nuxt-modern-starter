@@ -19,7 +19,7 @@
   【边界与注意】
     新增 FAQ 条目只需扩展 faqItems；每条至少提供 zh-CN 与 en-US，其余语言可按需补译。
 */
-import { DEFAULT_LOCALE, type SupportedLocale } from '../site'
+import { SITE_CONTENT_LOCALE_MAP, type SupportedLocale } from '../site'
 
 /** 至少提供 zh-CN / en-US；其余 locale 可后续补译，读取时回退到 en-US → zh-CN */
 export type LocalizedContent = Partial<Record<SupportedLocale, string>> & {
@@ -34,7 +34,7 @@ export type FaqItem = {
 }
 
 export const resolveLocalizedContent = (content: LocalizedContent, locale: SupportedLocale) =>
-  content[locale] ?? content['en-US'] ?? content[DEFAULT_LOCALE]
+  content[locale] ?? content[SITE_CONTENT_LOCALE_MAP[locale]] ?? content['en-US']
 
 export const faqItems: FaqItem[] = [
   {

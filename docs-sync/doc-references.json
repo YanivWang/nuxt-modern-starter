@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T08:05:20.684Z",
+  "generatedAt": "2026-12-26T08:54:44.992Z",
   "docFileCount": 34,
   "referenceCount": 1224,
   "pathAllowlist": [
@@ -3580,7 +3580,7 @@
       "docFile": "docs-site/guide/overview.md",
       "line": 91,
       "type": "test-count",
-      "value": "45/318",
+      "value": "47/331",
       "context": "| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
     },
     {
@@ -7484,119 +7484,119 @@
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 54,
+      "line": 56,
       "type": "file-path",
       "value": "config/cache.ts",
       "context": "`nitro.storage` comes from `config/cache.ts` and defaults to **in-process memory**. That is fine for a single process, b"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 62,
+      "line": 64,
       "type": "file-path",
       "value": "nuxt.config.ts",
       "context": "`fs` shares one directory, so mount a shared volume for same-host multi-process setups. Cross-host deployments need a sh"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 66,
+      "line": 68,
       "type": "file-path",
       "value": "server/utils/logger.ts",
       "context": "Server logs are single-line JSON (`server/utils/logger.ts`) so log collectors parse them without a custom parser. `warn`"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 68,
+      "line": 70,
       "type": "symbol",
       "value": "requestId",
       "context": "Every request carries a `requestId` (reusing an upstream `x-request-id` when its shape is valid, otherwise generated) th"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 70,
+      "line": 72,
       "type": "file-path",
       "value": "config/observability.ts",
       "context": "Log fields are redacted recursively by key name; `config/observability.ts` owns the pattern list. Do not call `console.*"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 72,
+      "line": 74,
       "type": "file-path",
       "value": "app/plugins/error-reporter.client.ts",
       "context": "Client-side errors (Vue render errors, `window.onerror`, unhandled rejections) are deduplicated and posted to the first-"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 87,
+      "line": 89,
       "type": "external-script",
       "value": "docker:dev",
       "context": "1. Start the API stack from the **`nuxt-modern-starter-api` backend repo** (commonly `pnpm docker:dev` there; this front"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 87,
+      "line": 89,
       "type": "script",
       "value": "docker:up:dev",
       "context": "1. Start the API stack from the **`nuxt-modern-starter-api` backend repo** (commonly `pnpm docker:dev` there; this front"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 89,
+      "line": 91,
       "type": "env-file",
       "value": ".env.development",
       "context": "3. Keep backend `.env.development` CORS_ORIGINS aligned with the Nuxt dev origin: `http://localhost:3000`."
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 97,
+      "line": 99,
       "type": "script",
       "value": "quality",
       "context": "pnpm quality"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 107,
+      "line": 109,
       "type": "script",
       "value": "docker:build",
       "context": "pnpm docker:build"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 108,
+      "line": 110,
       "type": "script",
       "value": "docker:run",
       "context": "pnpm docker:run"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 116,
+      "line": 118,
       "type": "script",
       "value": "docker:up",
       "context": "pnpm docker:up      # production stack, reads .env.prod, sets NUXT_PUBLIC_APP_ENV=production"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 118,
+      "line": 120,
       "type": "script",
       "value": "docker:down",
       "context": "pnpm docker:down"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 119,
+      "line": 121,
       "type": "script",
       "value": "docker:down:dev",
       "context": "pnpm docker:down:dev"
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 122,
+      "line": 124,
       "type": "symbol",
       "value": "GATEWAY_HOST_PORT",
       "context": "Production Compose exposes the Nginx gateway on `GATEWAY_HOST_PORT` or `3000` by default."
     },
     {
       "docFile": "docs/deployment.md",
-      "line": 126,
+      "line": 128,
       "type": "file-path",
       "value": "docker/nginx/gateway.docker.conf",
       "context": "`docker/nginx/gateway.docker.conf` proxies requests to the Nuxt app upstream named `nuxt:3000`. Browser API calls go dir"

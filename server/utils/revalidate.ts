@@ -14,6 +14,7 @@
     哈希必须用 nitroCacheHash，不能用 ohash 的 hash()，原因见该函数注释。
     算法漂移由 tests/unit/revalidate-nitro-contract.test.ts 拦截。
 */
+import { invalidateNewsIndex } from './seo'
 import { digest } from 'ohash'
 import { parseURL } from 'ufo'
 import { ACTIVE_LOCALES, OPTIONAL_PAGES } from '../../config/site'
@@ -95,7 +96,7 @@ export function buildRouteCacheKey(path: string) {
 export function getNewsRevalidatePaths(slug: string) {
   const normalizedSlug = slug.trim()
 
-  // slug 快捷方式展开为 15 语言 ×（列表 + 详情）共 30 条新闻路径
+  // 列表和详情按当前发布语言展开。
   if (!OPTIONAL_PAGES.news || !isNewsSlug(normalizedSlug)) return []
   return ACTIVE_LOCALES.flatMap((locale) => [
     localizedPath('/news', locale),
@@ -117,6 +118,32 @@ export async function purgeRouteCache(path: string) {
   return existed
 }
 
+// API 发来中英文路径。失效范围需覆盖本站的语言别名和已缓存的分页，
+// 包括删除最后一条后已经超出当前页数的旧归档。只处理 Nitro route 缓存。
+async function invalidateNewsVariants(paths: readonly string[]) {
+  if (!OPTIONAL_PAGES.news) return
+  const variants = new Set<string>()
+  const roots = ACTIVE_LOCALES.map((locale) => localizedPath('/news', locale))
+  for (const path of paths) {
+    const match = getPathname(path).match(/^\/(?:[a-z-]+\/)?news(\/.*)?$/)
+    if (!match) continue
+    for (const root of roots) variants.add(root + (match[1] ?? ''))
+  }
+  if (!variants.size) return
+  invalidateNewsIndex()
+  for (const path of variants) if (!paths.includes(path)) await purgeRouteCache(path)
+  const storage = useStorage('cache')
+  const prefix = ROUTE_CACHE_GROUP.replaceAll('/', ':') + ':' + ROUTE_CACHE_NAME + ':'
+  const archives = roots.map((path) => escapeCacheKey(path + '/page/'))
+  for (const key of await storage.getKeys(prefix)) {
+    const normalized = key.replaceAll('/', ':')
+    if (!normalized.startsWith(prefix)) continue
+    const name = normalized.slice(prefix.length)
+    if (archives.some((base) => name.startsWith(base) && /^\d+\./.test(name.slice(base.length))))
+      await storage.removeItem(key)
+  }
+}
+
 export async function purgeRouteCaches(paths: readonly string[]) {
   const normalizedPaths = [...new Set(paths.map(normalizeRevalidatePath).filter(Boolean))]
   const purged: string[] = []
@@ -131,6 +158,7 @@ export async function purgeRouteCaches(paths: readonly string[]) {
     }
   }
 
+  await invalidateNewsVariants(normalizedPaths)
   return {
     purged,
     missed

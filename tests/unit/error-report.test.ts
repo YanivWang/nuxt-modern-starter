@@ -50,6 +50,26 @@ describe('buildClientErrorReport', () => {
     )
   })
 
+  it('strips entire cookie headers, credentials and namespaced session IDs before grouping and ingestion', () => {
+    const report = (v: string) => {
+      const error = new Error(
+        'credential=' + v + '\nCookie: a=first; app-session-id=' + v + '; display=' + v
+      )
+      error.stack = 'at view {"credential":"' + v + '"}'
+      return buildClientErrorReport('vue', error, '/account')
+    }
+    const a = report('secretA')
+    expect(a.fingerprint).toBe(report('secretB').fingerprint)
+    expect(JSON.stringify(a)).not.toContain('secretA')
+    const normalized = normalizeClientErrorReport({
+      ...a,
+      message: 'Cookie: a=1; custom=secretA',
+      stack: 'app-session-id=secretA',
+      fingerprint: 'credential=secretA'
+    })
+    expect(normalized).not.toBeNull()
+    expect(JSON.stringify(normalized)).not.toContain('secretA')
+  })
   it('redacts before deduplication and rechecks untrusted reports', () => {
     const reported = (email: string, value: string) => {
       const error = new Error('failure ' + email + ' /search?q=' + value + ' Bearer secret')

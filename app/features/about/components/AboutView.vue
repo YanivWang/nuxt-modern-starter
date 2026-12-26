@@ -1,5 +1,6 @@
 <!-- 【文件职责】AboutView 内容渲染与数据相关的页面状态。 -->
 <script setup lang="ts">
+import { SITE_NAME } from '~~/config/site'
 import { useI18n } from 'vue-i18n'
 import { CheckOutlined } from '~/utils/antdIcon'
 
@@ -16,7 +17,7 @@ const storyParagraphs = computed(() => storyKeys.map((key) => t(`about.story.par
 <template>
   <PageContainer>
     <h1 class="page-title">{{ $t('about.title') }}</h1>
-    <p class="page-lead">{{ $t('about.lead') }}</p>
+    <p class="page-lead">{{ $t('about.lead', { siteName: SITE_NAME }) }}</p>
 
     <section class="page-panel">
       <h2 class="page-panel__title">{{ $t('about.mission.title') }}</h2>

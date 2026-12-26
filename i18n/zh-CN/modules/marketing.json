@@ -5,7 +5,7 @@
   },
   "about": {
     "title": "为公开站点与轻量 SaaS 前台而生",
-    "lead": "Nuxt Modern Starter 是一套可复用的 Nuxt 4 工程骨架，帮助团队更快搭建营销页、内容中心与可选鉴权的产品前台。",
+    "lead": "{siteName} 是一套可复用的 Nuxt 4 工程骨架，帮助团队更快搭建营销页、内容中心与可选鉴权的产品前台。",
     "mission": {
       "title": "我们的目标",
       "body": "把公开站点最常见的能力——多语言路由、SEO、内容页、登录注册与部署样例——整理成一套可直接运行、易于扩展的起点，让团队把时间花在业务差异上，而不是重复搭基础设施。"
@@ -28,7 +28,7 @@
     }
   },
   "help": {
-    "title": "快速了解 Nuxt Modern Starter 的使用方式",
+    "title": "快速了解 {siteName} 的使用方式",
     "lead": "这里汇总了项目启动、多语言扩展、鉴权接入、SEO 配置与部署验证等常见问题。上手步骤与资源清单来自 i18n，FAQ 来自本地 config，后续可替换为 CMS 或后台接口。",
     "faqTitle": "常见问题",
     "quickStart": {
@@ -49,7 +49,7 @@
     }
   },
   "news": {
-    "title": "Nuxt Modern Starter 更新与实践笔记",
+    "title": "{siteName} 更新与实践笔记",
     "lead": "这里记录 starter 的版本发布、部署实践与扩展建议，也演示新闻列表、详情页 SEO 与 SWR 缓存策略。",
     "notFound": "未找到这篇新闻",
     "archiveTitle": "新闻归档 · 第 {page} 页",

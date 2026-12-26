@@ -1,5 +1,6 @@
 <!-- 【文件职责】HelpView 内容渲染与数据相关的页面状态。 -->
 <script setup lang="ts">
+import { SITE_NAME } from '~~/config/site'
 import { useI18n } from 'vue-i18n'
 import { CheckOutlined } from '~/utils/antdIcon'
 import { getFaqItems } from '~/api/public'
@@ -22,7 +23,7 @@ const resources = computed(() => resourceKeys.map((key) => t(`help.resources.${k
 
 <template>
   <PageContainer>
-    <h1 class="page-title">{{ $t('help.title') }}</h1>
+    <h1 class="page-title">{{ $t('help.title', { siteName: SITE_NAME }) }}</h1>
     <p class="page-lead">{{ $t('help.lead') }}</p>
 
     <section class="page-panel">

@@ -19,9 +19,10 @@
     SSR 页面，此处以 CSR 方式挂载；route 由 mountSuspended 的 route 选项提供。
 
   【边界与注意】
-    登录成功后的默认目标是 /workspace；非法 redirect 必须回退到该默认值而非跳出站外。
+    登录成功后的默认目标取 LOGIN_DESTINATION；非法 redirect 必须回退到该默认值而非跳出站外。
 */
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { LOGIN_DESTINATION } from '../../config/site'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { resetComponentTestState } from './support'
 
@@ -78,7 +79,7 @@ describe('sign-in page', () => {
 
     expect(loginApi).toHaveBeenCalledWith({ username: 'alice', password: 'secret' })
     expect(useAuthStore().isAuthenticated).toBe(true)
-    expect(push).toHaveBeenCalledWith('/workspace')
+    expect(push).toHaveBeenCalledWith(LOGIN_DESTINATION)
   })
 
   it('honours a safe in-site redirect target', async () => {
@@ -92,21 +93,21 @@ describe('sign-in page', () => {
     'rejects %s',
     async (target) => {
       const { push } = await submit('/sign-in?redirect=' + encodeURIComponent(target))
-      await vi.waitFor(() => expect(push).toHaveBeenCalledWith('/workspace'))
+      await vi.waitFor(() => expect(push).toHaveBeenCalledWith(LOGIN_DESTINATION))
     }
   )
   it('refuses an off-site redirect and falls back to the workspace', async () => {
     const { push } = await submit('/sign-in?redirect=https://evil.example.com/steal')
     await vi.waitFor(() => expect(push).toHaveBeenCalled())
 
-    expect(push).toHaveBeenCalledWith('/workspace')
+    expect(push).toHaveBeenCalledWith(LOGIN_DESTINATION)
   })
 
   it('refuses a protocol-relative redirect', async () => {
     const { push } = await submit('/sign-in?redirect=//evil.example.com')
     await vi.waitFor(() => expect(push).toHaveBeenCalled())
 
-    expect(push).toHaveBeenCalledWith('/workspace')
+    expect(push).toHaveBeenCalledWith(LOGIN_DESTINATION)
   })
 
   it('keeps the session empty and does not navigate when login fails', async () => {

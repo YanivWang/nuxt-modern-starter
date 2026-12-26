@@ -33,6 +33,10 @@ vi.mock('../../app/api/clients', () => ({
 }))
 
 describe('public content api', () => {
+  it('uses Chinese FAQ on the Hong Kong alias', () => {
+    expect(getFaqItems('zh-HK')).toEqual(getFaqItems('zh-CN'))
+    expect(getFaqItems('zh-HK')).not.toEqual(getFaqItems('en-US'))
+  })
   it('returns localized FAQ items from local content', () => {
     const items = getFaqItems('zh-CN')
 

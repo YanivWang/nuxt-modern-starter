@@ -33,6 +33,33 @@ import { createApiClient } from '../../app/lib/http/client'
 import { createBearerHeaders, sanitizeHeaders } from '../../app/lib/http/headers'
 
 describe('lib/http', () => {
+  it.each([undefined, 123])(
+    'combines the final timeout %s with caller cancellation',
+    async (timeout) => {
+      const deadline = new AbortController()
+      const clock = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(deadline.signal)
+      try {
+        const caller = new AbortController()
+        const fetcher = vi.fn().mockResolvedValue({ code: 200, message: 'ok', data: null })
+        const client = createApiClient({ baseURL: '/api', fetcher })
+        await client.request('/login', { signal: caller.signal, ...(timeout && { timeout }) })
+        expect(clock).toHaveBeenCalledWith(timeout ?? 15000)
+        const signal = fetcher.mock.calls[0]![1].signal
+        expect(signal.aborted).toBe(false)
+        deadline.abort(new DOMException('timeout', 'TimeoutError'))
+        expect(signal.aborted).toBe(true)
+        expect(caller.signal.aborted).toBe(false)
+        const second = new AbortController()
+        clock.mockReturnValue(second.signal)
+        await client.request('/profile', { signal: caller.signal })
+        caller.abort()
+        expect(fetcher.mock.calls[1]![1].signal.aborted).toBe(true)
+        expect(second.signal.aborted).toBe(false)
+      } finally {
+        clock.mockRestore()
+      }
+    }
+  )
   it('creates bearer headers and redacts sensitive headers for logs', () => {
     const headers = createBearerHeaders('access-token', {
       cookie: 'sid=secret',

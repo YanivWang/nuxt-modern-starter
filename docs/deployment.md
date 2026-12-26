@@ -51,6 +51,8 @@ Production auth cookies are marked `secure` when `NUXT_PUBLIC_APP_ENV=production
 
 ### SWR page cache and multi-instance deployments
 
+News callbacks may send the API's explicit list of public paths or a slug. A valid callback clears language aliases, cached archive pages and the local sitemap index, including the last page after a deletion. The response reports hits for the requested paths. Send the authenticated callback to every renderer process, even when the route cache lives on shared storage. The news index is local to each process.
+
 `nitro.storage` comes from `config/cache.ts` and defaults to **in-process memory**. That is fine for a single process, but once you scale horizontally (pm2 cluster, multiple container replicas) each process keeps its own cache while `POST /api/revalidate` only reaches one of them — the rest keep serving stale HTML until the TTL expires.
 
 `NUXT_CACHE_DRIVER` and `NUXT_CACHE_FS_BASE` are read at **build** time (Nitro resolves `nitro.storage` during the build), so pass them as Docker build args rather than runtime env:

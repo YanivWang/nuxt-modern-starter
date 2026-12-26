@@ -1,5 +1,6 @@
 <!-- 【文件职责】NewsView 内容渲染与数据相关的页面状态。 -->
 <script setup lang="ts">
+import { SITE_NAME } from '~~/config/site'
 import NewsArticleList from './NewsArticleList.vue'
 import { resolveUpstreamPageStatus } from '~/lib/http/error'
 import { useI18n } from 'vue-i18n'
@@ -36,14 +37,14 @@ if (error.value || !newsList.value)
 usePageSeo({
   path: '/news',
   locale: languageStore.currentLanguage,
-  title: t('news.title'),
+  title: t('news.title', { siteName: SITE_NAME }),
   description: t('news.lead')
 })
 </script>
 
 <template>
   <PageContainer>
-    <h1 class="page-title">{{ $t('news.title') }}</h1>
+    <h1 class="page-title">{{ $t('news.title', { siteName: SITE_NAME }) }}</h1>
     <p class="page-lead">{{ $t('news.lead') }}</p>
 
     <NewsArticleList

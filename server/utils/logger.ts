@@ -23,6 +23,7 @@
     脱敏按键名递归，深度上限 6 层，防止循环引用与超深对象拖垮请求。
 */
 import {
+  redactDiagnostic,
   REDACTED_VALUE,
   SENSITIVE_KEY_PATTERNS,
   resolveLogLevel,
@@ -45,6 +46,7 @@ export const redactValue = (value: unknown, depth = 0): unknown => {
     return '[truncated]'
   }
 
+  if (typeof value === 'string') return redactDiagnostic(value)
   if (Array.isArray(value)) {
     return value.map((item) => redactValue(item, depth + 1))
   }
@@ -79,7 +81,7 @@ const write = (level: LogLevel, message: string, fields: LogFields) => {
   const line = JSON.stringify({
     level,
     time: new Date().toISOString(),
-    msg: message,
+    msg: redactDiagnostic(message),
     ...(redactValue(fields) as LogFields)
   })
 

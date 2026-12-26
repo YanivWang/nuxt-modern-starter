@@ -20,11 +20,13 @@
 */
 import { describe, expect, it } from 'vitest'
 import { productFooterNavItems, productNavItems } from '../../app/features/product-shell/config'
-import { OPTIONAL_PAGES } from '../../config/site'
+import { LOGIN_DESTINATION, OPTIONAL_PAGES } from '../../config/site'
 
 describe('product shell configuration', () => {
   it('centralizes product navigation entries', () => {
-    expect(productNavItems.map((item) => item.path)).toEqual(['/workspace'])
+    expect(productNavItems.map((item) => item.path)).toEqual([
+      ...new Set([LOGIN_DESTINATION, '/workspace'])
+    ])
     expect(productFooterNavItems.map((item) => item.path)).toEqual(
       OPTIONAL_PAGES.pricing ? ['/pricing'] : []
     )

@@ -5,7 +5,7 @@
   },
   "about": {
     "title": "Conçu pour sites publics et frontends SaaS légers",
-    "lead": "Nuxt Modern Starter est une base Nuxt 4 réutilisable pour pages marketing, hubs de contenu et surfaces produit optionnelles avec authentification.",
+    "lead": "{siteName} est une base Nuxt 4 réutilisable pour pages marketing, hubs de contenu et surfaces produit optionnelles avec authentification.",
     "mission": {
       "title": "Notre mission",
       "body": "Nous regroupons les capacités les plus courantes des sites publics—routage i18n, SEO, pages de contenu, exemples auth et modèles de déploiement—dans un point de départ exécutable pour que les équipes se concentrent sur le produit."
@@ -28,7 +28,7 @@
     }
   },
   "help": {
-    "title": "Apprendre à utiliser Nuxt Modern Starter",
+    "title": "Apprendre à utiliser {siteName}",
     "lead": "Cette page regroupe les questions fréquentes sur setup, i18n, auth, SEO et déploiement. Étapes de démarrage et ressources viennent de i18n ; FAQ depuis config locale, migrable vers CMS ou API backend.",
     "faqTitle": "FAQ",
     "quickStart": {
@@ -49,7 +49,7 @@
     }
   },
   "news": {
-    "title": "Versions et notes Nuxt Modern Starter",
+    "title": "Versions et notes {siteName}",
     "lead": "Suivez les releases du starter, pratiques de déploiement et guides d’extension. Ces pages démontrent aussi listes/détails d’actualités, Article JSON-LD et règles de cache SWR.",
     "notFound": "Cet article d’actualité est introuvable",
     "archiveTitle": "Archives des actualités · Page {page}",

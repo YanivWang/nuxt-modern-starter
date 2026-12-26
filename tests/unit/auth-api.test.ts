@@ -187,6 +187,7 @@ describe('auth api', () => {
     expect(clientMocks.request).toHaveBeenCalledWith('/refresh', {
       method: 'POST',
       signal: expect.any(AbortSignal),
+      timeout: 15000,
       body: { refreshToken: 'refresh-token-from-cookie' }
     })
   })

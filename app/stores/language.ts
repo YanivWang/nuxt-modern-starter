@@ -50,8 +50,11 @@ export const useLanguageStore = defineStore('language', () => {
   }
 
   const toggleLanguage = async () => {
-    const nextLocale = currentLanguage.value === DEFAULT_LOCALE ? 'en-US' : DEFAULT_LOCALE
-    await chooseLanguage(nextLocale)
+    const nextLocale =
+      currentLanguage.value === DEFAULT_LOCALE
+        ? ACTIVE_LOCALES.find((locale) => locale !== DEFAULT_LOCALE)
+        : DEFAULT_LOCALE
+    if (nextLocale) await chooseLanguage(nextLocale)
   }
 
   const pathPrefix = computed(() => SITE_LOCALE_PREFIX_MAP[currentLanguage.value])

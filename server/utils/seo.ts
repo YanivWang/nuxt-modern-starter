@@ -90,6 +90,7 @@ const publicNewsArchivePaths = (totalArticles: number, pageSize: number) => {
  *
  */
 const NEWS_SLUGS_TTL_MS = 60 * 60 * 1000
+let newsRevision = 0
 let newsSlugsCache: (NewsIndex & { expiresAt: number }) | null = null
 
 /**
@@ -128,6 +129,7 @@ export const fetchNewsSlugs = async (apiBase: string, now = Date.now()): Promise
   }
 
   try {
+    const startedAtRevision = newsRevision
     const slugs: string[] = []
     let offset = 0
     let total = 0
@@ -151,7 +153,8 @@ export const fetchNewsSlugs = async (apiBase: string, now = Date.now()): Promise
       offset += response.data.articles.length
     }
 
-    newsSlugsCache = { slugs, total, expiresAt: now + NEWS_SLUGS_TTL_MS }
+    if (startedAtRevision === newsRevision)
+      newsSlugsCache = { slugs, total, expiresAt: now + NEWS_SLUGS_TTL_MS }
 
     return { slugs: [...slugs], total }
   } catch {
@@ -160,10 +163,12 @@ export const fetchNewsSlugs = async (apiBase: string, now = Date.now()): Promise
   }
 }
 
-/** 仅供测试重置进程内缓存 */
-export const resetNewsSlugsCacheForTests = () => {
+// 旧的在途列表不能在发布后重新填入缓存。
+export function invalidateNewsIndex() {
+  newsRevision++
   newsSlugsCache = null
 }
+export const resetNewsSlugsCacheForTests = invalidateNewsIndex
 
 export const getSitemapEntries = (
   siteUrl?: string,

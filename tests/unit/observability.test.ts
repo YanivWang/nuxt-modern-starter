@@ -138,6 +138,14 @@ describe('createLogger', () => {
     expect(stderr).toHaveBeenCalledTimes(1)
   })
 
+  it('removes embedded request credentials from both free text and structured log fields', () => {
+    const stderr = captureStderr()
+    createLogger('error').error('Cookie: a=1; private=leak', {
+      detail: 'credential=leak',
+      sessionId: 'leak'
+    })
+    expect(stderr.mock.calls[0]![0]).not.toContain('leak')
+  })
   it('redacts fields on the way out', () => {
     const stderr = captureStderr()
     createLogger('error').error('failed', { authorization: 'Bearer leak' })

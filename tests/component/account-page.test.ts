@@ -62,6 +62,39 @@ describe('AccountPage', () => {
     expect(wrapper.find('.app-avatar-fallback img').exists()).toBe(false)
   })
 
+  it('updates the menu from a confirmed profile read', async () => {
+    const store = signInTestUser({ nickname: 'Old' })
+    fetchProfileApi.mockResolvedValue({ data: { profile: { nickname: 'Current' } } })
+    await mountSuspended(await importAccountPage())
+    expect(store.user?.nickname).toBe('Current')
+  })
+  it('renews expired access before saving, preserving the draft on a temporary failure', async () => {
+    const store = signInTestUser()
+    const session = useAuthSession()
+    const w = await mountSuspended(await importAccountPage())
+    const click = (id: string) => w.get('[data-testid="' + id + '"]').trigger('click')
+    await click('edit')
+    await w.get('input').setValue('idle')
+    session.accessToken.value = null
+    const renew = vi
+      .spyOn(store, 'refresh')
+      .mockRejectedValueOnce(new Error('503'))
+      .mockImplementationOnce(async () => {
+        session.accessToken.value = 'renewed'
+        return true
+      })
+    updateProfileApi.mockResolvedValue({ data: { profile: { nickname: 'idle' } } })
+    await click('save')
+    await vi.waitFor(() => expect(w.find('[role=alert]').exists()).toBe(true))
+    expect(updateProfileApi).not.toHaveBeenCalled()
+    expect(w.get('input').element.value).toBe('idle')
+    await click('save')
+    await vi.waitFor(() =>
+      expect(updateProfileApi).toHaveBeenCalledWith('renewed', { nickname: 'idle' })
+    )
+    expect(updateProfileApi).toHaveBeenCalledOnce()
+    renew.mockRestore()
+  })
   it('hides extended profile fields returned by the API', async () => {
     signInTestUser()
     fetchProfileApi.mockResolvedValue({ data: { profile: { company: 'Acme', plan: 'growth' } } })

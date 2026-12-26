@@ -25,6 +25,7 @@ import { resolveLocaleRouteDecision } from '../../app/middleware/locale.global'
 // 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
 vi.mock('../../config/site', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../config/site')>()),
+  ACTIVE_LOCALES: (await importOriginal<typeof import('../../config/site')>()).SUPPORTED_LOCALES,
   OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
 }))
 

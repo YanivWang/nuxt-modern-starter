@@ -151,11 +151,26 @@ const authContent = read('config/auth.ts')
 const siteContent = read('config/site.ts')
 
 if (routesContent && authContent && siteContent) {
-  const productPatterns = ["product('/workspace')", "product('/account')"]
-  for (const pattern of productPatterns) {
-    if (!routesContent.includes(pattern)) {
-      errors.push(`config/routes.ts missing product pattern: ${pattern}`)
-    }
+  const declarations = new Map(
+    Array.from(
+      routesContent.matchAll(/^\s*product\(\s*['"]([^'"]+)['"](?:\s*,\s*(true|false))?\s*\)/gm),
+      (m) => [m[1], m[2] === 'true']
+    )
+  )
+  for (const required of ['/workspace', '/account']) {
+    if (!declarations.has(required))
+      errors.push('config/routes.ts missing product pattern: ' + required)
+  }
+  for (const file of fs
+    .readdirSync(path.join(ROOT, 'app/pages'), { recursive: true })
+    .filter((f) => f.endsWith('.vue') && !f.startsWith('[[language]]/'))) {
+    const url = '/' + file.replace(/(?:\/index)?\.vue$/, '')
+    if (
+      ![...declarations].some(
+        ([base, children]) => url === base || (children && url.startsWith(base + '/'))
+      )
+    )
+      errors.push('config/routes.ts missing product page: ' + url)
   }
   if (!authContent.includes("login: '/sign-in'")) {
     errors.push('config/auth.ts AUTH_REDIRECTS.login mismatch')

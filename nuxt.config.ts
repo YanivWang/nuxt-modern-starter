@@ -155,7 +155,12 @@ export default defineNuxtConfig({
   routeRules: {
     ...Object.fromEntries(prerenderRoutes.map((route) => [route, { prerender: true }])),
     ...Object.fromEntries(swrRouteRules.map((route) => [route, { swr: 3600 }])),
-    ...Object.fromEntries(csrRouteRules.map((route) => [route, { ssr: false }])),
+    ...Object.fromEntries(
+      csrRouteRules.map((route) => [
+        route,
+        { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow' } }
+      ])
+    ),
     // 全局安全响应头同时作用于 Nuxt/Nitro 页面与 server API。
     '/**': {
       headers: {

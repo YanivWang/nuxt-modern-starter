@@ -255,7 +255,9 @@ export const PRERENDER_BASE_PATHS = activeRules
   .filter((r) => r.render === 'prerender')
   .map((r) => r.path)
 /** 只为主要市场预渲染，避免 15 个语言 × N 页把构建时间放大 */
-export const PRERENDER_LOCALES = ACTIVE_LOCALES.filter((l) => l === DEFAULT_LOCALE || l === 'en-US')
+export const PRERENDER_LOCALES = ACTIVE_LOCALES.filter((locale) =>
+  [DEFAULT_LOCALE, 'en-US'].includes(locale)
+)
 
 export const prerenderRoutes = PRERENDER_LOCALES.flatMap((locale) =>
   PRERENDER_BASE_PATHS.filter((path) => localesFor(path).includes(locale)).map((path) =>

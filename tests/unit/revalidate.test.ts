@@ -6,6 +6,7 @@
     tests/unit — server/utils/revalidate.ts 纯函数。
 */
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { fetchNewsSlugs, resetNewsSlugsCacheForTests } from '../../server/utils/seo'
 import { SUPPORTED_LOCALES } from '../../config/site'
 import {
   buildRouteCacheKey,
@@ -23,6 +24,7 @@ import {
 // 这一组固定打开可选页面，关闭组合由 site-policy 和独立构建覆盖。
 vi.mock('../../config/site', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../config/site')>()),
+  ACTIVE_LOCALES: (await importOriginal<typeof import('../../config/site')>()).SUPPORTED_LOCALES,
   OPTIONAL_PAGES: { news: true, help: true, pricing: true, about: true }
 }))
 
@@ -34,6 +36,7 @@ const createCacheStorage = (items: Iterable<string>) => {
     removeItem: vi.fn(async (key: string) => {
       cacheKeys.delete(key)
     }),
+    getKeys: async () => [...cacheKeys],
     keys: () => [...cacheKeys]
   }
 }
@@ -89,6 +92,31 @@ describe('revalidate helpers', () => {
     expect(resolveRevalidateStatus({ purged: [], missed: ['/news', '/en/news'] })).toBe(207)
   })
 
+  it('invalidates warm alias, archive and sitemap with the API callback paths', async () => {
+    let loads = 0
+    const fetch = vi.fn().mockImplementation(async () => ({
+      code: 200,
+      data: {
+        articles: [{ slug: ++loads === 1 ? 'old' : 'new' }],
+        pagination: { total: 1, hasMore: false }
+      }
+    }))
+    vi.stubGlobal('$fetch', fetch)
+    resetNewsSlugsCacheForTests()
+    const paths = ['/news', '/news/old', '/en/news', '/en/news/old']
+    const untouched = buildRouteCacheKey('/other')
+    const store = createCacheStorage(
+      [...paths, '/news/page/2', '/en/news/page/20', '/de/news', '/de/news/old']
+        .map(buildRouteCacheKey)
+        .concat(untouched)
+    )
+    vi.stubGlobal('useStorage', () => store)
+    expect((await fetchNewsSlugs('local')).slugs).toEqual(['old'])
+    await purgeRouteCaches(resolveRevalidatePaths({ paths }))
+    expect(store.keys()).toEqual([untouched])
+    expect((await fetchNewsSlugs('local')).slugs).toEqual(['new'])
+    resetNewsSlugsCacheForTests()
+  })
   it('reports purged and missed cache paths explicitly', async () => {
     const existingPath = '/news/starter-release'
     const missedPath = '/news/missing'

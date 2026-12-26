@@ -5,7 +5,7 @@
   },
   "about": {
     "title": "Ginawa para sa public site at lightweight SaaS frontend",
-    "lead": "Ang Nuxt Modern Starter ay reusable na Nuxt 4 foundation para sa marketing page, content hub, at optional auth-ready product surface.",
+    "lead": "Ang {siteName} ay reusable na Nuxt 4 foundation para sa marketing page, content hub, at optional auth-ready product surface.",
     "mission": {
       "title": "Ang aming misyon",
       "body": "Inaayos namin ang pinakakaraniwang kakayahan ng public site—i18n routing, SEO, content page, auth sample, at deployment pattern—sa isang runnable starting point para makapag-focus ang team sa product difference."
@@ -28,7 +28,7 @@
     }
   },
   "help": {
-    "title": "Alamin kung paano gamitin ang Nuxt Modern Starter",
+    "title": "Alamin kung paano gamitin ang {siteName}",
     "lead": "Kinokolekta ng page na ito ang common question tungkol sa project setup, i18n, auth, SEO, at deployment. Galing sa i18n ang quick-start step at resource list; galing sa local config ang FAQ at puwedeng ilipat sa CMS o backend API.",
     "faqTitle": "FAQ",
     "quickStart": {
@@ -49,7 +49,7 @@
     }
   },
   "news": {
-    "title": "Nuxt Modern Starter release at note",
+    "title": "{siteName} release at note",
     "lead": "Subaybayan ang starter release, deployment practice, at extension guidance. Ipinapakita rin ng page na ito ang news list/detail, Article JSON-LD, at SWR cache rule.",
     "notFound": "Hindi mahanap ang artikulong ito",
     "archiveTitle": "Archive ng balita · Pahina {page}",

@@ -3,7 +3,7 @@
 import { useLoginRedirect } from '../composables/useLoginRedirect'
 import { message } from 'ant-design-vue'
 import { useI18n } from 'vue-i18n'
-import { getApiErrorMessage } from '~/lib/http/error'
+import { ApiError, failureMessageKey } from '~/lib/http/error'
 import { pushSafely } from '~/utils/navigate-safely'
 import {
   REGISTER_PASSWORD_MIN_LENGTH,
@@ -13,7 +13,11 @@ import {
 
 const router = useRouter()
 const { redirectQuery } = useLoginRedirect()
-const owner = useSessionTask()
+const session = useAuthSession()
+let disposed = false
+onScopeDispose(() => {
+  disposed = true
+})
 const { t } = useI18n()
 const { localePath } = useLocalePath()
 const { register } = useAuth()
@@ -65,7 +69,9 @@ const validatePasswordConfirm = async (_rule: unknown, value: string) => {
 }
 
 const handleSubmit = async () => {
-  if (loading.value || !owner.current()) return
+  if (loading.value || disposed) return
+  const { signal } = session.generation.value
+  const current = () => !disposed && session.isCurrent(signal)
   const username = form.username
   loading.value = true
 
@@ -75,7 +81,7 @@ const handleSubmit = async () => {
       username,
       password: form.password
     })
-    if (!owner.current()) return
+    if (!current()) return
     message.success(t('auth.register.success'))
     // 注册已经成功了：跳转失败不该被 catch 成「注册失败」提示，那是误导
     await pushSafely(router, {
@@ -83,8 +89,13 @@ const handleSubmit = async () => {
       query: { ...redirectQuery.value, username }
     })
   } catch (error) {
-    if (!owner.current()) return
-    message.error(getApiErrorMessage(error, t('auth.errors.registerFailed')))
+    if (!current()) return
+    const key = failureMessageKey(error)
+    if (error instanceof ApiError && [400, 401, 409, 422].includes(error.statusCode)) {
+      message.error(t('auth.errors.registerFailed'))
+    } else {
+      message.error(t(key))
+    }
   } finally {
     loading.value = false
   }

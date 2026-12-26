@@ -67,6 +67,22 @@ test.describe('public site', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow')
   })
 
+  test('marks private HTML before hydration and localizes a missing path once', async ({
+    request
+  }) => {
+    for (const path of ['/account', '/workspace']) {
+      const response = await request.get(path)
+      expect(response.status()).toBe(200)
+      expect(response.headers()['x-robots-tag']).toContain('noindex')
+    }
+    const response = await request.get('/en/unlisted-review-page', {
+      headers: { accept: 'text/html' }
+    })
+    expect(response.status()).toBe(404)
+    const html = await response.text()
+    expect(html).toContain('/en/unlisted-review-page')
+    expect(html).not.toContain('/en/en/unlisted-review-page')
+  })
   test('switches locale by changing the public URL prefix', async ({ page }) => {
     await page.goto('/sign-in')
     await page.locator('.language-switcher__trigger').hover()

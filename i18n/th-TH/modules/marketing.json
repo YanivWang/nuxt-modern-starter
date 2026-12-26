@@ -5,7 +5,7 @@
   },
   "about": {
     "title": "สร้างมาเพื่อเว็บสาธารณะและ frontend SaaS แบบเบา",
-    "lead": "Nuxt Modern Starter เป็นฐาน Nuxt 4 ที่ใช้ซ้ำได้สำหรับหน้าการตลาด content hub และพื้นที่ผลิตภัณฑ์ที่รองรับ auth แบบเลือกได้",
+    "lead": "{siteName} เป็นฐาน Nuxt 4 ที่ใช้ซ้ำได้สำหรับหน้าการตลาด content hub และพื้นที่ผลิตภัณฑ์ที่รองรับ auth แบบเลือกได้",
     "mission": {
       "title": "พันธกิจของเรา",
       "body": "เราจัดความสามารถทั่วไปของเว็บสาธารณะ—i18n routing SEO หน้าเนื้อหา ตัวอย่าง auth และรูปแบบ deploy—เป็นจุดเริ่มต้นที่รันได้ เพื่อให้ทีมโฟกัสความต่างของผลิตภัณฑ์"
@@ -28,7 +28,7 @@
     }
   },
   "help": {
-    "title": "เรียนรู้การใช้ Nuxt Modern Starter",
+    "title": "เรียนรู้การใช้ {siteName}",
     "lead": "หน้านี้รวมคำถามทั่วไปเกี่ยวกับ setup i18n auth SEO และ deploy ขั้นตอน quick start และรายการทรัพยากรมาจาก i18n FAQ มาจาก local config ย้ายไป CMS หรือ backend API ได้ภายหลัง",
     "faqTitle": "คำถามที่พบบ่อย",
     "quickStart": {
@@ -49,7 +49,7 @@
     }
   },
   "news": {
-    "title": "รีลีสและบันทึก Nuxt Modern Starter",
+    "title": "รีลีสและบันทึก {siteName}",
     "lead": "ติดตามรีลีส starter แนวทาง deploy และคำแนะนำการขยาย หน้าเหล่านี้ยังสาธิตรายการ/รายละเอียดข่าว Article JSON-LD และกฎ cache SWR",
     "notFound": "ไม่พบบทความข่าวนี้",
     "archiveTitle": "คลังข่าว · หน้า {page}",

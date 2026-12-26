@@ -1,5 +1,6 @@
 <!-- 【文件职责】AboutView 对应的公开路由。 -->
 <script setup lang="ts">
+import { SITE_NAME } from '~~/config/site'
 import { AboutView } from '~/features/about'
 import { useI18n } from 'vue-i18n'
 const languageStore = useLanguageStore()
@@ -8,7 +9,7 @@ usePageSeo({
   path: '/about',
   locale: languageStore.currentLanguage,
   title: t('about.title'),
-  description: t('about.lead')
+  description: t('about.lead', { siteName: SITE_NAME })
 })
 </script>
 <template>

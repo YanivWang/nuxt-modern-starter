@@ -14,7 +14,7 @@
     - 被引用：搜索引擎爬虫、robots.txt Sitemap 声明
 
   【渲染 / 数据】
-    每次请求动态生成；新闻 slug 来自 GET /content/news（apiBase）；失败时用静态 fallback。
+    每次请求动态生成；新闻 slug 来自 GET /content/news（apiBase）；失败时只收录已知静态页面。
 
   【边界与注意】
     不含产品区与鉴权页 URL；公开页集合源自 config/site PUBLIC_PAGE_PATHS + config/routes 展开。
@@ -27,6 +27,6 @@ export default defineEventHandler(async (event) => {
   setHeader(event, 'content-type', 'application/xml; charset=utf-8')
   const runtimeConfig = useRuntimeConfig(event)
 
-  // apiBase 拉取新闻 slug 动态收录；失败时 seo.ts 回退 FALLBACK_NEWS_SLUGS
+  // apiBase 拉取新闻 slug 动态收录；失败时仅保留已知静态入口
   return buildSitemapXmlAsync(runtimeConfig.public.siteUrl, runtimeConfig.public.apiBase)
 })

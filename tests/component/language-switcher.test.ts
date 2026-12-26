@@ -15,7 +15,7 @@
     - mock：无（用真实 store 与真实 router）
 
   【渲染 / 数据】
-    客户端挂载；选项来自 config/site.ts SUPPORTED_LOCALES。
+    客户端挂载；选项来自 config/site.ts ACTIVE_LOCALES。
 
   【边界与注意】
     切换语言必须同时改 store 与（公开页）URL；产品区 URL 不变的分支由 locale-path 单测覆盖。
@@ -28,7 +28,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import LanguageSwitcher from '../../app/components/layout/LanguageSwitcher.vue'
-import { SITE_LOCALE_OPTIONS, SUPPORTED_LOCALES } from '../../config/site'
+import { SITE_LOCALE_OPTIONS, ACTIVE_LOCALES } from '../../config/site'
 import { resetComponentTestState } from './support'
 
 describe('LanguageSwitcher', () => {
@@ -38,7 +38,7 @@ describe('LanguageSwitcher', () => {
     const wrapper = await mountSuspended(LanguageSwitcher)
     const labels = wrapper.findAll('.language-option-list__label').map((node) => node.text())
 
-    expect(labels).toEqual(SUPPORTED_LOCALES.map((locale) => SITE_LOCALE_OPTIONS[locale].label))
+    expect(labels).toEqual(ACTIVE_LOCALES.map((locale) => SITE_LOCALE_OPTIONS[locale].label))
   })
 
   it('marks the active locale for assistive technology', async () => {
@@ -52,7 +52,7 @@ describe('LanguageSwitcher', () => {
   it('switches the UI locale when an option is chosen', async () => {
     const wrapper = await mountSuspended(LanguageSwitcher)
     const languageStore = useLanguageStore()
-    const englishIndex = SUPPORTED_LOCALES.indexOf('en-US')
+    const englishIndex = ACTIVE_LOCALES.indexOf('en-US')
 
     await wrapper.findAll('.language-option-list__item')[englishIndex]?.trigger('click')
     await flushPromises()
