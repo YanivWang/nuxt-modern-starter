@@ -2,6 +2,8 @@
 
 Nuxt Modern Starter is a Nuxt 4 foundation for multilingual SaaS applications. Its default journey covers registration, sign-in, a welcome workspace, profile editing and sign-out.
 
+See [initialization and module options](docs/usage.md) before cloning. No private packages are required by the default lockfile. Keep the entire upstream API snapshot when adding downstream endpoints. Use HTTP locally and set the real HTTPS origins before building for production.
+
 ## Quick Start
 
 ```bash
@@ -147,7 +149,7 @@ Run the full local quality gate:
 pnpm quality
 ```
 
-`pnpm quality` runs lint, format:check, stylelint, typecheck, i18n:check, build, and test. Build runs before test so output-budget tests inspect the latest `.output` assets. Husky pre-commit runs `lint-staged` only; the full gate runs in CI (`.github/workflows/quality.yml`).
+Run `pnpm quality` before committing. Also run `pnpm test:coverage`, `pnpm docs:build` and `pnpm test:e2e` for delivery. The browser command rebuilds the application.
 
 Then verify deployment samples:
 

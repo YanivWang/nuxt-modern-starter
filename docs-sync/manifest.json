@@ -1,6 +1,6 @@
 {
   "findCommand": "find app server config docker scripts nuxt.config.ts vitest.config.ts playwright.config.ts -type f \\( -name \"*.ts\" -o -name \"*.vue\" -o -name \"*.js\" -o -name \"*.mjs\" -o -name \"*.scss\" -o -name \"*.yaml\" -o -name \"*.conf\" \\) 2>/dev/null | sort",
-  "sourceFileCount": 143,
+  "sourceFileCount": 144,
   "docFileCount": 34,
   "sourceFiles": [
     {
@@ -978,6 +978,13 @@
     },
     {
       "path": "server/utils/rate-limit.ts",
+      "type": "ts",
+      "module": "server",
+      "batch": 7,
+      "hasHeaderComment": true
+    },
+    {
+      "path": "server/utils/readiness.ts",
       "type": "ts",
       "module": "server",
       "batch": 7,

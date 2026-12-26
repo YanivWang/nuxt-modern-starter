@@ -169,6 +169,7 @@
         "server/utils/client-ip.ts",
         "server/utils/logger.ts",
         "server/utils/rate-limit.ts",
+        "server/utils/readiness.ts",
         "server/utils/revalidate.ts",
         "server/utils/seo.ts"
       ]
@@ -192,5 +193,5 @@
       ]
     }
   ],
-  "totalFiles": 143
+  "totalFiles": 144
 }

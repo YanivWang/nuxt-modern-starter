@@ -28,7 +28,7 @@
 | `analyticsScriptSrc`     | 空                             | 为空时 analytics 插件静默跳过                                           |
 | `analyticsDeferMs`       | `3000`                         | 无效或非数字时回退 3000                                                 |
 
-`routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`ssr: false`）。
+`routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（默认 2 条，全部开启时为 6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`ssr: false`）。
 
 ## config/site.ts
 
@@ -40,8 +40,8 @@ SUPPORTED_LOCALES // 15 个内置 locale，默认 zh-CN
 SITE_LOCALE_PREFIX_MAP // zh-CN 使用无前缀 canonical，其余语言映射到 /en、/pt、/zh-hk 等
 SITE_HREFLANG_MAP // hreflang / html lang 来源
 SITE_LOCALE_OPTIONS // 语言选择器 label 与业务语言 id 来源
-PUBLIC_PAGE_PATHS // sitemap/hreflang 来源
-NAV_ITEMS // 公开页导航
+ACTIVE_LOCALES // 当前发布的语言
+OPTIONAL_PAGES // 可选页面开关
 DEFAULT_SEO // 默认 title/description/ogImage
 SITE_ORG // Organization JSON-LD：name、logo
 ```
@@ -51,11 +51,13 @@ SITE_ORG // Organization JSON-LD：name、logo
 ```ts
 productRoutePatterns // CSR 路由模式
 csrRouteRules
+PUBLIC_PAGE_PATHS // sitemap/hreflang 来源
+NAV_ITEMS // 公开页导航
 prerenderRoutes // 构建时静态化列表
 swrRouteRules // SWR 1h 缓存
-PRERENDER_BASE_PATHS // ['/', '/about', '/help']
+PRERENDER_BASE_PATHS // 默认只有首页
 PRERENDER_LOCALES // ['zh-CN', 'en-US']
-SWR_BASE_PATHS // ['/news']
+SWR_BASE_PATHS // 默认空，新闻开启时包含新闻根路径
 isProductPath() // 判断是否产品 URL
 localizedPath() // 公开页加语言前缀
 localizedProductPathToCanonical() // /en/workspace → /workspace

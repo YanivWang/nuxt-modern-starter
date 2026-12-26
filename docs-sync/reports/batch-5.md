@@ -1,8 +1,6 @@
-# Batch 5 Report: pages + feature-workspace
+# Batch 5 · pages + feature-workspace
 
-Generated: 2026-12-26（深度审阅 + doc-claims 证据）
-
-## 已读文件（14/14）
+## 源文件（14）
 
 - app/features/workspace/components/WorkspaceDashboard.vue
 - app/features/workspace/index.ts
@@ -19,40 +17,16 @@ Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 - app/pages/account.vue
 - app/pages/workspace/index.vue
 
-## 代码-文档对齐说明
+## 文档声明（2）
 
-- 「/docs/new 仅写首次保存创建」→ 补充 `WORKSPACE_NEW_PROJECT_ID`、`ensureDraftProject` 草稿流程
-- 「2s 自动保存无常量名」→ `EDITOR_AUTOSAVE_DEBOUNCE_MS` = 2000 写入 routing/deployment/index
-- 「测试规模 23/84」→ **32 文件 / 116 用例**（含 `doc-claims.test.ts`，与 `pnpm test` 一致）
+- **directory-002** feature 对外导出面为 index.ts，禁止跨 feature 深入 components
+- **code-placement-002** feature 的 index.ts 是对外唯一出口且只放视图级入口：workspace 的 barrel 导出 WorkspaceDashboard 供路由壳挂载
 
-## 文档变更
+## 声明与源码定位
 
-- docs-site/development/add-feature.md → workspace idle 预加载 editor
-- docs-site/architecture/routing.md → WORKSPACE_NEW_PROJECT_ID、ensureDraftProject、EDITOR_AUTOSAVE_DEBOUNCE_MS
-- docs-site/deployment/overview.md → 联调表补充草稿/自动保存符号
-- docs-site/index.md → EDITOR_AUTOSAVE_DEBOUNCE_MS
+| claim              | 文档                                  | evidenceHint                                             |
+| ------------------ | ------------------------------------- | -------------------------------------------------------- |
+| directory-002      | `docs-site/architecture/directory.md` | app/features/product-shell/config.ts:9 (productNavItems) |
+| code-placement-002 | `docs/code-placement.md`              | app/features/workspace/index.ts:2 (WorkspaceDashboard)   |
 
-## 注释变更
-
-- pages/index.vue: WebPage + Organization JSON-LD
-- pages/help.vue、about.vue、[...slug].vue 404
-- pages/pricing.vue、news/*、sign-in/sign-up、docs/[id].vue
-- editor/workspace composables 状态机
-- WorkspaceDashboard.vue: idle 预加载 editor route
-
-## doc-claims 证据（本批源码关联 2 条）
-
-| claim              | 文档                                  | evidenceHint                                              |
-| ------------------ | ------------------------------------- | --------------------------------------------------------- |
-| directory-002      | `docs-site/architecture/directory.md` | app/features/product-shell/config.ts:10 (productNavItems) |
-| code-placement-002 | `docs/code-placement.md`              | app/features/workspace/index.ts:2 (WorkspaceDashboard)    |
-
-## 代码-文档不一致项
-
-- 无（以代码为准；上表 claim 均已 enrich 行号校验）
-
-## 完成标准
-
-- [x] 已读文件数量 = 14
-- [x] doc-claims 关联符号可在源码定位（见上表 evidenceHint）
-- [x] `pnpm docs:sync:check --batch 5`
+请运行 `pnpm docs:sync:check --batch 5` 校验当前工作区。

@@ -130,3 +130,11 @@ Cache-Control: public, max-age=31536000, immutable
 ```
 
 Use this file as a deployment sample, not as a universal production config. The sample already enables basic `gzip` in `gateway.docker.conf`; real deployments should still add TLS, brotli or tuned compression, structured logging, upstream health checks, and platform-specific upstream configuration.
+
+## Production readiness and public origins
+
+`/healthz` reports process liveness. `/readyz` returns 503 and configuration names when required values are missing. In production both public URLs must be HTTPS. Replace example domains and loopback hosts. Use the site origin and a versioned API base ending in `/api/v1`. Enabled analytics needs a valid script URL and production news needs a revalidation secret. These probes make no upstream request.
+
+Prerendered HTML captures both public URLs. Set them before `pnpm build` or pass `NUXT_PUBLIC_SITE_URL` and `NUXT_PUBLIC_API_BASE` as Docker build arguments. Supply exactly those values again at startup. Changing only the running container leaves stale HTML and fails readiness. For Compose, replace the public values in the production environment layer before building and verify the resolved configuration. Pass real secrets only at runtime.
+
+Run `pnpm docker:build` to validate the template. A default sample image can build and be live while remaining unready for production traffic. Through the reverse proxy, verify the canonical URL, sitemap origin, sign-in page, authenticated deep links, and an unknown path returning HTTP 404 and noindex.

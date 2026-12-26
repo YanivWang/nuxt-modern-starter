@@ -21,21 +21,14 @@
 */
 import { defineEventHandler, setHeader, setResponseStatus } from 'h3'
 import { useRuntimeConfig } from '#imports'
+import { readinessIssues } from '../utils/readiness'
 
 export default defineEventHandler((event) => {
   setHeader(event, 'cache-control', 'no-store')
 
   const config = useRuntimeConfig(event)
-  // 缺失项一起返回，避免运维改一个变量、重启、再发现还差一个
-  const missing: string[] = []
-
-  if (!config.public.apiBase) {
-    missing.push('NUXT_PUBLIC_API_BASE')
-  }
-
-  if (!config.public.siteUrl) {
-    missing.push('NUXT_PUBLIC_SITE_URL')
-  }
+  // 在启动时替换环境变量不会更新预渲染 HTML，需要与构建地址比对。
+  const missing = readinessIssues(config.public, config.revalidateSecret, config.renderedUrls)
 
   if (missing.length > 0) {
     setResponseStatus(event, 503)

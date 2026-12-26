@@ -35,32 +35,11 @@ usePageSeo({
 
 ### 2. 注册公开路径
 
-`config/site.ts`：
+在 `config/routes.ts` 的 `pageRules` 声明路径、模块、界面或正文语言、收录范围和渲染方式。`PUBLIC_PAGE_PATHS` 和 `NAV_ITEMS` 是派生结果。可选页面还需在 `config/site.ts` 增加开关，并检查 `enabledPageFile` 能同时过滤列表与详情。
 
-```ts
-export const PUBLIC_PAGE_PATHS = ['/', '/pricing', '/about', '/help', '/news', '/my-page']
-export const NAV_ITEMS = [
-  // ...
-  { labelKey: 'nav.myPage', path: '/my-page' }
-]
-```
+### 3. 核对渲染策略
 
-### 3. 配置渲染策略（可选）
-
-`config/routes.ts`：
-
-两条规则都由「基础路径 × 语言」展开，所以只需要往对应的基础路径数组里加一项：
-
-```ts
-// 静态化：会为 PRERENDER_LOCALES（zh-CN、en-US）各生成一条
-export const PRERENDER_BASE_PATHS = ['/', '/about', '/help', '/my-page'] as const
-
-// 或 SWR：会为全部 15 种语言各生成「裸路径 + 子树」两条
-export const SWR_BASE_PATHS = ['/news', '/my-page'] as const
-```
-
-不要直接改 `prerenderRoutes` / `swrRouteRules` —— 它们是上面两个数组的派生结果。
-改完同步 `tests/unit/seo-routes.test.ts`。
+分别检查 `prerenderRoutes`、`swrRouteRules`、`publicLocalizedPaths`。页面只挂视图。请求实现在 `app/api/`，业务逻辑放在 feature。
 
 ### 4. 补充 i18n
 

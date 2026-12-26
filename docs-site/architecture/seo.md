@@ -47,7 +47,7 @@ Organization JSON-LD 使用 `config/site.ts` 中的 `SITE_ORG`（`name`、`logo`
 
 生成逻辑：`server/utils/seo.ts` + `config/routes.ts` 的 `publicLocalizedPaths()`
 
-新闻 slug 从 API 拉取（`fetchNewsSlugs`）；失败时使用 fallback：`starter-release`、`deployment-guide`、`i18n-routing`、`auth-module`。
+开启新闻后由 `fetchNewsSlugs` 请求分页数据，只收录有效文章地址。失败时保留静态入口，不生成示例文章，也不缓存失败结果。关闭新闻时不会发起请求。
 
 **排除项**：`/workspace`、`/account`、`/sign-in`、`/sign-up`
 

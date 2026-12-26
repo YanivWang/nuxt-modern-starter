@@ -1,8 +1,6 @@
-# Batch 7 Report: server + assets/styles
+# Batch 7 · server + assets/styles
 
-Generated: 2026-12-26（深度审阅 + doc-claims 证据）
-
-## 已读文件（24/24）
+## 源文件（25）
 
 - app/assets/styles/main.scss
 - app/assets/styles/patterns/_home.scss
@@ -26,41 +24,26 @@ Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 - server/utils/client-ip.ts
 - server/utils/logger.ts
 - server/utils/rate-limit.ts
+- server/utils/readiness.ts
 - server/utils/revalidate.ts
 - server/utils/seo.ts
 
-## 代码-文档对齐说明
+## 文档声明（5）
 
-- 「revalidate 503 未指 runtimeConfig」→ `docs/deployment.md` 写明 `revalidateSecret` 未设则 503
-- 「SCSS token 无头注释」→ tokens/patterns 六文件补【文件职责】
+- **dataflow-008** SWR 按需失效 POST /api/revalidate，Header x-revalidate-secret
+- **seo-001** sitemap 含公开页，排除 sign-in/sign-up 与产品路由
+- **overview-002** 中间件顺序：server canonical-path → locale.global → 命名 auth
+- **env-002** 未配置 revalidateSecret 时 POST /api/revalidate 返回 503
+- **docs-deploy-002** NUXT_REVALIDATE_SECRET 未配置时 revalidate 503
 
-## 文档变更
-
-- docs/deployment.md → runtimeConfig.revalidateSecret 503 说明
-
-## 注释变更
-
-- SCSS tokens/patterns 六文件【文件职责】头注释
-- server/api/revalidate.post.ts: 503/401/400 分支
-- server/routes/robots.txt.ts、sitemap.xml.ts: 动态 SEO 路由
-- server/utils/revalidate.ts、seo.ts
-
-## doc-claims 证据（本批源码关联 5 条）
+## 声明与源码定位
 
 | claim           | 文档                                  | evidenceHint                                                                                                                         |
 | --------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | dataflow-008    | `docs-site/architecture/data-flow.md` | nuxt.config.ts:3 (revalidateSecret)                                                                                                  |
-| seo-001         | `docs-site/architecture/seo.md`       | config/routes.ts:1 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)                                                          |
+| seo-001         | `docs-site/architecture/seo.md`       | config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)                                                            |
 | overview-002    | `docs-site/architecture/overview.md`  | app/middleware/locale.global.ts:16 (localizedProductPathToCanonical); app/middleware/locale.global.ts:4 (resolveLocaleRouteDecision) |
-| env-002         | `docs-site/deployment/env.md`         | server/api/revalidate.post.ts:49 (revalidateSecret)                                                                                  |
-| docs-deploy-002 | `docs/deployment.md`                  | server/api/revalidate.post.ts:49 (revalidateSecret)                                                                                  |
+| env-002         | `docs-site/deployment/env.md`         | server/api/revalidate.post.ts:50 (revalidateSecret)                                                                                  |
+| docs-deploy-002 | `docs/deployment.md`                  | server/api/revalidate.post.ts:50 (revalidateSecret)                                                                                  |
 
-## 代码-文档不一致项
-
-- 无（以代码为准；上表 claim 均已 enrich 行号校验）
-
-## 完成标准
-
-- [x] 已读文件数量 = 24
-- [x] doc-claims 关联符号可在源码定位（见上表 evidenceHint）
-- [x] `pnpm docs:sync:check --batch 7`
+请运行 `pnpm docs:sync:check --batch 7` 校验当前工作区。

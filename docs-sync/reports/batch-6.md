@@ -1,8 +1,6 @@
-# Batch 6 Report: account, auth, shell and other features
+# Batch 6 · account, auth, shell and other features
 
-Generated: 2026-12-26（深度审阅 + doc-claims 证据）
-
-## 已读文件（28/28）
+## 源文件（28）
 
 - app/features/about/components/AboutView.vue
 - app/features/about/index.ts
@@ -33,32 +31,14 @@ Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 - app/features/product-shell/config.ts
 - app/features/product-shell/index.ts
 
-## 代码-文档对齐说明
+## 文档声明（1）
 
-- 「product-shell 与 account-shell 混述」→ 分拆 footer/nav 职责；product-shell footer 链公开定价页
+- **directory-002** feature 对外导出面为 index.ts，禁止跨 feature 深入 components
 
-## 文档变更
+## 声明与源码定位
 
-- 本批关联 doc-claims 已核对，文档正文无漂移需修改
+| claim         | 文档                                  | evidenceHint                                             |
+| ------------- | ------------------------------------- | -------------------------------------------------------- |
+| directory-002 | `docs-site/architecture/directory.md` | app/features/product-shell/config.ts:9 (productNavItems) |
 
-## 注释变更
-
-- product-shell/config.ts: footer 定价链公开页
-- ProductShell.vue: navIconMap 与 localePath
-- AccountShell.vue: 与 product-shell 职责分离
-
-## doc-claims 证据（本批源码关联 1 条）
-
-| claim         | 文档                                  | evidenceHint                                              |
-| ------------- | ------------------------------------- | --------------------------------------------------------- |
-| directory-002 | `docs-site/architecture/directory.md` | app/features/product-shell/config.ts:10 (productNavItems) |
-
-## 代码-文档不一致项
-
-- 无（以代码为准；上表 claim 均已 enrich 行号校验）
-
-## 完成标准
-
-- [x] 已读文件数量 = 28
-- [x] doc-claims 关联符号可在源码定位（见上表 evidenceHint）
-- [x] `pnpm docs:sync:check --batch 6`
+请运行 `pnpm docs:sync:check --batch 6` 校验当前工作区。

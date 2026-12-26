@@ -102,3 +102,7 @@ VitePress 文档站由 `.github/workflows/deploy-docs.yml` 自动部署：
 
 - [环境变量](/deployment/env)
 - [Docker](/deployment/docker)
+
+## 上线探针
+
+`/healthz` 只检查进程。`/readyz` 在生产配置缺失、使用示例域名或本机地址、API 前缀错误时返回 503。站点和 API 的公开地址必须在构建和启动时一致，否则预渲染内容会指向旧地址。启用统计时提供脚本地址，启用新闻时在运行期注入失效密钥。通过网关验证首页规范地址、受保护页面直达和未匹配路径的 404。

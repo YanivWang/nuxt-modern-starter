@@ -29,7 +29,7 @@ The Nuxt 4 starter separates anonymous rendering, authentication, and private ap
 - `app/plugins`: startup hooks such as `auth.client.ts` session hydration (client-only so prerendered and SWR-cached HTML never depends on who is signed in), `i18n.ts` setup, `attribution.client.ts` first-load and SPA attribution capture, and `analytics.client.ts` deferred third-party script loading behind env guards.
 - `app/assets/styles` contains shared tokens and page patterns.
 - `config`: site metadata, route lists, auth constants, theme tokens, SWR cache driver selection (`cache.ts`), and typed local content.
-- `config/site.ts`: site metadata, supported locales, navigation, and `PUBLIC_PAGE_PATHS` (`/`, `/pricing`, `/about`, `/help`, `/news`). Sign-in and sign-up are intentionally excluded.
+- `config/site.ts` owns identity, locale selection, optional modules, legal links and login destination. `config/routes.ts` derives `PUBLIC_PAGE_PATHS`, `NAV_ITEMS`, rendering and indexing from `pageRules`.
 - `config/auth.ts`: auth endpoint paths, cookie keys, token max ages, auth route meta types, and frontend redirect constants (`AUTH_REDIRECTS.login = '/sign-in'`).
 - `config/routes.ts`: public/product path helpers, prerender/SWR/CSR route rule sources, and localized product URL canonicalization (`isProductPath`, `localizedProductPathToCanonical`).
 - `config/content/faq.ts`: typed local FAQ content consumed by `~/api/public`.
@@ -44,8 +44,8 @@ The Nuxt 4 starter separates anonymous rendering, authentication, and private ap
 Route rendering is centralized in `nuxt.config.ts` through `config/routes.ts`:
 
 - Default public routes: SSR.
-- `prerenderRoutes`: build-time static HTML for selected public pages such as `/`, `/about`, `/help`, and their `/en` variants.
-- `swrRouteRules`: SSR with 1-hour SWR cache, expanded from `SWR_BASE_PATHS` across every supported locale. Each base path registers **both** the bare path and the subtree (`/news` and `/news/**`): Nitro registers a dedicated cached handler per SWR rule, and h3's router does not match `/news/**` against `/news`. `/pricing` and `/en/pricing` use default SSR (no SWR).
+- `prerenderRoutes` includes the home page for selected markets. About and help join the static set when enabled.
+- `swrRouteRules` is empty by default. Enabling news registers the base route and subtree for each active UI locale with a one-hour TTL. Only translated content URLs are indexed.
 - `csrRouteRules` covers the workspace and account.
 
 News SWR pages can also be invalidated on demand through `POST /api/revalidate` when `NUXT_REVALIDATE_SECRET` is configured. This avoids waiting for the 1-hour TTL after CMS/API content changes.

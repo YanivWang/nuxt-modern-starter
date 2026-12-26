@@ -1,5 +1,29 @@
 # Usage
 
+## Initialize a downstream product
+
+1. Start with an independent clone and its lockfile. Give the package and `PROJECT_ID` new, stable names. `preferenceKey` namespaces authentication cookies, the UI language and theme. Changing it signs existing users out. Use `pnpm install --frozen-lockfile` using the versions pinned by `.nvmrc` and `package.json`.
+2. Replace `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_LOGO`, `SITE_ORG`, `DEFAULT_SITE_URL`, `DEFAULT_SEO.ogImage` and `LEGAL_LINKS` in `config/site.ts`. Supply your own public logo and share image. Review localized descriptions, account copy, the footer and legal URLs. Empty legal links are hidden.
+3. Choose `ACTIVE_LOCALES` from the available translations. Include `DEFAULT_LOCALE`. Use `LOGIN_DESTINATION` for a protected route registered in `pageRules`. Keep URLs language-neutral in the product area. Check both a plain sign-in and a direct visit with a query and fragment.
+4. Set `NUXT_PUBLIC_SITE_URL` and `NUXT_PUBLIC_API_BASE` in the chosen environment. The API URL ends in `/api/v1`. Use HTTP for development. Use HTTPS in production and supply the same public values during build and startup. Keep credentials out of the tracked examples.
+5. The baseline uses POST register, login, refresh and logout, GET me, and GET and PATCH me/profile. Check nickname persistence after a new login with the original username. The complete upstream specification stays in `contracts/openapi.yaml`. Run `pnpm contract:sync` only when intentionally updating the snapshot.
+6. Register new product endpoints in `app/api/`. Add a view, page, authenticated route rule, product menu and translations in the downstream repository. Adapt the product-specific routing and locale assertions to the actual published set. Preserve the shared session, HTTP and dependency rules.
+
+## Optional modules
+
+Set `OPTIONAL_PAGES` in `config/site.ts` and rebuild. Each module defaults to off. Inspect navigation, direct visits, canonical URLs, alternate links and sitemap entries in a separate build. Disabled routes must return 404.
+
+| Module      | Source and requirements                                                                                                                  | Rendering                                   |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| About       | Localized marketing copy for active UI languages                                                                                         | Prerendered for selected markets            |
+| Help        | Local FAQ in `config/content/faq.ts`                                                                                                     | Prerendered for available content languages |
+| News        | Anonymous list and detail API calls, valid slugs and pagination. Provide `NUXT_REVALIDATE_SECRET` at runtime for production invalidation | SWR                                         |
+| Pricing     | Anonymous pricing API. The help link is conditional                                                                                      | SSR                                         |
+| Attribution | Define `ATTRIBUTION_CONSUMER` only with a real local consumer. The default installs no listener and writes no campaign data              | Client                                      |
+| Analytics   | Enable the analytics flag, configure the script URL and review CSP and consent                                                           | Client                                      |
+
+Help, news and pricing publish only actual content translations, currently zh-CN and en-US intersected with the active locales. Requests for unsupported content languages must not create fictitious alternate links. Run `pnpm test:e2e` after switching modes.
+
 ## Release Quality Gate
 
 Before tagging, deploying, or running `pnpm docker:up`, run the full local quality gate:
@@ -8,7 +32,7 @@ Before tagging, deploying, or running `pnpm docker:up`, run the full local quali
 pnpm quality
 ```
 
-`pnpm quality` runs `lint`, `format:check`, `stylelint`, `typecheck`, `i18n:check`, `build`, and `test`. Build runs before test so output-budget tests inspect the latest `.output` assets. Husky pre-commit runs `lint-staged` only. The full gate belongs to CI (`.github/workflows/quality.yml` runs `pnpm docs:sync:check` and `pnpm quality`); duplicating it in the commit hook costs tens of seconds per commit without catching anything CI would miss.
+`pnpm quality` runs lint, registry, formatting, styles, types, translation, dependency, API contract and documentation checks before building and testing. Check coverage, browser flows and the documentation build separately.
 
 Typical release flow:
 
@@ -17,7 +41,7 @@ pnpm quality
 pnpm docker:up
 ```
 
-`pnpm build` reads the tracked `.env.prod` baseline. Sitemap generation falls back to local slugs when the content API is unavailable, so the quality gate does not depend on a live backend.
+`pnpm build` reads the tracked `.env.prod` baseline. Disabled content modules make no requests. When news is enabled, an upstream error omits article URLs and archive pages from the sitemap until a successful read.
 
 ## Add a Page
 

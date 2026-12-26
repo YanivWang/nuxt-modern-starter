@@ -22,6 +22,8 @@ UI 语言由 Pinia `languageStore` 控制，与 URL 路径解耦。
 
 ## 渲染策略
 
+默认仅预渲染中英文首页。下表列出开启对应模块后的行为。
+
 配置来源：`config/routes.ts` → `nuxt.config.ts` 的 `routeRules`。
 
 | 策略                 | 路由                                 | 行为                                | 适用场景                   |
@@ -32,7 +34,7 @@ UI 语言由 Pinia `languageStore` 控制，与 URL 路径解耦。
 | **CSR** `ssr: false` | `/workspace`、`/account`             | 纯客户端渲染                        | 强交互、依赖 session       |
 
 ```ts
-// config/routes.ts（摘要）
+// config/routes.ts 派生结果示意，以下假设四项可选模块全部启用
 export const productRoutePatterns = ['/workspace', '/account']
 export const prerenderRoutes = ['/', '/about', '/help', '/en', '/en/about', '/en/help']
 // 每条 SWR 根路径必须同时注册裸路径与子树：
@@ -95,7 +97,7 @@ Nitro 升级导致算法漂移时会红 —— 这条风险由该测试在 CI �
 
 - 第 1 页的 canonical 是 `/news`，`/news/page/1` 由 `canonicalRequestPath` 301 折回。
   两个 URL 同内容会被当成重复内容收录，归档分页必须只有一个入口。
-- 第 2 页起自指 canonical，并照常输出全部 15 种语言的 hreflang。
+- 第 2 页起自指 canonical，并只输出实际正文语言的 hreflang。
 - 非法页码（`0`、负数、`01`、小数、超出总页数）一律 404，不夹到最近一页 ——
   夹取会让任意 `/news/page/9999` 都返回 200，等于给爬虫制造无限份重复内容。
 - 每页条数由 `config/routes.ts` 的 `NEWS_PAGE_SIZE` 决定，页面与 sitemap 共用同一个值。
@@ -160,7 +162,7 @@ flowchart TD
 定义在 `config/site.ts`：
 
 ```ts
-export const PUBLIC_PAGE_PATHS = ['/', '/pricing', '/about', '/help', '/news']
+export const PUBLIC_PAGE_PATHS = activeRules.filter((rule) => rule.indexed).map((rule) => rule.path)
 ```
 
 用途：
@@ -176,7 +178,7 @@ export const PUBLIC_PAGE_PATHS = ['/', '/pricing', '/about', '/help', '/news']
 ### 公开页
 
 - [ ] 文件放在 `app/pages/[[language]]/`
-- [ ] 加入 `PUBLIC_PAGE_PATHS`（若需 SEO/sitemap）
+- [ ] 在 `pageRules` 登记并核对 `PUBLIC_PAGE_PATHS`
 - [ ] 在 `config/routes.ts` 配置 prerender 或 SWR（若需要）
 - [ ] 调用 `usePageSeo()`
 - [ ] 内部链接用 `localePath()`

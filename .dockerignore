@@ -13,3 +13,9 @@ logs
 !.env.prod
 !.env.test
 .DS_Store
+
+.pnpm-store
+test-results
+playwright-report
+docs-site/.vitepress/cache
+docs-site/.vitepress/dist

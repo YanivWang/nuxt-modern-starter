@@ -90,7 +90,7 @@ const publicNewsArchivePaths = (totalArticles: number, pageSize: number) => {
  *
  */
 const NEWS_SLUGS_TTL_MS = 60 * 60 * 1000
-let newsSlugsCache: { slugs: string[]; expiresAt: number } | null = null
+let newsSlugsCache: (NewsIndex & { expiresAt: number }) | null = null
 
 /**
  * 单次请求的条数，取后端 limit 上限。
@@ -110,7 +110,7 @@ const NEWS_SLUGS_MAX_PAGES = 50
 
 export type NewsIndex = {
   slugs: string[]
-  /** 文章总数，用于算出归档页数；fallback 时等于 slugs.length。 */
+  /** 归档页数按服务端总数计算，过滤不合法的 slug 不改变归档分页。 */
   total: number
 }
 
@@ -124,7 +124,7 @@ export type NewsIndex = {
 export const fetchNewsSlugs = async (apiBase: string, now = Date.now()): Promise<NewsIndex> => {
   if (!OPTIONAL_PAGES.news) return { slugs: [], total: 0 }
   if (newsSlugsCache && newsSlugsCache.expiresAt > now) {
-    return { slugs: [...newsSlugsCache.slugs], total: newsSlugsCache.slugs.length }
+    return { slugs: [...newsSlugsCache.slugs], total: newsSlugsCache.total }
   }
 
   try {
@@ -151,11 +151,11 @@ export const fetchNewsSlugs = async (apiBase: string, now = Date.now()): Promise
       offset += response.data.articles.length
     }
 
-    newsSlugsCache = { slugs, expiresAt: now + NEWS_SLUGS_TTL_MS }
+    newsSlugsCache = { slugs, total, expiresAt: now + NEWS_SLUGS_TTL_MS }
 
     return { slugs: [...slugs], total }
   } catch {
-    // API 不可用时用静态 fallback，保证 sitemap 仍可生成；不写缓存，后端恢复后立即回到真实数据
+    // API 不可用时仅列出已发布的静态入口。失败不写缓存。
     return { slugs: [], total: 0 }
   }
 }

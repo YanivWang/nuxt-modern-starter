@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-30T15:09:51.924Z",
+  "generatedAt": "2026-12-26T08:04:21.241Z",
   "description": "Verifiable documentation claims mapped to source symbols and files.",
   "claims": [
     {
@@ -29,7 +29,7 @@
     {
       "id": "routing-004",
       "docFile": "docs-site/architecture/routing.md",
-      "claim": "prerender 路由为 /、/about、/help 及 /en、/en/about、/en/help",
+      "claim": "默认预渲染首页，开启关于与帮助后加入对应地址",
       "symbols": ["prerenderRoutes", "publicLocalizedPaths"],
       "sourceFiles": ["config/routes.ts", "nuxt.config.ts"],
       "evidenceHint": "config/routes.ts:10 (prerenderRoutes); config/routes.ts:4 (publicLocalizedPaths)"
@@ -37,7 +37,7 @@
     {
       "id": "routing-005",
       "docFile": "docs-site/architecture/routing.md",
-      "claim": "SWR 3600s 路由为 /news/** 及非默认语言前缀变体",
+      "claim": "开启新闻后 SWR 3600s 路由为 /news/** 及非默认语言前缀变体",
       "symbols": ["swrRouteRules"],
       "sourceFiles": ["config/routes.ts", "nuxt.config.ts"],
       "evidenceHint": "config/routes.ts:10 (swrRouteRules)"
@@ -45,10 +45,10 @@
     {
       "id": "routing-006",
       "docFile": "docs-site/architecture/routing.md",
-      "claim": "/pricing 走默认 SSR，不在 prerender 或 SWR 列表中",
+      "claim": "启用后 /pricing 走默认 SSR，不在 prerender 或 SWR 列表中",
       "symbols": ["PUBLIC_PAGE_PATHS", "prerenderRoutes", "swrRouteRules"],
       "sourceFiles": ["config/site.ts", "config/routes.ts", "nuxt.config.ts"],
-      "evidenceHint": "config/routes.ts:1 (PUBLIC_PAGE_PATHS); config/routes.ts:10 (prerenderRoutes); config/routes.ts:10 (swrRouteRules)"
+      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:10 (prerenderRoutes); config/routes.ts:10 (swrRouteRules)"
     },
     {
       "id": "routing-007",
@@ -56,7 +56,7 @@
       "claim": "PUBLIC_PAGE_PATHS 不含 /sign-in、/sign-up",
       "symbols": ["PUBLIC_PAGE_PATHS"],
       "sourceFiles": ["config/site.ts", "config/routes.ts"],
-      "evidenceHint": "config/routes.ts:1 (PUBLIC_PAGE_PATHS)"
+      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS)"
     },
     {
       "id": "routing-008",
@@ -136,7 +136,7 @@
       "claim": "NUXT_PUBLIC_API_BASE 已含 /api 前缀",
       "symbols": ["apiBase"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:106 (apiBase)"
+      "evidenceHint": "nuxt.config.ts:59 (apiBase)"
     },
     {
       "id": "dataflow-008",
@@ -232,7 +232,7 @@
       "claim": "默认 Node server 端口 3000，API base http://localhost:2027/api",
       "symbols": ["apiBase", "siteUrl"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:106 (apiBase); nuxt.config.ts:107 (siteUrl)"
+      "evidenceHint": "nuxt.config.ts:59 (apiBase); nuxt.config.ts:60 (siteUrl)"
     },
     {
       "id": "config-001",
@@ -256,7 +256,7 @@
       "claim": "sitemap 含公开页，排除 sign-in/sign-up 与产品路由",
       "symbols": ["PUBLIC_PAGE_PATHS", "isProductPath"],
       "sourceFiles": ["config/site.ts", "config/routes.ts", "server/routes/sitemap.xml.ts"],
-      "evidenceHint": "config/routes.ts:1 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)"
+      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)"
     },
     {
       "id": "config-002",
@@ -269,7 +269,7 @@
     {
       "id": "config-003",
       "docFile": "docs-site/reference/config.md",
-      "claim": "prerenderRoutes 仅 6 条：/、/about、/help 及 /en 变体",
+      "claim": "prerenderRoutes 默认中英文首页，开启全部页面时 6 条",
       "symbols": ["prerenderRoutes"],
       "sourceFiles": ["config/routes.ts"],
       "evidenceHint": "config/routes.ts:10 (prerenderRoutes)"
@@ -280,7 +280,7 @@
       "claim": "runtimeConfig.public.apiBase 默认 http://localhost:2027/api",
       "symbols": ["apiBase"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:106 (apiBase)"
+      "evidenceHint": "nuxt.config.ts:59 (apiBase)"
     },
     {
       "id": "i18n-001",
@@ -356,7 +356,7 @@
       "claim": "feature 对外导出面为 index.ts，禁止跨 feature 深入 components",
       "symbols": ["productNavItems"],
       "sourceFiles": ["app/features/product-shell/config.ts", "app/features/workspace/index.ts"],
-      "evidenceHint": "app/features/product-shell/config.ts:10 (productNavItems)"
+      "evidenceHint": "app/features/product-shell/config.ts:9 (productNavItems)"
     },
     {
       "id": "index-001",
@@ -388,12 +388,12 @@
       "claim": "联调默认 NUXT_PUBLIC_API_BASE=http://localhost:2027/api",
       "symbols": ["apiBase"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:106 (apiBase)"
+      "evidenceHint": "nuxt.config.ts:59 (apiBase)"
     },
     {
       "id": "guide-ov-001",
       "docFile": "docs-site/guide/overview.md",
-      "claim": "Vitest 44 个测试文件、313 个用例",
+      "claim": "Vitest 45 个测试文件、318 个用例",
       "symbols": ["include"],
       "sourceFiles": ["vitest.config.ts"],
       "evidenceHint": "vitest.config.ts:4 (include)"
@@ -412,7 +412,7 @@
       "claim": "新公开页须加入 PUBLIC_PAGE_PATHS",
       "symbols": ["PUBLIC_PAGE_PATHS"],
       "sourceFiles": ["config/site.ts", "config/routes.ts"],
-      "evidenceHint": "config/routes.ts:1 (PUBLIC_PAGE_PATHS)"
+      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS)"
     },
     {
       "id": "addpage-002",
@@ -460,7 +460,7 @@
       "claim": "pnpm quality 含 i18n:check",
       "symbols": ["i18n:check"],
       "sourceFiles": ["package.json"],
-      "evidenceHint": "package.json:38 (i18n:check)"
+      "evidenceHint": "package.json:40 (i18n:check)"
     },
     {
       "id": "conv-002",
@@ -484,7 +484,7 @@
       "claim": "quality 门禁：lint → format:check → stylelint → typecheck → i18n:check → build → test",
       "symbols": ["quality"],
       "sourceFiles": ["package.json"],
-      "evidenceHint": "package.json:51 (quality)"
+      "evidenceHint": "package.json:54 (quality)"
     },
     {
       "id": "scripts-001",
@@ -500,7 +500,7 @@
       "claim": "pnpm docs:sync:check 校验 manifest 与 doc-claims",
       "symbols": ["docs:sync:check"],
       "sourceFiles": ["package.json"],
-      "evidenceHint": "package.json:30 (docs:sync:check)"
+      "evidenceHint": "package.json:32 (docs:sync:check)"
     },
     {
       "id": "env-001",
@@ -508,7 +508,7 @@
       "claim": "auth cookie secure 当 appEnv === production 或 siteUrl 是 https",
       "symbols": ["tokenCookieOptions", "requiresSecureCookie", "appEnv", "siteUrl"],
       "sourceFiles": ["app/utils/auth-session.ts", "nuxt.config.ts"],
-      "evidenceHint": "app/utils/auth-session.ts:52 (tokenCookieOptions); app/utils/auth-session.ts:49 (requiresSecureCookie)"
+      "evidenceHint": "app/utils/auth-session.ts:12 (tokenCookieOptions); app/utils/auth-session.ts:12 (requiresSecureCookie); app/utils/auth-session.ts:16 (appEnv); app/utils/auth-session.ts:16 (siteUrl)"
     },
     {
       "id": "env-002",
@@ -516,7 +516,7 @@
       "claim": "未配置 revalidateSecret 时 POST /api/revalidate 返回 503",
       "symbols": ["revalidateSecret"],
       "sourceFiles": ["server/api/revalidate.post.ts", "nuxt.config.ts"],
-      "evidenceHint": "server/api/revalidate.post.ts:49 (revalidateSecret)"
+      "evidenceHint": "server/api/revalidate.post.ts:50 (revalidateSecret)"
     },
     {
       "id": "docker-001",
@@ -532,7 +532,7 @@
       "claim": "pnpm docker:up 使用 .env.prod",
       "symbols": ["docker:up"],
       "sourceFiles": ["package.json"],
-      "evidenceHint": "package.json:25 (docker:up)"
+      "evidenceHint": "package.json:27 (docker:up)"
     },
     {
       "id": "nginx-001",
@@ -564,7 +564,7 @@
       "claim": "SFC 自动注入 tokens/_variables.scss",
       "symbols": ["additionalData"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:97 (additionalData)"
+      "evidenceHint": "nuxt.config.ts:100 (additionalData)"
     },
     {
       "id": "pinia-001",
@@ -588,7 +588,7 @@
       "claim": "色值唯一源 config/theme-palette.json，pnpm generate:theme 生成 SCSS",
       "symbols": ["generate:theme"],
       "sourceFiles": ["package.json", "scripts/generate-theme-scss.mjs"],
-      "evidenceHint": "package.json:37 (generate:theme)"
+      "evidenceHint": "package.json:39 (generate:theme)"
     },
     {
       "id": "styles-002",
@@ -596,7 +596,7 @@
       "claim": "useTheme 调用 applyThemeCssVariables 同步 --app-*",
       "symbols": ["applyThemeCssVariables"],
       "sourceFiles": ["config/theme.ts", "app/composables/useTheme.ts"],
-      "evidenceHint": "config/theme.ts:149 (applyThemeCssVariables)"
+      "evidenceHint": "config/theme.ts:144 (applyThemeCssVariables)"
     },
     {
       "id": "ts-ov-001",
@@ -636,7 +636,7 @@
       "claim": "antd extractStyle: true 用于 SSR",
       "symbols": ["extractStyle"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:122 (extractStyle)"
+      "evidenceHint": "nuxt.config.ts:125 (extractStyle)"
     },
     {
       "id": "antd-doc-002",
@@ -668,7 +668,7 @@
       "claim": "pnpm quality 含 i18n:check 与 build",
       "symbols": ["quality"],
       "sourceFiles": ["package.json"],
-      "evidenceHint": "package.json:51 (quality)"
+      "evidenceHint": "package.json:54 (quality)"
     },
     {
       "id": "docs-usage-002",
@@ -676,7 +676,7 @@
       "claim": "getFaqItems 读取 config/content/faq.ts",
       "symbols": ["getFaqItems", "faqItems"],
       "sourceFiles": ["app/api/public.ts", "config/content/faq.ts"],
-      "evidenceHint": "app/api/public.ts:10 (getFaqItems); app/api/public.ts:24 (faqItems)"
+      "evidenceHint": "app/api/public.ts:10 (getFaqItems); app/api/public.ts:27 (faqItems)"
     },
     {
       "id": "docs-deploy-001",
@@ -692,7 +692,7 @@
       "claim": "NUXT_REVALIDATE_SECRET 未配置时 revalidate 503",
       "symbols": ["revalidateSecret"],
       "sourceFiles": ["server/api/revalidate.post.ts"],
-      "evidenceHint": "server/api/revalidate.post.ts:49 (revalidateSecret)"
+      "evidenceHint": "server/api/revalidate.post.ts:50 (revalidateSecret)"
     },
     {
       "id": "readme-001",
@@ -708,7 +708,7 @@
       "claim": "pnpm docs:sync:check 文档与代码一致性校验",
       "symbols": ["docs:sync:check"],
       "sourceFiles": ["package.json"],
-      "evidenceHint": "package.json:30 (docs:sync:check)"
+      "evidenceHint": "package.json:32 (docs:sync:check)"
     },
     {
       "id": "code-placement-001",
@@ -730,8 +730,8 @@
   "requiredClaimsPerDoc": 2,
   "claimCount": 90,
   "docCoverage": {
-    "total": 33,
-    "covered": 33,
+    "total": 34,
+    "covered": 34,
     "missing": []
   }
 }

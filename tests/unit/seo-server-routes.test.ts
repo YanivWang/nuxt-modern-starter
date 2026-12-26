@@ -10,7 +10,7 @@
 
   【依赖关系】
     - 依赖：server/utils/seo.ts
-    - mock：无（news slug 用 fallback）
+    - mock：隔离的分页响应和失败场景
 
   【渲染 / 数据】
     无
@@ -87,6 +87,19 @@ describe('news slug cache', () => {
     data: {
       articles: slugs.map((slug) => ({ slug })),
       pagination: { total, limit: 100, offset, hasMore: offset + slugs.length < total }
+    }
+  })
+
+  it('keeps the API archive count on cache hits even when invalid slugs have been filtered', async () => {
+    const fetch = vi.fn().mockResolvedValue(newsPage(['real', 'bad/slug'], { total: 2, offset: 0 }))
+    vi.stubGlobal('$fetch', fetch)
+    try {
+      const expected = { slugs: ['real'], total: 2 }
+      expect(await fetchNewsSlugs('https://example.com/api/v1', 100)).toEqual(expected)
+      expect(await fetchNewsSlugs('https://example.com/api/v1', 101)).toEqual(expected)
+      expect(fetch).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.unstubAllGlobals()
     }
   })
 

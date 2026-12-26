@@ -1,8 +1,6 @@
-# Batch 2 Report: app/lib/http + app/api
+# Batch 2 · app/lib/http + app/api
 
-Generated: 2026-12-26（深度审阅 + doc-claims 证据）
-
-## 已读文件（7/7）
+## 源文件（7）
 
 - app/api/auth.ts
 - app/api/clients.ts
@@ -12,25 +10,30 @@ Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 - app/lib/http/headers.ts
 - app/lib/http/types.ts
 
-## 代码-文档对齐说明
+## 文档声明（20）
 
-- 「信封仅描述 JSON 形状」→ 补充 `ApiResponse<T>`、`assertApiSuccess`（`app/lib/http/types.ts`）
-- 「NUXT_PUBLIC_API_BASE 拼接」→ 改为 `runtimeConfig.public.apiBase`（已含 `/api` 前缀）
-- 「revalidate secret 泛指」→ 明确 `runtimeConfig.revalidateSecret` / `NUXT_REVALIDATE_SECRET`
-- 「createProductApiClient 位置模糊」→ `docs/architecture.md` 指向 `app/api/auth.ts`
+- **dataflow-001** 业务 API 统一返回 { code, message, data } 信封
+- **dataflow-002** 三类 HTTP 客户端：createPublicApiClient、createAuthApiClient、createProductApiClient
+- **dataflow-003** Product 客户端 401 时单飞 refresh 并重试一次
+- **dataflow-004** 注册与登录分别取得账户和会话
+- **dataflow-005** 读取用户和账户资料
+- **dataflow-006** 修改资料走鉴权适配器
+- **arch-004** 账户资料通过认证接口读取和更新
+- **feature-001** 业务请求使用认证客户端
+- **deploy-002** 独立验证注册、登录和昵称持久化
+- **overview-001** createProductApiClient 定义在 app/api/auth.ts，经 createAuthApiClient 组合
+- **index-001** 帮助页 FAQ 数据来自 config/content/faq.ts
+- **index-002** 修改昵称不改变登录用户名
+- **addapi-001** 公开 adapter 使用 createPublicApiClient，剥离 authorization/cookie
+- **addapi-002** 认证请求实现在 app/api
+- **ts-ov-002** 统一 API 信封 { code, message, data }
+- **http-doc-001** HTTP client 强制标准 API 信封并校验 assertApiSuccess
+- **http-doc-002** createProductApiClient 在 app/api/auth.ts
+- **docs-conv-001** createProductApiClient 在 app/api/auth.ts 而非 clients.ts
+- **docs-usage-002** getFaqItems 读取 config/content/faq.ts
+- **code-placement-001** 请求实现和端点响应类型集中在 app/api，feature 只保留门面
 
-## 文档变更
-
-- docs-site/tech-stack/http.md → 响应必须符合标准信封并执行 assertApiSuccess
-- docs-site/architecture/data-flow.md → refreshAccessTokenOnce 单飞；ApiResponse/assertApiSuccess；apiBase；revalidateSecret
-- docs/architecture.md → createProductApiClient 在 auth.ts
-
-## 注释变更
-
-- app/api/auth.ts: refreshAccessTokenOnce 单飞、retryOnUnauthorized 适用 API
-- app/lib/http/client.ts: assertApiEnvelope 强制标准信封、401 单次重试
-
-## doc-claims 证据（本批源码关联 20 条）
+## 声明与源码定位
 
 | claim              | 文档                                   | evidenceHint                                                                                                                              |
 | ------------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -52,15 +55,7 @@ Generated: 2026-12-26（深度审阅 + doc-claims 证据）
 | http-doc-001       | `docs-site/tech-stack/http.md`         | app/lib/http/client.ts:39 (assertApiEnvelope); app/lib/http/client.ts:25 (assertApiSuccess)                                               |
 | http-doc-002       | `docs-site/tech-stack/http.md`         | app/api/auth.ts:4 (createProductApiClient)                                                                                                |
 | docs-conv-001      | `docs/conventions.md`                  | app/api/auth.ts:4 (createProductApiClient)                                                                                                |
-| docs-usage-002     | `docs/usage.md`                        | app/api/public.ts:10 (getFaqItems); app/api/public.ts:24 (faqItems)                                                                       |
+| docs-usage-002     | `docs/usage.md`                        | app/api/public.ts:10 (getFaqItems); app/api/public.ts:27 (faqItems)                                                                       |
 | code-placement-001 | `docs/code-placement.md`               | app/api/auth.ts:11 (fetchProfileApi); app/api/auth.ts:11 (updateProfileApi)                                                               |
 
-## 代码-文档不一致项
-
-- 无（以代码为准；上表 claim 均已 enrich 行号校验）
-
-## 完成标准
-
-- [x] 已读文件数量 = 7
-- [x] doc-claims 关联符号可在源码定位（见上表 evidenceHint）
-- [x] `pnpm docs:sync:check --batch 2`
+请运行 `pnpm docs:sync:check --batch 2` 校验当前工作区。

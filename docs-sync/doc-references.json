@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T08:03:33.476Z",
+  "generatedAt": "2026-12-26T08:05:20.684Z",
   "docFileCount": 34,
-  "referenceCount": 1202,
+  "referenceCount": 1224,
   "pathAllowlist": [
     "app/features/my-feature/",
     "app/features/my-feature/components/",
@@ -1373,273 +1373,280 @@
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 25,
+      "line": 27,
       "type": "file-path",
       "value": "config/routes.ts",
       "context": "配置来源：`config/routes.ts` → `nuxt.config.ts` 的 `routeRules`。"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 25,
+      "line": 27,
       "type": "file-path",
       "value": "nuxt.config.ts",
       "context": "配置来源：`config/routes.ts` → `nuxt.config.ts` 的 `routeRules`。"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 25,
+      "line": 27,
       "type": "symbol",
       "value": "routeRules",
       "context": "配置来源：`config/routes.ts` → `nuxt.config.ts` 的 `routeRules`。"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 29,
+      "line": 31,
       "type": "route",
       "value": "/about",
       "context": "| **prerender**        | `/`、`/about`、`/help` 及 `/en` 变体 | 构建时生成静态 HTML                 | 变化少、SEO 重要           |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 29,
+      "line": 31,
       "type": "route",
       "value": "/help",
       "context": "| **prerender**        | `/`、`/about`、`/help` 及 `/en` 变体 | 构建时生成静态 HTML                 | 变化少、SEO 重要           |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 30,
+      "line": 32,
       "type": "route",
       "value": "/news",
       "context": "| **SWR 3600s**        | `/news`、`/news/**` 及各语言变体     | SSR + 1 小时 stale-while-revalidate | 内容来自 API、更新频率中等 |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 31,
+      "line": 33,
       "type": "route",
       "value": "/pricing",
       "context": "| **SSR**（默认）      | `/pricing`、`/sign-in` 等公开页      | 每次请求服务端渲染                  | 默认兜底                   |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 31,
+      "line": 33,
       "type": "route",
       "value": "/sign-in",
       "context": "| **SSR**（默认）      | `/pricing`、`/sign-in` 等公开页      | 每次请求服务端渲染                  | 默认兜底                   |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 56,
+      "line": 58,
       "type": "file-path",
       "value": "server/api/revalidate.post.ts",
       "context": "需配置 `NUXT_REVALIDATE_SECRET` 并通过 Header `x-revalidate-secret` 鉴权。实现见 `server/api/revalidate.post.ts` 与 `server/utils/rev"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 56,
+      "line": 58,
       "type": "file-path",
       "value": "server/utils/revalidate.ts",
       "context": "需配置 `NUXT_REVALIDATE_SECRET` 并通过 Header `x-revalidate-secret` 鉴权。实现见 `server/api/revalidate.post.ts` 与 `server/utils/rev"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 56,
+      "line": 58,
       "type": "env-var",
       "value": "NUXT_REVALIDATE_SECRET",
       "context": "需配置 `NUXT_REVALIDATE_SECRET` 并通过 Header `x-revalidate-secret` 鉴权。实现见 `server/api/revalidate.post.ts` 与 `server/utils/rev"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 56,
+      "line": 58,
       "type": "symbol",
       "value": "NUXT_REVALIDATE_SECRET",
       "context": "需配置 `NUXT_REVALIDATE_SECRET` 并通过 Header `x-revalidate-secret` 鉴权。实现见 `server/api/revalidate.post.ts` 与 `server/utils/rev"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 67,
+      "line": 69,
       "type": "file-path",
       "value": "tests/unit/revalidate-nitro-contract.test.ts",
       "context": "`tests/unit/revalidate-nitro-contract.test.ts` 从 nitropack 源码提取真实实现来比对，"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 79,
+      "line": 81,
       "type": "file-path",
       "value": "app/pages/[[language]]/",
       "context": "### 公开 SEO 区（`app/pages/[[language]]/`）"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 84,
+      "line": 86,
       "type": "route",
       "value": "/en/about",
       "context": "| 关于     | `/about`、`/en/about`           | `about.vue`            | **prerender**   | 构建时静态 HTML，纯 i18n                "
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 85,
+      "line": 87,
       "type": "route",
       "value": "/en/help",
       "context": "| 帮助     | `/help`、`/en/help`             | `help.vue`             | **prerender**   | 构建时静态 HTML；i18n 文案 + FAQ 本地 confi"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 86,
+      "line": 88,
       "type": "route",
       "value": "/en/pricing",
       "context": "| 定价     | `/pricing`、`/en/pricing`       | `pricing.vue`          | **SSR**（默认） | 每次请求服务端渲染，内容来自 API                   "
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 87,
+      "line": 89,
       "type": "route",
       "value": "/en/news",
       "context": "| 新闻列表 | `/news`、`/en/news`             | `news/index.vue`       | **SWR 3600s**   | 摘要来自 API（分页第 1 页）；基础 SEO meta；支持按需 "
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 88,
+      "line": 90,
       "type": "route",
       "value": "/news/page/:page",
       "context": "| 新闻归档 | `/news/page/:page`（第 2 页起） | `news/page/[page].vue` | **SWR 3600s**   | 服务端渲染的编号分页页，自指 canonical；落在 `/news/**` "
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 89,
+      "line": 91,
       "type": "route",
       "value": "/news/:slug",
       "context": "| 新闻详情 | `/news/:slug`、`/en/news/:slug` | `news/[slug].vue`      | **SWR 3600s**   | 正文来自 API；Article JSON-LD；支持按需 reval"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 89,
+      "line": 91,
       "type": "route",
       "value": "/en/news/:slug",
       "context": "| 新闻详情 | `/news/:slug`、`/en/news/:slug` | `news/[slug].vue`      | **SWR 3600s**   | 正文来自 API；Article JSON-LD；支持按需 reval"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 96,
+      "line": 98,
       "type": "route",
       "value": "/news/page/1",
       "context": "- 第 1 页的 canonical 是 `/news`，`/news/page/1` 由 `canonicalRequestPath` 301 折回。"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 96,
+      "line": 98,
       "type": "symbol",
       "value": "canonicalRequestPath",
       "context": "- 第 1 页的 canonical 是 `/news`，`/news/page/1` 由 `canonicalRequestPath` 301 折回。"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 100,
+      "line": 102,
       "type": "route",
       "value": "/news/page/9999",
       "context": "  夹取会让任意 `/news/page/9999` 都返回 200，等于给爬虫制造无限份重复内容。"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 101,
+      "line": 103,
       "type": "symbol",
       "value": "NEWS_PAGE_SIZE",
       "context": "- 每页条数由 `config/routes.ts` 的 `NEWS_PAGE_SIZE` 决定，页面与 sitemap 共用同一个值。"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 102,
+      "line": 104,
       "type": "route",
       "value": "/en/sign-in",
       "context": "  | 登录 | `/sign-in`、`/en/sign-in` | `sign-in.vue` | **SSR**（默认） | noindex，不在 `PUBLIC_PAGE_PATHS` |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 102,
+      "line": 104,
       "type": "symbol",
       "value": "PUBLIC_PAGE_PATHS",
       "context": "  | 登录 | `/sign-in`、`/en/sign-in` | `sign-in.vue` | **SSR**（默认） | noindex，不在 `PUBLIC_PAGE_PATHS` |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 103,
+      "line": 105,
       "type": "route",
       "value": "/sign-up",
       "context": "  | 注册 | `/sign-up`、`/en/sign-up` | `sign-up.vue` | **SSR**（默认） | noindex，不在 `PUBLIC_PAGE_PATHS` |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 103,
+      "line": 105,
       "type": "route",
       "value": "/en/sign-up",
       "context": "  | 注册 | `/sign-up`、`/en/sign-up` | `sign-up.vue` | **SSR**（默认） | noindex，不在 `PUBLIC_PAGE_PATHS` |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 110,
+      "line": 112,
       "type": "file-path",
       "value": "app/pages/workspace/index.vue",
       "context": "| 工作台 | `/workspace` | `workspace/index.vue` | CSR      | auth、noindex、欢迎视图 |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 111,
+      "line": 113,
       "type": "file-path",
       "value": "app/pages/account.vue",
       "context": "| 账户   | `/account`   | `account.vue`         | **CSR**  | profile + 退出          |"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 113,
+      "line": 115,
       "type": "symbol",
       "value": "csrRouteRules",
       "context": "> 未单独配置 `routeRules` 的公开路由均走 **SSR（默认）**；产品区由 `csrRouteRules` 统一设为 **CSR**。"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 123,
+      "line": 125,
       "type": "symbol",
       "value": "usePageSeo",
       "context": "| 首页     | Hero（定位 + 主/次 CTA）/ Stats / Features / Workflow / Closing CTA；主 CTA → `/sign-up`，次 CTA → `/pricing`；`usePageS"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 129,
+      "line": 131,
       "type": "symbol",
       "value": "resolveSafeRedirectPath",
       "context": "| 登录     | 居中 auth-card；`?redirect=` 安全回跳（`resolveSafeRedirectPath`），默认 `/workspace`；支持 `?username=` 预填                 "
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 199,
+      "line": 181,
+      "type": "symbol",
+      "value": "pageRules",
+      "context": "- [ ] 在 `pageRules` 登记并核对 `PUBLIC_PAGE_PATHS`"
+    },
+    {
+      "docFile": "docs-site/architecture/routing.md",
+      "line": 201,
       "type": "symbol",
       "value": "OPTIONAL_PAGES",
       "context": "`OPTIONAL_PAGES` 默认全部关闭。`enabledPageFile` 筛选页面文件，`navigationFor` 同步导航。`localesFor` 与 `publicLocalizedPaths` 只公开有内容的地址。可选"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 199,
+      "line": 201,
       "type": "symbol",
       "value": "enabledPageFile",
       "context": "`OPTIONAL_PAGES` 默认全部关闭。`enabledPageFile` 筛选页面文件，`navigationFor` 同步导航。`localesFor` 与 `publicLocalizedPaths` 只公开有内容的地址。可选"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 199,
+      "line": 201,
       "type": "symbol",
       "value": "navigationFor",
       "context": "`OPTIONAL_PAGES` 默认全部关闭。`enabledPageFile` 筛选页面文件，`navigationFor` 同步导航。`localesFor` 与 `publicLocalizedPaths` 只公开有内容的地址。可选"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 199,
+      "line": 201,
       "type": "symbol",
       "value": "localesFor",
       "context": "`OPTIONAL_PAGES` 默认全部关闭。`enabledPageFile` 筛选页面文件，`navigationFor` 同步导航。`localesFor` 与 `publicLocalizedPaths` 只公开有内容的地址。可选"
     },
     {
       "docFile": "docs-site/architecture/routing.md",
-      "line": 199,
+      "line": 201,
       "type": "symbol",
       "value": "publicLocalizedPaths",
       "context": "`OPTIONAL_PAGES` 默认全部关闭。`enabledPageFile` 筛选页面文件，`navigationFor` 同步导航。`localesFor` 与 `publicLocalizedPaths` 只公开有内容的地址。可选"
@@ -1705,7 +1712,7 @@
       "line": 50,
       "type": "symbol",
       "value": "fetchNewsSlugs",
-      "context": "新闻 slug 从 API 拉取（`fetchNewsSlugs`）；失败时使用 fallback：`starter-release`、`deployment-guide`、`i18n-routing`、`auth-module`。"
+      "context": "开启新闻后由 `fetchNewsSlugs` 请求分页数据，只收录有效文章地址。失败时保留静态入口，不生成示例文章，也不缓存失败结果。关闭新闻时不会发起请求。"
     },
     {
       "docFile": "docs-site/architecture/seo.md",
@@ -2642,106 +2649,134 @@
       "docFile": "docs-site/development/add-page.md",
       "line": 38,
       "type": "file-path",
-      "value": "config/site.ts",
-      "context": "`config/site.ts`："
-    },
-    {
-      "docFile": "docs-site/development/add-page.md",
-      "line": 50,
-      "type": "file-path",
       "value": "config/routes.ts",
-      "context": "`config/routes.ts`："
+      "context": "在 `config/routes.ts` 的 `pageRules` 声明路径、模块、界面或正文语言、收录范围和渲染方式。`PUBLIC_PAGE_PATHS` 和 `NAV_ITEMS` 是派生结果。可选页面还需在 `config/sit"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 62,
+      "line": 38,
+      "type": "file-path",
+      "value": "config/site.ts",
+      "context": "在 `config/routes.ts` 的 `pageRules` 声明路径、模块、界面或正文语言、收录范围和渲染方式。`PUBLIC_PAGE_PATHS` 和 `NAV_ITEMS` 是派生结果。可选页面还需在 `config/sit"
+    },
+    {
+      "docFile": "docs-site/development/add-page.md",
+      "line": 38,
+      "type": "symbol",
+      "value": "pageRules",
+      "context": "在 `config/routes.ts` 的 `pageRules` 声明路径、模块、界面或正文语言、收录范围和渲染方式。`PUBLIC_PAGE_PATHS` 和 `NAV_ITEMS` 是派生结果。可选页面还需在 `config/sit"
+    },
+    {
+      "docFile": "docs-site/development/add-page.md",
+      "line": 38,
+      "type": "symbol",
+      "value": "PUBLIC_PAGE_PATHS",
+      "context": "在 `config/routes.ts` 的 `pageRules` 声明路径、模块、界面或正文语言、收录范围和渲染方式。`PUBLIC_PAGE_PATHS` 和 `NAV_ITEMS` 是派生结果。可选页面还需在 `config/sit"
+    },
+    {
+      "docFile": "docs-site/development/add-page.md",
+      "line": 38,
+      "type": "symbol",
+      "value": "NAV_ITEMS",
+      "context": "在 `config/routes.ts` 的 `pageRules` 声明路径、模块、界面或正文语言、收录范围和渲染方式。`PUBLIC_PAGE_PATHS` 和 `NAV_ITEMS` 是派生结果。可选页面还需在 `config/sit"
+    },
+    {
+      "docFile": "docs-site/development/add-page.md",
+      "line": 38,
+      "type": "symbol",
+      "value": "enabledPageFile",
+      "context": "在 `config/routes.ts` 的 `pageRules` 声明路径、模块、界面或正文语言、收录范围和渲染方式。`PUBLIC_PAGE_PATHS` 和 `NAV_ITEMS` 是派生结果。可选页面还需在 `config/sit"
+    },
+    {
+      "docFile": "docs-site/development/add-page.md",
+      "line": 42,
+      "type": "file-path",
+      "value": "app/api/",
+      "context": "分别检查 `prerenderRoutes`、`swrRouteRules`、`publicLocalizedPaths`。页面只挂视图。请求实现在 `app/api/`，业务逻辑放在 feature。"
+    },
+    {
+      "docFile": "docs-site/development/add-page.md",
+      "line": 42,
       "type": "symbol",
       "value": "prerenderRoutes",
-      "context": "不要直接改 `prerenderRoutes` / `swrRouteRules` —— 它们是上面两个数组的派生结果。"
+      "context": "分别检查 `prerenderRoutes`、`swrRouteRules`、`publicLocalizedPaths`。页面只挂视图。请求实现在 `app/api/`，业务逻辑放在 feature。"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 62,
+      "line": 42,
       "type": "symbol",
       "value": "swrRouteRules",
-      "context": "不要直接改 `prerenderRoutes` / `swrRouteRules` —— 它们是上面两个数组的派生结果。"
+      "context": "分别检查 `prerenderRoutes`、`swrRouteRules`、`publicLocalizedPaths`。页面只挂视图。请求实现在 `app/api/`，业务逻辑放在 feature。"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 63,
-      "type": "file-path",
-      "value": "tests/unit/seo-routes.test.ts",
-      "context": "改完同步 `tests/unit/seo-routes.test.ts`。"
+      "line": 42,
+      "type": "symbol",
+      "value": "publicLocalizedPaths",
+      "context": "分别检查 `prerenderRoutes`、`swrRouteRules`、`publicLocalizedPaths`。页面只挂视图。请求实现在 `app/api/`，业务逻辑放在 feature。"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 67,
+      "line": 46,
       "type": "path-pattern",
       "value": "i18n/<locale>/modules/marketing.json",
       "context": "在每个 `i18n/<locale>/modules/marketing.json` 中添加 `myPage.*` 键，并确认对应 `index.ts` 已聚合该模块。"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 72,
+      "line": 51,
       "type": "css-class",
       "value": ".page-panel",
       "context": "- 复用 `patterns/_page.scss` 中的 `.page-panel`、`.page-surface-card` 等模式类，或 `main.scss` 中的 `.page-title` / `.page-lead`。"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 72,
+      "line": 51,
       "type": "css-class",
       "value": ".page-surface-card",
       "context": "- 复用 `patterns/_page.scss` 中的 `.page-panel`、`.page-surface-card` 等模式类，或 `main.scss` 中的 `.page-title` / `.page-lead`。"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 72,
+      "line": 51,
       "type": "css-class",
       "value": ".page-title",
       "context": "- 复用 `patterns/_page.scss` 中的 `.page-panel`、`.page-surface-card` 等模式类，或 `main.scss` 中的 `.page-title` / `.page-lead`。"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 72,
+      "line": 51,
       "type": "css-class",
       "value": ".page-lead",
       "context": "- 复用 `patterns/_page.scss` 中的 `.page-panel`、`.page-surface-card` 等模式类，或 `main.scss` 中的 `.page-title` / `.page-lead`。"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 81,
+      "line": 60,
       "type": "route",
       "value": "/en",
       "context": "永远用 `localePath()`，不要手写 `/en` 前缀。"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 85,
+      "line": 64,
       "type": "file-path",
       "value": "app/api/public.ts",
       "context": "在 `app/api/public.ts` 添加适配器："
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 115,
+      "line": 94,
       "type": "file-path",
       "value": "app/pages/[[language]]/",
       "context": "- [ ] 文件在 `app/pages/[[language]]/`"
     },
     {
       "docFile": "docs-site/development/add-page.md",
-      "line": 116,
+      "line": 95,
       "type": "symbol",
       "value": "usePageSeo",
       "context": "- [ ] `usePageSeo` 已调用"
-    },
-    {
-      "docFile": "docs-site/development/add-page.md",
-      "line": 117,
-      "type": "symbol",
-      "value": "PUBLIC_PAGE_PATHS",
-      "context": "- [ ] `PUBLIC_PAGE_PATHS` 已更新（若需 sitemap）"
     },
     {
       "docFile": "docs-site/development/add-seo.md",
@@ -3249,77 +3284,112 @@
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 40,
+      "line": 38,
+      "type": "file-path",
+      "value": "config/site.ts",
+      "context": "先更换 `config/site.ts` 的 `PROJECT_ID`、品牌名、Logo、分享图、主体、条款和站点地址。选好 `ACTIVE_LOCALES` 与受保护的 `LOGIN_DESTINATION`。本地使用 HTTP。生产构建"
+    },
+    {
+      "docFile": "docs-site/guide/getting-started.md",
+      "line": 38,
+      "type": "symbol",
+      "value": "PROJECT_ID",
+      "context": "先更换 `config/site.ts` 的 `PROJECT_ID`、品牌名、Logo、分享图、主体、条款和站点地址。选好 `ACTIVE_LOCALES` 与受保护的 `LOGIN_DESTINATION`。本地使用 HTTP。生产构建"
+    },
+    {
+      "docFile": "docs-site/guide/getting-started.md",
+      "line": 38,
+      "type": "symbol",
+      "value": "ACTIVE_LOCALES",
+      "context": "先更换 `config/site.ts` 的 `PROJECT_ID`、品牌名、Logo、分享图、主体、条款和站点地址。选好 `ACTIVE_LOCALES` 与受保护的 `LOGIN_DESTINATION`。本地使用 HTTP。生产构建"
+    },
+    {
+      "docFile": "docs-site/guide/getting-started.md",
+      "line": 38,
+      "type": "symbol",
+      "value": "LOGIN_DESTINATION",
+      "context": "先更换 `config/site.ts` 的 `PROJECT_ID`、品牌名、Logo、分享图、主体、条款和站点地址。选好 `ACTIVE_LOCALES` 与受保护的 `LOGIN_DESTINATION`。本地使用 HTTP。生产构建"
+    },
+    {
+      "docFile": "docs-site/guide/getting-started.md",
+      "line": 47,
+      "type": "symbol",
+      "value": "OPTIONAL_PAGES",
+      "context": "四项开关位于 `OPTIONAL_PAGES`。帮助、新闻和定价只收录启用语言中的简体中文和英文。归因和统计独立启用。默认七项账户接口就能验证注册、登录、刷新、读取用户、读取与更新资料和退出。"
+    },
+    {
+      "docFile": "docs-site/guide/getting-started.md",
+      "line": 53,
       "type": "external-script",
       "value": "docker:dev",
       "context": "1. 在 **`nuxt-modern-starter-api` 后端仓库** 启动 Docker 栈（该仓库命令，常见为 `pnpm docker:dev`；与本前端 `pnpm docker:up:dev` 不同）"
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 40,
+      "line": 53,
       "type": "script",
       "value": "docker:up:dev",
       "context": "1. 在 **`nuxt-modern-starter-api` 后端仓库** 启动 Docker 栈（该仓库命令，常见为 `pnpm docker:dev`；与本前端 `pnpm docker:up:dev` 不同）"
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 44,
+      "line": 57,
       "type": "env-var",
       "value": "NUXT_PUBLIC_API_BASE",
       "context": "NUXT_PUBLIC_API_BASE=http://localhost:2027/api/v1"
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 47,
+      "line": 60,
       "type": "file-path",
       "value": "nuxt.config.ts",
       "context": "对应 `nuxt.config.ts` `runtimeConfig.public.apiBase` 默认值。"
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 50,
+      "line": 63,
       "type": "route",
       "value": "/workspace",
       "context": "4. 登录后打开 `/workspace`，从账户入口进入 `/account` 并修改昵称。"
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 50,
+      "line": 63,
       "type": "route",
       "value": "/account",
       "context": "4. 登录后打开 `/workspace`，从账户入口进入 `/account` 并修改昵称。"
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 56,
+      "line": 69,
       "type": "script",
       "value": "test",
       "context": "pnpm test         # 单元测试"
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 57,
+      "line": 70,
       "type": "script",
       "value": "typecheck",
       "context": "pnpm typecheck    # TypeScript 检查"
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 58,
+      "line": 71,
       "type": "script",
       "value": "lint",
       "context": "pnpm lint         # ESLint"
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 59,
+      "line": 72,
       "type": "script",
       "value": "quality",
       "context": "pnpm quality      # 发布前全量门禁"
     },
     {
       "docFile": "docs-site/guide/getting-started.md",
-      "line": 60,
+      "line": 73,
       "type": "script",
       "value": "docs:dev",
       "context": "pnpm docs:dev     # 预览本文档站"
@@ -3510,7 +3580,7 @@
       "docFile": "docs-site/guide/overview.md",
       "line": 91,
       "type": "test-count",
-      "value": "44/313",
+      "value": "45/318",
       "context": "| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
     },
     {
@@ -3665,221 +3735,221 @@
       "line": 31,
       "type": "file-path",
       "value": "config/routes.ts",
-      "context": "`routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`ssr: false`）。"
+      "context": "`routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（默认 2 条，全部开启时为 6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`"
     },
     {
       "docFile": "docs-site/reference/config.md",
       "line": 31,
       "type": "symbol",
       "value": "prerenderRoutes",
-      "context": "`routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`ssr: false`）。"
+      "context": "`routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（默认 2 条，全部开启时为 6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`"
     },
     {
       "docFile": "docs-site/reference/config.md",
       "line": 31,
       "type": "symbol",
       "value": "swrRouteRules",
-      "context": "`routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`ssr: false`）。"
+      "context": "`routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（默认 2 条，全部开启时为 6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`"
     },
     {
       "docFile": "docs-site/reference/config.md",
       "line": 31,
       "type": "symbol",
       "value": "csrRouteRules",
-      "context": "`routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`ssr: false`）。"
+      "context": "`routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（默认 2 条，全部开启时为 6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 95,
+      "line": 97,
       "type": "env-var",
       "value": "NUXT_CACHE_DRIVER",
       "context": "| `NUXT_CACHE_DRIVER`  | `memory`        | 可选 `memory` \\| `fs`；未知值在构建期直接抛错，不静默回退 |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 95,
+      "line": 97,
       "type": "symbol",
       "value": "NUXT_CACHE_DRIVER",
       "context": "| `NUXT_CACHE_DRIVER`  | `memory`        | 可选 `memory` \\| `fs`；未知值在构建期直接抛错，不静默回退 |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 96,
+      "line": 98,
       "type": "env-var",
       "value": "NUXT_CACHE_FS_BASE",
       "context": "| `NUXT_CACHE_FS_BASE` | `./.data/cache` | `fs` 驱动的存储目录                                       |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 96,
+      "line": 98,
       "type": "symbol",
       "value": "NUXT_CACHE_FS_BASE",
       "context": "| `NUXT_CACHE_FS_BASE` | `./.data/cache` | `fs` 驱动的存储目录                                       |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 103,
+      "line": 105,
       "type": "file-path",
       "value": "app/app.vue",
       "context": "将 `SupportedLocale` 映射为 Ant Design Vue 内置语言包，由 `app/app.vue` 的 `a-config-provider` 按需 `import()`："
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 103,
+      "line": 105,
       "type": "symbol",
       "value": "SupportedLocale",
       "context": "将 `SupportedLocale` 映射为 Ant Design Vue 内置语言包，由 `app/app.vue` 的 `a-config-provider` 按需 `import()`："
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 111,
+      "line": 113,
       "type": "symbol",
       "value": "en_US",
       "context": "| `ph-PH` | Ant Design 无 Filipino 包，回退 `en_US` |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 113,
+      "line": 115,
       "type": "symbol",
       "value": "ANTD_LOCALE_LOADERS",
       "context": "其余 14 种语言各对应官方 locale 文件（见 `ANTD_LOCALE_LOADERS`）。"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 124,
+      "line": 126,
       "type": "file-path",
       "value": "app/api/public.ts",
       "context": "由 `app/api/public.ts` 的 `getFaqItems()` 按当前语言读取；不经远程 API。"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 128,
+      "line": 130,
       "type": "script",
       "value": "generate:theme",
       "context": "品牌色与语义色的**唯一编辑入口**。修改后运行 `pnpm generate:theme`（`prebuild` 也会自动执行）。"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 132,
+      "line": 134,
       "type": "symbol",
       "value": "getAntdThemeToken",
       "context": "Ant Design Vue `theme.token` 映射（`getAntdThemeToken`），从 `theme-palette.json` 读取色值。`applyThemeCssVariables()` **已在** `useT"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 132,
+      "line": 134,
       "type": "symbol",
       "value": "themeTokens",
       "context": "Ant Design Vue `theme.token` 映射（`getAntdThemeToken`），从 `theme-palette.json` 读取色值。`applyThemeCssVariables()` **已在** `useT"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 142,
+      "line": 144,
       "type": "symbol",
       "value": "cssVarTokens",
       "context": "| `tokens.ts`              | `cssVarTokens`、`getCssVar`、`setCssVar`         |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 142,
+      "line": 144,
       "type": "symbol",
       "value": "getCssVar",
       "context": "| `tokens.ts`              | `cssVarTokens`、`getCssVar`、`setCssVar`         |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 142,
+      "line": 144,
       "type": "symbol",
       "value": "setCssVar",
       "context": "| `tokens.ts`              | `cssVarTokens`、`getCssVar`、`setCssVar`         |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 157,
+      "line": 159,
       "type": "file-path",
       "value": "app/features/product-shell/config.ts",
       "context": "| `app/features/product-shell/config.ts` | `productNavItems`（工作台）、`productFooterNavItems`（定价链接） |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 157,
+      "line": 159,
       "type": "symbol",
       "value": "productNavItems",
       "context": "| `app/features/product-shell/config.ts` | `productNavItems`（工作台）、`productFooterNavItems`（定价链接） |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 157,
+      "line": 159,
       "type": "symbol",
       "value": "productFooterNavItems",
       "context": "| `app/features/product-shell/config.ts` | `productNavItems`（工作台）、`productFooterNavItems`（定价链接） |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 158,
+      "line": 160,
       "type": "file-path",
       "value": "app/features/account-shell/config.ts",
       "context": "| `app/features/account-shell/config.ts` | `accountNavItems`                                                |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 158,
+      "line": 160,
       "type": "symbol",
       "value": "accountNavItems",
       "context": "| `app/features/account-shell/config.ts` | `accountNavItems`                                                |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 167,
+      "line": 169,
       "type": "route",
       "value": "/en/workspace",
       "context": "| `middleware/canonical-path.ts` | 尾斜杠 / `/zh` 前缀 / `/en/workspace` → canonical 301 |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 169,
+      "line": 171,
       "type": "symbol",
       "value": "purgeRouteCaches",
       "context": "| `utils/revalidate.ts`          | Nitro cache key 计算与 `purgeRouteCaches`             |"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 178,
+      "line": 180,
       "type": "env-var",
       "value": "NUXT_REVALIDATE_SECRET",
       "context": "  -H 'x-revalidate-secret: <NUXT_REVALIDATE_SECRET>' \\"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 184,
+      "line": 186,
       "type": "route",
       "value": "/news",
       "context": "- `{ \"slug\": \"article-slug\" }` — 展开为全部 15 种语言的 `/news` 与 `/news/:slug`（共 30 条），"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 184,
+      "line": 186,
       "type": "route",
       "value": "/news/:slug",
       "context": "- `{ \"slug\": \"article-slug\" }` — 展开为全部 15 种语言的 `/news` 与 `/news/:slug`（共 30 条），"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 185,
+      "line": 187,
       "type": "route",
       "value": "/en/news",
       "context": "  例如 `/news`、`/news/:slug`、`/en/news`、`/en/news/:slug`、`/kr/news/:slug` …"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 185,
+      "line": 187,
       "type": "route",
       "value": "/en/news/:slug",
       "context": "  例如 `/news`、`/news/:slug`、`/en/news`、`/en/news/:slug`、`/kr/news/:slug` …"
     },
     {
       "docFile": "docs-site/reference/config.md",
-      "line": 199,
+      "line": 201,
       "type": "symbol",
       "value": "NUXT_REVALIDATE_SECRET",
       "context": "| `503`  | 未配置 `NUXT_REVALIDATE_SECRET`                   |"
@@ -6267,37 +6337,30 @@
     {
       "docFile": "docs/architecture.md",
       "line": 32,
-      "type": "route",
-      "value": "/pricing",
-      "context": "- `config/site.ts`: site metadata, supported locales, navigation, and `PUBLIC_PAGE_PATHS` (`/`, `/pricing`, `/about`, `/"
-    },
-    {
-      "docFile": "docs/architecture.md",
-      "line": 32,
-      "type": "route",
-      "value": "/about",
-      "context": "- `config/site.ts`: site metadata, supported locales, navigation, and `PUBLIC_PAGE_PATHS` (`/`, `/pricing`, `/about`, `/"
-    },
-    {
-      "docFile": "docs/architecture.md",
-      "line": 32,
-      "type": "route",
-      "value": "/help",
-      "context": "- `config/site.ts`: site metadata, supported locales, navigation, and `PUBLIC_PAGE_PATHS` (`/`, `/pricing`, `/about`, `/"
-    },
-    {
-      "docFile": "docs/architecture.md",
-      "line": 32,
-      "type": "route",
-      "value": "/news",
-      "context": "- `config/site.ts`: site metadata, supported locales, navigation, and `PUBLIC_PAGE_PATHS` (`/`, `/pricing`, `/about`, `/"
+      "type": "file-path",
+      "value": "config/routes.ts",
+      "context": "- `config/site.ts` owns identity, locale selection, optional modules, legal links and login destination. `config/routes."
     },
     {
       "docFile": "docs/architecture.md",
       "line": 32,
       "type": "symbol",
       "value": "PUBLIC_PAGE_PATHS",
-      "context": "- `config/site.ts`: site metadata, supported locales, navigation, and `PUBLIC_PAGE_PATHS` (`/`, `/pricing`, `/about`, `/"
+      "context": "- `config/site.ts` owns identity, locale selection, optional modules, legal links and login destination. `config/routes."
+    },
+    {
+      "docFile": "docs/architecture.md",
+      "line": 32,
+      "type": "symbol",
+      "value": "NAV_ITEMS",
+      "context": "- `config/site.ts` owns identity, locale selection, optional modules, legal links and login destination. `config/routes."
+    },
+    {
+      "docFile": "docs/architecture.md",
+      "line": 32,
+      "type": "symbol",
+      "value": "pageRules",
+      "context": "- `config/site.ts` owns identity, locale selection, optional modules, legal links and login destination. `config/routes."
     },
     {
       "docFile": "docs/architecture.md",
@@ -6305,13 +6368,6 @@
       "type": "file-path",
       "value": "config/auth.ts",
       "context": "- `config/auth.ts`: auth endpoint paths, cookie keys, token max ages, auth route meta types, and frontend redirect const"
-    },
-    {
-      "docFile": "docs/architecture.md",
-      "line": 34,
-      "type": "file-path",
-      "value": "config/routes.ts",
-      "context": "- `config/routes.ts`: public/product path helpers, prerender/SWR/CSR route rule sources, and localized product URL canon"
     },
     {
       "docFile": "docs/architecture.md",
@@ -6339,6 +6395,20 @@
       "line": 36,
       "type": "route",
       "value": "/about/",
+      "context": "- `server/middleware/canonical-path.ts`: early server-side 301 redirect to the canonical request path. It covers trailin"
+    },
+    {
+      "docFile": "docs/architecture.md",
+      "line": 36,
+      "type": "route",
+      "value": "/about",
+      "context": "- `server/middleware/canonical-path.ts`: early server-side 301 redirect to the canonical request path. It covers trailin"
+    },
+    {
+      "docFile": "docs/architecture.md",
+      "line": 36,
+      "type": "route",
+      "value": "/pricing",
       "context": "- `server/middleware/canonical-path.ts`: early server-side 301 redirect to the canonical request path. It covers trailin"
     },
     {
@@ -6395,28 +6465,14 @@
       "line": 47,
       "type": "symbol",
       "value": "prerenderRoutes",
-      "context": "- `prerenderRoutes`: build-time static HTML for selected public pages such as `/`, `/about`, `/help`, and their `/en` va"
-    },
-    {
-      "docFile": "docs/architecture.md",
-      "line": 48,
-      "type": "route",
-      "value": "/en/pricing",
-      "context": "- `swrRouteRules`: SSR with 1-hour SWR cache, expanded from `SWR_BASE_PATHS` across every supported locale. Each base pa"
+      "context": "- `prerenderRoutes` includes the home page for selected markets. About and help join the static set when enabled."
     },
     {
       "docFile": "docs/architecture.md",
       "line": 48,
       "type": "symbol",
       "value": "swrRouteRules",
-      "context": "- `swrRouteRules`: SSR with 1-hour SWR cache, expanded from `SWR_BASE_PATHS` across every supported locale. Each base pa"
-    },
-    {
-      "docFile": "docs/architecture.md",
-      "line": 48,
-      "type": "symbol",
-      "value": "SWR_BASE_PATHS",
-      "context": "- `swrRouteRules`: SSR with 1-hour SWR cache, expanded from `SWR_BASE_PATHS` across every supported locale. Each base pa"
+      "context": "- `swrRouteRules` is empty by default. Enabling news registers the base route and subtree for each active UI locale with"
     },
     {
       "docFile": "docs/architecture.md",
@@ -6438,13 +6494,6 @@
       "type": "symbol",
       "value": "NUXT_REVALIDATE_SECRET",
       "context": "News SWR pages can also be invalidated on demand through `POST /api/revalidate` when `NUXT_REVALIDATE_SECRET` is configu"
-    },
-    {
-      "docFile": "docs/architecture.md",
-      "line": 61,
-      "type": "symbol",
-      "value": "pageRules",
-      "context": "Use `usePageSeo` on page shells. Public paths, canonical links, indexability and navigation derive from `pageRules` and "
     },
     {
       "docFile": "docs/architecture.md",
@@ -7555,1252 +7604,1357 @@
     {
       "docFile": "docs/usage.md",
       "line": 5,
+      "type": "file-path",
+      "value": "package.json",
+      "context": "1. Start with an independent clone and its lockfile. Give the package and `PROJECT_ID` new, stable names. `preferenceKey"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 5,
+      "type": "external-script",
+      "value": "install",
+      "context": "1. Start with an independent clone and its lockfile. Give the package and `PROJECT_ID` new, stable names. `preferenceKey"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 5,
+      "type": "symbol",
+      "value": "PROJECT_ID",
+      "context": "1. Start with an independent clone and its lockfile. Give the package and `PROJECT_ID` new, stable names. `preferenceKey"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 5,
+      "type": "symbol",
+      "value": "preferenceKey",
+      "context": "1. Start with an independent clone and its lockfile. Give the package and `PROJECT_ID` new, stable names. `preferenceKey"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 6,
+      "type": "file-path",
+      "value": "config/site.ts",
+      "context": "2. Replace `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_LOGO`, `SITE_ORG`, `DEFAULT_SITE_URL`, `DEFAULT_SEO.ogImage` and `LEGA"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 6,
+      "type": "symbol",
+      "value": "SITE_NAME",
+      "context": "2. Replace `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_LOGO`, `SITE_ORG`, `DEFAULT_SITE_URL`, `DEFAULT_SEO.ogImage` and `LEGA"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 6,
+      "type": "symbol",
+      "value": "SITE_DESCRIPTION",
+      "context": "2. Replace `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_LOGO`, `SITE_ORG`, `DEFAULT_SITE_URL`, `DEFAULT_SEO.ogImage` and `LEGA"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 6,
+      "type": "symbol",
+      "value": "SITE_LOGO",
+      "context": "2. Replace `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_LOGO`, `SITE_ORG`, `DEFAULT_SITE_URL`, `DEFAULT_SEO.ogImage` and `LEGA"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 6,
+      "type": "symbol",
+      "value": "SITE_ORG",
+      "context": "2. Replace `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_LOGO`, `SITE_ORG`, `DEFAULT_SITE_URL`, `DEFAULT_SEO.ogImage` and `LEGA"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 6,
+      "type": "symbol",
+      "value": "DEFAULT_SITE_URL",
+      "context": "2. Replace `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_LOGO`, `SITE_ORG`, `DEFAULT_SITE_URL`, `DEFAULT_SEO.ogImage` and `LEGA"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 6,
+      "type": "symbol",
+      "value": "LEGAL_LINKS",
+      "context": "2. Replace `SITE_NAME`, `SITE_DESCRIPTION`, `SITE_LOGO`, `SITE_ORG`, `DEFAULT_SITE_URL`, `DEFAULT_SEO.ogImage` and `LEGA"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 7,
+      "type": "symbol",
+      "value": "ACTIVE_LOCALES",
+      "context": "3. Choose `ACTIVE_LOCALES` from the available translations. Include `DEFAULT_LOCALE`. Use `LOGIN_DESTINATION` for a prot"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 7,
+      "type": "symbol",
+      "value": "DEFAULT_LOCALE",
+      "context": "3. Choose `ACTIVE_LOCALES` from the available translations. Include `DEFAULT_LOCALE`. Use `LOGIN_DESTINATION` for a prot"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 7,
+      "type": "symbol",
+      "value": "LOGIN_DESTINATION",
+      "context": "3. Choose `ACTIVE_LOCALES` from the available translations. Include `DEFAULT_LOCALE`. Use `LOGIN_DESTINATION` for a prot"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 7,
+      "type": "symbol",
+      "value": "pageRules",
+      "context": "3. Choose `ACTIVE_LOCALES` from the available translations. Include `DEFAULT_LOCALE`. Use `LOGIN_DESTINATION` for a prot"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 8,
+      "type": "env-var",
+      "value": "NUXT_PUBLIC_SITE_URL",
+      "context": "4. Set `NUXT_PUBLIC_SITE_URL` and `NUXT_PUBLIC_API_BASE` in the chosen environment. The API URL ends in `/api/v1`. Use H"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 8,
+      "type": "env-var",
+      "value": "NUXT_PUBLIC_API_BASE",
+      "context": "4. Set `NUXT_PUBLIC_SITE_URL` and `NUXT_PUBLIC_API_BASE` in the chosen environment. The API URL ends in `/api/v1`. Use H"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 8,
+      "type": "symbol",
+      "value": "NUXT_PUBLIC_SITE_URL",
+      "context": "4. Set `NUXT_PUBLIC_SITE_URL` and `NUXT_PUBLIC_API_BASE` in the chosen environment. The API URL ends in `/api/v1`. Use H"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 8,
+      "type": "symbol",
+      "value": "NUXT_PUBLIC_API_BASE",
+      "context": "4. Set `NUXT_PUBLIC_SITE_URL` and `NUXT_PUBLIC_API_BASE` in the chosen environment. The API URL ends in `/api/v1`. Use H"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 9,
+      "type": "script",
+      "value": "contract:sync",
+      "context": "5. The baseline uses POST register, login, refresh and logout, GET me, and GET and PATCH me/profile. Check nickname pers"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 10,
+      "type": "file-path",
+      "value": "app/api/",
+      "context": "6. Register new product endpoints in `app/api/`. Add a view, page, authenticated route rule, product menu and translatio"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 14,
+      "type": "symbol",
+      "value": "OPTIONAL_PAGES",
+      "context": "Set `OPTIONAL_PAGES` in `config/site.ts` and rebuild. Each module defaults to off. Inspect navigation, direct visits, ca"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 19,
+      "type": "file-path",
+      "value": "config/content/faq.ts",
+      "context": "| Help        | Local FAQ in `config/content/faq.ts`                                                                    "
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 20,
+      "type": "env-var",
+      "value": "NUXT_REVALIDATE_SECRET",
+      "context": "| News        | Anonymous list and detail API calls, valid slugs and pagination. Provide `NUXT_REVALIDATE_SECRET` at run"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 20,
+      "type": "symbol",
+      "value": "NUXT_REVALIDATE_SECRET",
+      "context": "| News        | Anonymous list and detail API calls, valid slugs and pagination. Provide `NUXT_REVALIDATE_SECRET` at run"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 22,
+      "type": "symbol",
+      "value": "ATTRIBUTION_CONSUMER",
+      "context": "| Attribution | Define `ATTRIBUTION_CONSUMER` only with a real local consumer. The default installs no listener and writ"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 25,
+      "type": "script",
+      "value": "test:e2e",
+      "context": "Help, news and pricing publish only actual content translations, currently zh-CN and en-US intersected with the active l"
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 29,
       "type": "script",
       "value": "docker:up",
       "context": "Before tagging, deploying, or running `pnpm docker:up`, run the full local quality gate:"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 8,
+      "line": 32,
       "type": "script",
       "value": "quality",
       "context": "pnpm quality"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 11,
-      "type": "script",
-      "value": "docs:sync:check",
-      "context": "`pnpm quality` runs `lint`, `format:check`, `stylelint`, `typecheck`, `i18n:check`, `build`, and `test`. Build runs befo"
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 20,
+      "line": 44,
       "type": "env-file",
       "value": ".env.prod",
-      "context": "`pnpm build` reads the tracked `.env.prod` baseline. Sitemap generation falls back to local slugs when the content API i"
+      "context": "`pnpm build` reads the tracked `.env.prod` baseline. Disabled content modules make no requests. When news is enabled, an"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 20,
+      "line": 44,
       "type": "script",
       "value": "build",
-      "context": "`pnpm build` reads the tracked `.env.prod` baseline. Sitemap generation falls back to local slugs when the content API i"
+      "context": "`pnpm build` reads the tracked `.env.prod` baseline. Disabled content modules make no requests. When news is enabled, an"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 24,
+      "line": 48,
       "type": "file-path",
       "value": "app/pages/[[language]]",
       "context": "Create public SEO pages directly under `app/pages/[[language]]`. Use `localePath()` for internal links and call `usePage"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 26,
+      "line": 50,
       "type": "file-path",
       "value": "config/routes.ts",
       "context": "Declare public paths and rendering in `config/routes.ts` using `pageRules`. Check `OPTIONAL_PAGES`, `ACTIVE_LOCALES` and"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 26,
-      "type": "symbol",
-      "value": "pageRules",
-      "context": "Declare public paths and rendering in `config/routes.ts` using `pageRules`. Check `OPTIONAL_PAGES`, `ACTIVE_LOCALES` and"
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 26,
-      "type": "symbol",
-      "value": "OPTIONAL_PAGES",
-      "context": "Declare public paths and rendering in `config/routes.ts` using `pageRules`. Check `OPTIONAL_PAGES`, `ACTIVE_LOCALES` and"
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 26,
-      "type": "symbol",
-      "value": "ACTIVE_LOCALES",
-      "context": "Declare public paths and rendering in `config/routes.ts` using `pageRules`. Check `OPTIONAL_PAGES`, `ACTIVE_LOCALES` and"
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 26,
+      "line": 50,
       "type": "symbol",
       "value": "CONTENT_LOCALES",
       "context": "Declare public paths and rendering in `config/routes.ts` using `pageRules`. Check `OPTIONAL_PAGES`, `ACTIVE_LOCALES` and"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 28,
+      "line": 52,
       "type": "file-path",
       "value": "app/pages/",
       "context": "Create authenticated pages under `app/pages/`, set `middleware: 'auth'`, use a product or account layout and pass `noind"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 28,
+      "line": 52,
       "type": "symbol",
       "value": "usePageSeo",
       "context": "Create authenticated pages under `app/pages/`, set `middleware: 'auth'`, use a product or account layout and pass `noind"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 30,
+      "line": 54,
       "type": "symbol",
       "value": "csrRouteRules",
       "context": "Do not add product pages beside public marketing pages under `app/pages/[[language]]`. Product routes are client-rendere"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 32,
+      "line": 56,
       "type": "file-path",
       "value": "app/features/product-shell/config.ts",
       "context": "Register sidebar entries in `app/features/product-shell/config.ts` through `productNavItems` and `productFooterNavItems`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 32,
+      "line": 56,
       "type": "file-path",
       "value": "app/features/account-shell/config.ts",
       "context": "Register sidebar entries in `app/features/product-shell/config.ts` through `productNavItems` and `productFooterNavItems`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 32,
+      "line": 56,
       "type": "route",
       "value": "/en/workspace",
       "context": "Register sidebar entries in `app/features/product-shell/config.ts` through `productNavItems` and `productFooterNavItems`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 32,
+      "line": 56,
       "type": "symbol",
       "value": "productNavItems",
       "context": "Register sidebar entries in `app/features/product-shell/config.ts` through `productNavItems` and `productFooterNavItems`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 32,
+      "line": 56,
       "type": "symbol",
       "value": "productFooterNavItems",
       "context": "Register sidebar entries in `app/features/product-shell/config.ts` through `productNavItems` and `productFooterNavItems`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 32,
+      "line": 56,
       "type": "symbol",
       "value": "accountNavItems",
       "context": "Register sidebar entries in `app/features/product-shell/config.ts` through `productNavItems` and `productFooterNavItems`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 32,
+      "line": 56,
       "type": "symbol",
       "value": "UserAccountMenu",
       "context": "Register sidebar entries in `app/features/product-shell/config.ts` through `productNavItems` and `productFooterNavItems`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 38,
+      "line": 62,
       "type": "path-pattern",
       "value": "app/features/<feature>",
       "context": "Create complex product behavior under `app/features/<feature>`."
     },
     {
       "docFile": "docs/usage.md",
-      "line": 52,
+      "line": 76,
       "type": "path-pattern",
       "value": "app/api/*",
       "context": "Use the feature `index.ts` as the public export surface for Nuxt pages. Features should not import other feature modules"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 52,
+      "line": 76,
       "type": "path-pattern",
       "value": "app/types/*",
       "context": "Use the feature `index.ts` as the public export surface for Nuxt pages. Features should not import other feature modules"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 54,
+      "line": 78,
       "type": "file-path",
       "value": "app/components",
       "context": "Keep top-level `app/components`, `app/composables`, and `app/stores` for shared primitives only."
     },
     {
       "docFile": "docs/usage.md",
-      "line": 54,
+      "line": 78,
       "type": "file-path",
       "value": "app/composables",
       "context": "Keep top-level `app/components`, `app/composables`, and `app/stores` for shared primitives only."
     },
     {
       "docFile": "docs/usage.md",
-      "line": 54,
+      "line": 78,
       "type": "file-path",
       "value": "app/stores",
       "context": "Keep top-level `app/components`, `app/composables`, and `app/stores` for shared primitives only."
     },
     {
       "docFile": "docs/usage.md",
-      "line": 56,
-      "type": "file-path",
-      "value": "app/api/",
-      "context": "Request implementation and endpoint types belong in `app/api/`. A feature can re-export the subset it needs through its "
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 62,
-      "type": "file-path",
-      "value": "config/content/faq.ts",
-      "context": "- Public SEO, marketing, help, pricing, news, and FAQ data belongs in `~/api/public`. Use local typed content there (`ge"
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 68,
-      "type": "env-var",
-      "value": "NUXT_PUBLIC_API_BASE",
-      "context": "All request helpers use `runtimeConfig.public.apiBase` in both SSR and browser code, so `NUXT_PUBLIC_API_BASE` should po"
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 68,
-      "type": "symbol",
-      "value": "NUXT_PUBLIC_API_BASE",
-      "context": "All request helpers use `runtimeConfig.public.apiBase` in both SSR and browser code, so `NUXT_PUBLIC_API_BASE` should po"
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 84,
+      "line": 108,
       "type": "symbol",
       "value": "SUPPORTED_LOCALES",
       "context": "Use `usePageSeo({ path, title, description })`. The composable adds title, description, canonical, Open Graph metadata, "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 89,
-      "type": "symbol",
-      "value": "SITE_NAME",
-      "context": "- Open Graph: `og:type` (`website` by default, `article` when `article` is passed), and `og:site_name` from `SITE_NAME`."
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 91,
+      "line": 115,
       "type": "file-path",
       "value": "public/og-default.png",
       "context": "- Default OG image: `public/og-default.png` via `DEFAULT_SEO.ogImage` in `config/site.ts`."
     },
     {
       "docFile": "docs/usage.md",
-      "line": 91,
-      "type": "file-path",
-      "value": "config/site.ts",
-      "context": "- Default OG image: `public/og-default.png` via `DEFAULT_SEO.ogImage` in `config/site.ts`."
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 124,
+      "line": 148,
       "type": "route-template",
       "value": "/news/:param",
       "context": "  path: `/news/${slug}`,"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 135,
+      "line": 159,
       "type": "symbol",
       "value": "WebPage",
       "context": "`WebPage` and `Organization` JSON-LD are implemented. WebSite JSON-LD remains a future addition when a real brand domain"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 135,
+      "line": 159,
       "type": "symbol",
       "value": "Organization",
       "context": "`WebPage` and `Organization` JSON-LD are implemented. WebSite JSON-LD remains a future addition when a real brand domain"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 139,
+      "line": 163,
       "type": "file-path",
       "value": "server/routes/sitemap.xml.ts",
       "context": "`server/routes/sitemap.xml.ts` and `server/routes/robots.txt.ts` are generated from public route/content configuration. "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 139,
+      "line": 163,
       "type": "file-path",
       "value": "server/routes/robots.txt.ts",
       "context": "`server/routes/sitemap.xml.ts` and `server/routes/robots.txt.ts` are generated from public route/content configuration. "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 144,
+      "line": 168,
       "type": "env-var",
       "value": "NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION",
       "context": "NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION="
     },
     {
       "docFile": "docs/usage.md",
-      "line": 145,
+      "line": 169,
       "type": "env-var",
       "value": "NUXT_PUBLIC_BAIDU_SITE_VERIFICATION",
       "context": "NUXT_PUBLIC_BAIDU_SITE_VERIFICATION="
     },
     {
       "docFile": "docs/usage.md",
-      "line": 156,
+      "line": 180,
       "type": "file-path",
       "value": "app/plugins/analytics.client.ts",
       "context": "Analytics is disabled by default and loaded only on the client through `app/plugins/analytics.client.ts`."
     },
     {
       "docFile": "docs/usage.md",
-      "line": 161,
+      "line": 185,
       "type": "env-var",
       "value": "NUXT_PUBLIC_ANALYTICS_ENABLED",
       "context": "NUXT_PUBLIC_ANALYTICS_ENABLED=false"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 162,
+      "line": 186,
       "type": "env-var",
       "value": "NUXT_PUBLIC_ANALYTICS_SCRIPT_SRC",
       "context": "NUXT_PUBLIC_ANALYTICS_SCRIPT_SRC="
     },
     {
       "docFile": "docs/usage.md",
-      "line": 163,
+      "line": 187,
       "type": "env-var",
       "value": "NUXT_PUBLIC_ANALYTICS_DEFER_MS",
       "context": "NUXT_PUBLIC_ANALYTICS_DEFER_MS=3000"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 166,
+      "line": 190,
       "type": "symbol",
       "value": "dataLayer",
       "context": "v1 supports one external script URL injected after a timeout defer. It does **not** support a full GTM container bootstr"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 173,
+      "line": 197,
       "type": "symbol",
       "value": "analyticsScriptSrc",
       "context": "| enabled but `analyticsScriptSrc` is blank       | Silent skip                           |"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 174,
+      "line": 198,
       "type": "symbol",
       "value": "analyticsDeferMs",
       "context": "| enabled with a valid script URL and relaxed CSP | Script loads after `analyticsDeferMs` |"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 176,
+      "line": 200,
       "type": "file-path",
       "value": "nuxt.config.ts",
       "context": "When enabling analytics, update `script-src` in `nuxt.config.ts`. The default CSP blocks external scripts:"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 182,
+      "line": 206,
       "type": "symbol",
       "value": "NUXT_PUBLIC_ANALYTICS_SCRIPT_SRC",
       "context": "Single-file GA4 scripts such as `https://www.googletagmanager.com/gtag/js?id=...` can use `NUXT_PUBLIC_ANALYTICS_SCRIPT_"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 188,
+      "line": 212,
       "type": "file-path",
       "value": "i18n/index.ts",
       "context": "The starter ships all locales listed in `SUPPORTED_LOCALES`. To add a language, update `SUPPORTED_LOCALES`, `SITE_LOCALE"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 188,
+      "line": 212,
       "type": "path-pattern",
       "value": "i18n/<locale>/modules/*.json",
       "context": "The starter ships all locales listed in `SUPPORTED_LOCALES`. To add a language, update `SUPPORTED_LOCALES`, `SITE_LOCALE"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 188,
+      "line": 212,
       "type": "symbol",
       "value": "SITE_LOCALE_PREFIX_MAP",
       "context": "The starter ships all locales listed in `SUPPORTED_LOCALES`. To add a language, update `SUPPORTED_LOCALES`, `SITE_LOCALE"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 188,
+      "line": 212,
       "type": "symbol",
       "value": "SITE_HREFLANG_MAP",
       "context": "The starter ships all locales listed in `SUPPORTED_LOCALES`. To add a language, update `SUPPORTED_LOCALES`, `SITE_LOCALE"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 188,
+      "line": 212,
       "type": "symbol",
       "value": "SITE_LOCALE_OPTIONS",
       "context": "The starter ships all locales listed in `SUPPORTED_LOCALES`. To add a language, update `SUPPORTED_LOCALES`, `SITE_LOCALE"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 190,
+      "line": 214,
       "type": "route",
       "value": "/en",
       "context": "Do not install `@nuxtjs/i18n` for this template. Language routing is intentionally handled by `locale.global.ts` and `us"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 190,
+      "line": 214,
       "type": "symbol",
       "value": "useLanguageSwitch",
       "context": "Do not install `@nuxtjs/i18n` for this template. Language routing is intentionally handled by `locale.global.ts` and `us"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 198,
+      "line": 222,
       "type": "file-path",
       "value": "config/theme-palette.json",
       "context": "| Palette source  | `config/theme-palette.json`                          | Single source for brand and semantic colors  "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 199,
+      "line": 223,
       "type": "file-path",
       "value": "config/theme.ts",
       "context": "| Ant Design      | `config/theme.ts`                                    | `getAntdThemeToken()` for ConfigProvider (rea"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 200,
+      "line": 224,
       "type": "file-path",
       "value": "app/assets/styles/tokens/_root.scss",
       "context": "| Page CSS vars   | `app/assets/styles/tokens/_root.scss` + `_dark.scss` | `--app-*` variables for pages and components "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 201,
+      "line": 225,
       "type": "file-path",
       "value": "app/assets/styles/tokens/_variables.scss",
       "context": "| Sass build-time | `app/assets/styles/tokens/_variables.scss`           | `$spacing-*`, `$color-*` for SCSS (generated)"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 202,
+      "line": 226,
       "type": "file-path",
       "value": "app/assets/styles/tokens.ts",
       "context": "| Runtime JS      | `app/assets/styles/tokens.ts`                        | `cssVarTokens`, `getCssVar`, `setCssVar`     "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 202,
+      "line": 226,
       "type": "symbol",
       "value": "cssVarTokens",
       "context": "| Runtime JS      | `app/assets/styles/tokens.ts`                        | `cssVarTokens`, `getCssVar`, `setCssVar`     "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 202,
+      "line": 226,
       "type": "symbol",
       "value": "getCssVar",
       "context": "| Runtime JS      | `app/assets/styles/tokens.ts`                        | `cssVarTokens`, `getCssVar`, `setCssVar`     "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 202,
+      "line": 226,
       "type": "symbol",
       "value": "setCssVar",
       "context": "| Runtime JS      | `app/assets/styles/tokens.ts`                        | `cssVarTokens`, `getCssVar`, `setCssVar`     "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 203,
+      "line": 227,
       "type": "file-path",
       "value": "app/assets/styles/patterns/_page.scss",
       "context": "| Public patterns | `app/assets/styles/patterns/_page.scss`              | `.page-panel`, `.page-faq`, etc.             "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 203,
+      "line": 227,
       "type": "css-class",
       "value": ".page-panel",
       "context": "| Public patterns | `app/assets/styles/patterns/_page.scss`              | `.page-panel`, `.page-faq`, etc.             "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 203,
+      "line": 227,
       "type": "css-class",
       "value": ".page-faq",
       "context": "| Public patterns | `app/assets/styles/patterns/_page.scss`              | `.page-panel`, `.page-faq`, etc.             "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 204,
+      "line": 228,
       "type": "file-path",
       "value": "app/assets/styles/patterns/_home.scss",
       "context": "| Home patterns   | `app/assets/styles/patterns/_home.scss`              | `.hero`, `.feature-card`, `.workflow-panel`, "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 206,
+      "line": 230,
       "type": "file-path",
       "value": "app/features",
       "context": "When changing colors, edit `config/theme-palette.json` and run `pnpm generate:theme`. Do not hand-edit `_variables.scss`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 206,
+      "line": 230,
       "type": "file-path",
       "value": "app/pages",
       "context": "When changing colors, edit `config/theme-palette.json` and run `pnpm generate:theme`. Do not hand-edit `_variables.scss`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 206,
+      "line": 230,
       "type": "file-path",
       "value": "app/layouts",
       "context": "When changing colors, edit `config/theme-palette.json` and run `pnpm generate:theme`. Do not hand-edit `_variables.scss`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 206,
+      "line": 230,
       "type": "script",
       "value": "generate:theme",
       "context": "When changing colors, edit `config/theme-palette.json` and run `pnpm generate:theme`. Do not hand-edit `_variables.scss`"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 208,
+      "line": 232,
       "type": "file-path",
       "value": "app/assets/styles/main.scss",
       "context": "Theme mode is applied with `html[data-theme='light'|'dark']` via `useTheme()`. On the client, `useTheme()` also calls `a"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 210,
+      "line": 234,
       "type": "file-path",
       "value": "docs-site/tech-stack/styles.md",
       "context": "See `docs-site/tech-stack/styles.md` for the full `--app-*` token catalog and product pattern guide."
     },
     {
       "docFile": "docs/usage.md",
-      "line": 212,
+      "line": 236,
       "type": "symbol",
       "value": "DEFAULT_THEME_MODE",
       "context": "To disable dark mode, remove dark overrides from `tokens/index.scss`, set `DEFAULT_THEME_MODE` to `light`, and remove th"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 216,
+      "line": 240,
       "type": "env-file",
       "value": ".env.dev",
       "context": "Committed dotenv layers (`.env.dev`, `.env.test`, `.env.prod`) provide non-secret defaults. Runtime platforms should ove"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 216,
+      "line": 240,
       "type": "env-file",
       "value": ".env.test",
       "context": "Committed dotenv layers (`.env.dev`, `.env.test`, `.env.prod`) provide non-secret defaults. Runtime platforms should ove"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 220,
-      "type": "env-var",
-      "value": "NUXT_PUBLIC_SITE_URL",
-      "context": "| `NUXT_PUBLIC_SITE_URL`                 | Canonical site origin for SEO, sitemap, and robots                           "
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 220,
-      "type": "symbol",
-      "value": "NUXT_PUBLIC_SITE_URL",
-      "context": "| `NUXT_PUBLIC_SITE_URL`                 | Canonical site origin for SEO, sitemap, and robots                           "
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 222,
+      "line": 246,
       "type": "symbol",
       "value": "NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION",
       "context": "| `NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console verification token                                     "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 223,
+      "line": 247,
       "type": "symbol",
       "value": "NUXT_PUBLIC_BAIDU_SITE_VERIFICATION",
       "context": "| `NUXT_PUBLIC_BAIDU_SITE_VERIFICATION`  | Baidu verification token                                                     "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 224,
+      "line": 248,
       "type": "symbol",
       "value": "NUXT_PUBLIC_ANALYTICS_ENABLED",
       "context": "| `NUXT_PUBLIC_ANALYTICS_ENABLED`        | Must be exactly `true` to enable analytics                                   "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 226,
+      "line": 250,
       "type": "symbol",
       "value": "NUXT_PUBLIC_ANALYTICS_DEFER_MS",
       "context": "| `NUXT_PUBLIC_ANALYTICS_DEFER_MS`       | Client defer before loading analytics script                                 "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 227,
+      "line": 251,
       "type": "env-var",
       "value": "NUXT_PUBLIC_APP_ENV",
       "context": "| `NUXT_PUBLIC_APP_ENV`                  | Controls auth cookie `secure` flag; Docker Compose sets `production` or `deve"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 227,
+      "line": 251,
       "type": "symbol",
       "value": "NUXT_PUBLIC_APP_ENV",
       "context": "| `NUXT_PUBLIC_APP_ENV`                  | Controls auth cookie `secure` flag; Docker Compose sets `production` or `deve"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 228,
-      "type": "env-var",
-      "value": "NUXT_REVALIDATE_SECRET",
-      "context": "| `NUXT_REVALIDATE_SECRET`               | Server-only secret for `POST /api/revalidate`; unset means the endpoint retur"
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 228,
-      "type": "symbol",
-      "value": "NUXT_REVALIDATE_SECRET",
-      "context": "| `NUXT_REVALIDATE_SECRET`               | Server-only secret for `POST /api/revalidate`; unset means the endpoint retur"
-    },
-    {
-      "docFile": "docs/usage.md",
-      "line": 229,
+      "line": 253,
       "type": "env-var",
       "value": "NUXT_CACHE_DRIVER",
       "context": "| `NUXT_CACHE_DRIVER`                    | SWR page-cache driver, `memory` (default) or `fs`; read at **build** time    "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 229,
+      "line": 253,
       "type": "symbol",
       "value": "NUXT_CACHE_DRIVER",
       "context": "| `NUXT_CACHE_DRIVER`                    | SWR page-cache driver, `memory` (default) or `fs`; read at **build** time    "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 230,
+      "line": 254,
       "type": "env-var",
       "value": "NUXT_CACHE_FS_BASE",
       "context": "| `NUXT_CACHE_FS_BASE`                   | Storage directory for the `fs` driver (default `./.data/cache`)              "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 230,
+      "line": 254,
       "type": "symbol",
       "value": "NUXT_CACHE_FS_BASE",
       "context": "| `NUXT_CACHE_FS_BASE`                   | Storage directory for the `fs` driver (default `./.data/cache`)              "
     },
     {
       "docFile": "docs/usage.md",
-      "line": 232,
+      "line": 256,
       "type": "file-path",
       "value": "docs/deployment.md",
       "context": "See `docs/deployment.md` for deployment-specific notes and full-stack pairing defaults."
     },
     {
       "docFile": "docs/usage.md",
-      "line": 236,
+      "line": 260,
       "type": "symbol",
       "value": "WorkspaceDashboard",
       "context": "The `WorkspaceDashboard` view displays the signed-in name inside `WorkspacePanel` and accepts a default content slot. Ke"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 236,
+      "line": 260,
       "type": "symbol",
       "value": "WorkspacePanel",
       "context": "The `WorkspaceDashboard` view displays the signed-in name inside `WorkspacePanel` and accepts a default content slot. Ke"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 243,
+      "line": 267,
       "type": "file-path",
       "value": "config/auth.ts",
       "context": "- HTTP endpoint paths are centralized in `config/auth.ts`: `/register`, `/login`, `/refresh`, `/logout`, `/me`, and `/me"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 243,
+      "line": 267,
       "type": "route",
       "value": "/sign-in",
       "context": "- HTTP endpoint paths are centralized in `config/auth.ts`: `/register`, `/login`, `/refresh`, `/logout`, `/me`, and `/me"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 243,
+      "line": 267,
       "type": "route",
       "value": "/sign-up",
       "context": "- HTTP endpoint paths are centralized in `config/auth.ts`: `/register`, `/login`, `/refresh`, `/logout`, `/me`, and `/me"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 245,
+      "line": 269,
       "type": "symbol",
       "value": "accessToken",
       "context": "- `POST /api/v1/login` and `POST /api/v1/refresh` return `accessToken` and `refreshToken`. Tokens are stored in JS-reada"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 245,
+      "line": 269,
       "type": "symbol",
       "value": "refreshToken",
       "context": "- `POST /api/v1/login` and `POST /api/v1/refresh` return `accessToken` and `refreshToken`. Tokens are stored in JS-reada"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 247,
+      "line": 271,
       "type": "file-path",
       "value": "app/stores/auth.ts",
       "context": "- `app/stores/auth.ts` owns `user`, `status`, `login`, `register`, `logout`, `fetchMe`, `refresh`, and `reset`. It never"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 247,
+      "line": 271,
       "type": "file-path",
       "value": "app/utils/auth-session.ts",
       "context": "- `app/stores/auth.ts` owns `user`, `status`, `login`, `register`, `logout`, `fetchMe`, `refresh`, and `reset`. It never"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 247,
+      "line": 271,
       "type": "symbol",
       "value": "fetchMe",
       "context": "- `app/stores/auth.ts` owns `user`, `status`, `login`, `register`, `logout`, `fetchMe`, `refresh`, and `reset`. It never"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 248,
+      "line": 272,
       "type": "file-path",
       "value": "app/composables/useAuth.ts",
       "context": "- `app/composables/useAuth.ts` exposes the store plus `ensureSession()`, `can()`, and `hasRole()` for pages and middlewa"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 249,
+      "line": 273,
       "type": "file-path",
       "value": "app/plugins/auth.client.ts",
       "context": "- `app/plugins/auth.client.ts` hydrates `/api/v1/me` on startup when token cookies are present. It is client-only on pur"
     },
     {
       "docFile": "docs/usage.md",
-      "line": 251,
+      "line": 275,
       "type": "file-path",
       "value": "app/utils/safe-redirect.ts",
       "context": "- Login redirect targets must stay on same-origin relative paths. Use `resolveSafeRedirectPath()` from `app/utils/safe-r"
     },
     {
       "docFile": "README.md",
-      "line": 9,
+      "line": 11,
       "type": "external-script",
       "value": "install",
       "context": "pnpm install"
     },
     {
       "docFile": "README.md",
-      "line": 10,
+      "line": 12,
       "type": "script",
       "value": "dev",
       "context": "pnpm dev"
     },
     {
       "docFile": "README.md",
-      "line": 21,
+      "line": 23,
       "type": "version",
       "value": "Node=22.22.3",
       "context": "| Node                 | 22.22.3 |"
     },
     {
       "docFile": "README.md",
-      "line": 22,
+      "line": 24,
       "type": "version",
       "value": "pnpm=11.25.0",
       "context": "| pnpm                 | 11.25.0 |"
     },
     {
       "docFile": "README.md",
-      "line": 23,
+      "line": 25,
       "type": "version",
       "value": "Nuxt=4.4.8",
       "context": "| Nuxt                 | 4.4.8   |"
     },
     {
       "docFile": "README.md",
-      "line": 24,
+      "line": 26,
       "type": "version",
       "value": "vue-i18n=11.4.6",
       "context": "| vue-i18n             | 11.4.6  |"
     },
     {
       "docFile": "README.md",
-      "line": 25,
+      "line": 27,
       "type": "version",
       "value": "@pinia/nuxt=0.11.3",
       "context": "| @pinia/nuxt          | 0.11.3  |"
     },
     {
       "docFile": "README.md",
-      "line": 26,
+      "line": 28,
       "type": "version",
       "value": "ant-design-vue=4.2.6",
       "context": "| ant-design-vue       | 4.2.6   |"
     },
     {
       "docFile": "README.md",
-      "line": 27,
+      "line": 29,
       "type": "version",
       "value": "@ant-design-vue/nuxt=1.4.6",
       "context": "| @ant-design-vue/nuxt | 1.4.6   |"
     },
     {
       "docFile": "README.md",
-      "line": 28,
+      "line": 30,
       "type": "version",
       "value": "Vitest=4.1.11",
       "context": "| Vitest               | 4.1.11  |"
     },
     {
       "docFile": "README.md",
-      "line": 33,
+      "line": 35,
       "type": "script",
       "value": "lint",
       "context": "pnpm lint"
     },
     {
       "docFile": "README.md",
-      "line": 34,
+      "line": 36,
       "type": "script",
       "value": "stylelint",
       "context": "pnpm stylelint"
     },
     {
       "docFile": "README.md",
-      "line": 35,
+      "line": 37,
       "type": "script",
       "value": "typecheck",
       "context": "pnpm typecheck"
     },
     {
       "docFile": "README.md",
-      "line": 36,
+      "line": 38,
       "type": "script",
       "value": "test",
       "context": "pnpm test"
     },
     {
       "docFile": "README.md",
-      "line": 37,
+      "line": 39,
       "type": "script",
       "value": "build",
       "context": "pnpm build"
     },
     {
       "docFile": "README.md",
-      "line": 43,
+      "line": 45,
       "type": "route",
       "value": "/en",
       "context": "- 15 built-in locales: the default language (`zh-CN`) has no URL prefix, other locales use their own prefix (`/en`, `/kr"
     },
     {
       "docFile": "README.md",
-      "line": 43,
+      "line": 45,
       "type": "symbol",
       "value": "SITE_LOCALE_PREFIX_MAP",
       "context": "- 15 built-in locales: the default language (`zh-CN`) has no URL prefix, other locales use their own prefix (`/en`, `/kr"
     },
     {
       "docFile": "README.md",
-      "line": 44,
+      "line": 46,
       "type": "symbol",
       "value": "useLocalePath",
       "context": "- Shared `useLocalePath`, `usePageSeo`, `useTheme`, and scenario-specific API clients."
     },
     {
       "docFile": "README.md",
-      "line": 44,
+      "line": 46,
       "type": "symbol",
       "value": "usePageSeo",
       "context": "- Shared `useLocalePath`, `usePageSeo`, `useTheme`, and scenario-specific API clients."
     },
     {
       "docFile": "README.md",
-      "line": 44,
+      "line": 46,
       "type": "symbol",
       "value": "useTheme",
       "context": "- Shared `useLocalePath`, `usePageSeo`, `useTheme`, and scenario-specific API clients."
     },
     {
       "docFile": "README.md",
-      "line": 46,
+      "line": 48,
       "type": "env-var",
       "value": "NUXT_REVALIDATE_SECRET",
       "context": "- On-demand SWR invalidation: `POST /api/revalidate` with `NUXT_REVALIDATE_SECRET` (webhook from the API after news chan"
     },
     {
       "docFile": "README.md",
-      "line": 46,
+      "line": 48,
       "type": "symbol",
       "value": "NUXT_REVALIDATE_SECRET",
       "context": "- On-demand SWR invalidation: `POST /api/revalidate` with `NUXT_REVALIDATE_SECRET` (webhook from the API after news chan"
     },
     {
       "docFile": "README.md",
-      "line": 50,
+      "line": 52,
       "type": "file-path",
       "value": "app/utils/auth-session.ts",
       "context": "- Cache-safe sessions: tokens live in `app/utils/auth-session.ts` and never enter Pinia state (which is serialized into "
     },
     {
       "docFile": "README.md",
-      "line": 50,
+      "line": 52,
       "type": "file-path",
       "value": "tests/unit/ssr-cache-safety.test.ts",
       "context": "- Cache-safe sessions: tokens live in `app/utils/auth-session.ts` and never enter Pinia state (which is serialized into "
     },
     {
       "docFile": "README.md",
-      "line": 52,
+      "line": 54,
       "type": "route",
       "value": "/account",
       "context": "- Product account at `/account`: dedicated account layout, profile payload, and logout (via user menu)."
     },
     {
       "docFile": "README.md",
-      "line": 54,
+      "line": 56,
       "type": "file-path",
       "value": "tests/unit/api-contract.test.ts",
       "context": "- The backend OpenAPI contract is vendored at `contracts/openapi.yaml` and checked by `tests/unit/api-contract.test.ts` "
     },
     {
       "docFile": "README.md",
-      "line": 54,
+      "line": 56,
       "type": "file-path",
       "value": "tests/unit/stub-api-contract.test.ts",
       "context": "- The backend OpenAPI contract is vendored at `contracts/openapi.yaml` and checked by `tests/unit/api-contract.test.ts` "
     },
     {
       "docFile": "README.md",
-      "line": 54,
+      "line": 56,
       "type": "script",
       "value": "contract:check",
       "context": "- The backend OpenAPI contract is vendored at `contracts/openapi.yaml` and checked by `tests/unit/api-contract.test.ts` "
     },
     {
       "docFile": "README.md",
-      "line": 54,
+      "line": 56,
       "type": "script",
       "value": "contract:sync",
       "context": "- The backend OpenAPI contract is vendored at `contracts/openapi.yaml` and checked by `tests/unit/api-contract.test.ts` "
     },
     {
       "docFile": "README.md",
-      "line": 58,
+      "line": 60,
       "type": "symbol",
       "value": "BasePicture",
       "context": "- `BasePicture` renders the home hero product preview with responsive image attributes."
     },
     {
       "docFile": "README.md",
-      "line": 66,
+      "line": 68,
       "type": "script",
       "value": "docs:dev",
       "context": "pnpm docs:dev      # http://localhost:5173"
     },
     {
       "docFile": "README.md",
-      "line": 67,
+      "line": 69,
       "type": "script",
       "value": "docs:build",
       "context": "pnpm docs:build"
     },
     {
       "docFile": "README.md",
-      "line": 68,
+      "line": 70,
       "type": "script",
       "value": "docs:preview",
       "context": "pnpm docs:preview"
     },
     {
       "docFile": "README.md",
-      "line": 69,
+      "line": 71,
       "type": "script",
       "value": "docs:sync:check",
       "context": "pnpm docs:sync:check   # 校验 manifest / 头注释 / doc-claims 与源码一致"
     },
     {
       "docFile": "README.md",
-      "line": 70,
+      "line": 72,
       "type": "script",
       "value": "docs:sync:manifest",
       "context": "pnpm docs:sync:manifest # 新增或删除源文件后重新生成 manifest / batches / COVERAGE"
     },
     {
       "docFile": "README.md",
-      "line": 77,
+      "line": 79,
       "type": "file-path",
       "value": "docs/architecture.md",
       "context": "- `docs/architecture.md`: directory responsibilities, rendering strategy, and runtime flow."
     },
     {
       "docFile": "README.md",
-      "line": 78,
+      "line": 80,
       "type": "file-path",
       "value": "docs/usage.md",
       "context": "- `docs/usage.md` covers setup, requests, SEO, languages, themes and authentication."
     },
     {
       "docFile": "README.md",
-      "line": 79,
+      "line": 81,
       "type": "file-path",
       "value": "docs/conventions.md",
       "context": "- `docs/conventions.md`: config boundaries, design tokens (`tokens/` + `patterns/`), request, test, safety, and accessib"
     },
     {
       "docFile": "README.md",
-      "line": 80,
+      "line": 82,
       "type": "file-path",
       "value": "docs/deployment.md",
       "context": "- `docs/deployment.md`: local, Docker, Nginx deployment, and full-stack API pairing validation."
     },
     {
       "docFile": "README.md",
-      "line": 86,
+      "line": 88,
       "type": "script",
       "value": "dev:test",
       "context": "pnpm dev:test"
     },
     {
       "docFile": "README.md",
-      "line": 87,
+      "line": 89,
       "type": "script",
       "value": "dev:prod",
       "context": "pnpm dev:prod"
     },
     {
       "docFile": "README.md",
-      "line": 89,
+      "line": 91,
       "type": "script",
       "value": "build:dev",
       "context": "pnpm build:dev"
     },
     {
       "docFile": "README.md",
-      "line": 90,
+      "line": 92,
       "type": "script",
       "value": "build:test",
       "context": "pnpm build:test"
     },
     {
       "docFile": "README.md",
-      "line": 91,
+      "line": 93,
       "type": "script",
       "value": "build:prod",
       "context": "pnpm build:prod"
     },
     {
       "docFile": "README.md",
-      "line": 92,
+      "line": 94,
       "type": "script",
       "value": "preview",
       "context": "pnpm preview"
     },
     {
       "docFile": "README.md",
-      "line": 94,
+      "line": 96,
       "type": "script",
       "value": "format",
       "context": "pnpm format"
     },
     {
       "docFile": "README.md",
-      "line": 95,
+      "line": 97,
       "type": "script",
       "value": "format:check",
       "context": "pnpm format:check"
     },
     {
       "docFile": "README.md",
-      "line": 99,
+      "line": 101,
       "type": "script",
       "value": "test:watch",
       "context": "pnpm test:watch"
     },
     {
       "docFile": "README.md",
-      "line": 100,
+      "line": 102,
       "type": "script",
       "value": "i18n:check",
       "context": "pnpm i18n:check"
     },
     {
       "docFile": "README.md",
-      "line": 101,
+      "line": 103,
       "type": "script",
       "value": "i18n:diff",
       "context": "pnpm i18n:diff"
     },
     {
       "docFile": "README.md",
-      "line": 102,
+      "line": 104,
       "type": "script",
       "value": "i18n:scan",
       "context": "pnpm i18n:scan"
     },
     {
       "docFile": "README.md",
-      "line": 103,
+      "line": 105,
       "type": "script",
       "value": "i18n:unused",
       "context": "pnpm i18n:unused"
     },
     {
       "docFile": "README.md",
-      "line": 104,
+      "line": 106,
       "type": "script",
       "value": "generate:theme",
       "context": "pnpm generate:theme"
     },
     {
       "docFile": "README.md",
-      "line": 105,
+      "line": 107,
       "type": "script",
       "value": "quality",
       "context": "pnpm quality"
     },
     {
       "docFile": "README.md",
-      "line": 110,
+      "line": 112,
       "type": "script",
       "value": "docker:build",
       "context": "pnpm docker:build"
     },
     {
       "docFile": "README.md",
-      "line": 111,
+      "line": 113,
       "type": "script",
       "value": "docker:run",
       "context": "pnpm docker:run"
     },
     {
       "docFile": "README.md",
-      "line": 112,
+      "line": 114,
       "type": "script",
       "value": "docker:up",
       "context": "pnpm docker:up"
     },
     {
       "docFile": "README.md",
-      "line": 113,
+      "line": 115,
       "type": "script",
       "value": "docker:up:dev",
       "context": "pnpm docker:up:dev"
     },
     {
       "docFile": "README.md",
-      "line": 114,
+      "line": 116,
       "type": "script",
       "value": "docker:down",
       "context": "pnpm docker:down"
     },
     {
       "docFile": "README.md",
-      "line": 115,
+      "line": 117,
       "type": "script",
       "value": "docker:down:dev",
       "context": "pnpm docker:down:dev"
     },
     {
       "docFile": "README.md",
-      "line": 122,
+      "line": 124,
       "type": "env-file",
       "value": ".env.dev",
       "context": "- `.env.dev`: default local development layer, used by `pnpm dev` and `pnpm build:dev`."
     },
     {
       "docFile": "README.md",
-      "line": 123,
+      "line": 125,
       "type": "env-file",
       "value": ".env.test",
       "context": "- `.env.test`: test/staging layer, used by `pnpm dev:test` and `pnpm build:test`."
     },
     {
       "docFile": "README.md",
-      "line": 124,
+      "line": 126,
       "type": "env-file",
       "value": ".env.prod",
       "context": "- `.env.prod`: production layer, used by `pnpm build`, `pnpm build:prod`, and `pnpm dev:prod`."
     },
     {
       "docFile": "README.md",
-      "line": 131,
+      "line": 133,
       "type": "env-var",
       "value": "NUXT_PUBLIC_SITE_URL",
       "context": "NUXT_PUBLIC_SITE_URL="
     },
     {
       "docFile": "README.md",
-      "line": 132,
+      "line": 134,
       "type": "env-var",
       "value": "NUXT_PUBLIC_API_BASE",
       "context": "NUXT_PUBLIC_API_BASE="
     },
     {
       "docFile": "README.md",
-      "line": 133,
+      "line": 135,
       "type": "env-var",
       "value": "NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION",
       "context": "NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION="
     },
     {
       "docFile": "README.md",
-      "line": 134,
+      "line": 136,
       "type": "env-var",
       "value": "NUXT_PUBLIC_BAIDU_SITE_VERIFICATION",
       "context": "NUXT_PUBLIC_BAIDU_SITE_VERIFICATION="
     },
     {
       "docFile": "README.md",
-      "line": 135,
+      "line": 137,
       "type": "env-var",
       "value": "NUXT_PUBLIC_ANALYTICS_ENABLED",
       "context": "NUXT_PUBLIC_ANALYTICS_ENABLED=false"
     },
     {
       "docFile": "README.md",
-      "line": 136,
+      "line": 138,
       "type": "env-var",
       "value": "NUXT_PUBLIC_ANALYTICS_SCRIPT_SRC",
       "context": "NUXT_PUBLIC_ANALYTICS_SCRIPT_SRC="
     },
     {
       "docFile": "README.md",
-      "line": 137,
+      "line": 139,
       "type": "env-var",
       "value": "NUXT_PUBLIC_ANALYTICS_DEFER_MS",
       "context": "NUXT_PUBLIC_ANALYTICS_DEFER_MS=3000"
     },
     {
       "docFile": "README.md",
-      "line": 140,
+      "line": 142,
       "type": "env-var",
       "value": "NUXT_PUBLIC_APP_ENV",
       "context": "Docker Compose also sets `NUXT_PUBLIC_APP_ENV=production` or `NUXT_PUBLIC_APP_ENV=development`, which controls auth cook"
     },
     {
       "docFile": "README.md",
-      "line": 159,
+      "line": 152,
+      "type": "script",
+      "value": "test:coverage",
+      "context": "Run `pnpm quality` before committing. Also run `pnpm test:coverage`, `pnpm docs:build` and `pnpm test:e2e` for delivery."
+    },
+    {
+      "docFile": "README.md",
+      "line": 152,
+      "type": "script",
+      "value": "test:e2e",
+      "context": "Run `pnpm quality` before committing. Also run `pnpm test:coverage`, `pnpm docs:build` and `pnpm test:e2e` for delivery."
+    },
+    {
+      "docFile": "README.md",
+      "line": 161,
       "type": "file-path",
       "value": "docker/nginx/gateway.docker.conf",
       "context": "For Nginx, run a reverse proxy with `docker/nginx/gateway.docker.conf` pointing at the Nuxt node-server and verify `/_nu"

@@ -26,11 +26,16 @@ ARG PNPM_VERSION
 RUN corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
 
 FROM base AS deps
-COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+# postinstall 在安装依赖时就会校验锁文件。
+COPY scripts/check-private-registry.mjs ./scripts/
 RUN pnpm install --frozen-lockfile
 
 FROM deps AS build
 ARG BUILD_ENV=prod
+# 仅传公开地址。预渲染地址与生产运行环境保持一致。
+ARG NUXT_PUBLIC_SITE_URL
+ARG NUXT_PUBLIC_API_BASE
 COPY . .
 # deps 层的 postinstall 发生在源码复制前；这里必须基于完整项目重新生成 Nuxt 类型与自动导入。
 RUN pnpm exec nuxt prepare && pnpm run build:${BUILD_ENV}
