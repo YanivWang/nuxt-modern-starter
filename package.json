@@ -79,7 +79,7 @@
     "pinia": "^3.0.4",
     "ufo": "^1.6.4",
     "vue": "3.5.48",
-    "vue-i18n": "11.4.19"
+    "vue-i18n": "11.4.29"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.2.0",
@@ -89,11 +89,11 @@
     "@nuxt/test-utils": "4.5.0",
     "@playwright/test": "^1.62.1",
     "@types/js-yaml": "^4.0.9",
-    "@vitest/coverage-v8": "4.1.11",
+    "@vitest/coverage-v8": "4.1.12",
     "@vue/test-utils": "^2.5.0",
     "ajv": "^8.20.0",
-    "dependency-cruiser": "18.2.0",
-    "eslint": "^10.6.0",
+    "dependency-cruiser": "18.7.2",
+    "eslint": "^10.17.0",
     "happy-dom": "21.0.4",
     "husky": "^9.1.7",
     "js-yaml": "^5.4.1",
@@ -106,7 +106,7 @@
     "stylelint-config-standard-scss": "^16.0.0",
     "typescript": "^5.9.3",
     "vitepress": "1.6.4",
-    "vitest": "^4.1.11",
+    "vitest": "4.1.12",
     "vue-tsc": "^3.1.8"
   },
   "privateRegistry": {

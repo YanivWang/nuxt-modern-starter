@@ -17,3 +17,7 @@ overrides:
   'vitepress@1.6.4>vite': 6.4.6
   '@mapbox/node-pre-gyp@2>tar': 8.2.1
   'htmlparser2@8>domutils': 4.1.0
+  # 父包原生支持修复版后逐项移除，复验格式化、配置匹配和归档排除规则。
+  'js-beautify@2.0.3>glob': 14.0.9
+  'editorconfig@3.0.2>minimatch': 11.0.23
+  'readdir-glob@3>minimatch': 11.0.23

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T09:42:28.788Z",
+  "generatedAt": "2026-12-26T10:19:34.423Z",
   "docFileCount": 34,
   "referenceCount": 1226,
   "pathAllowlist": [
@@ -3574,14 +3574,14 @@
       "line": 91,
       "type": "file-path",
       "value": "vitest.config.ts",
-      "context": "| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.5.0；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
+      "context": "| 测试   | Vitest 4.1.12 + @nuxt/test-utils 4.5.0；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
     },
     {
       "docFile": "docs-site/guide/overview.md",
       "line": 91,
       "type": "test-count",
-      "value": "48/341",
-      "context": "| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.5.0；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
+      "value": "50/352",
+      "context": "| 测试   | Vitest 4.1.12 + @nuxt/test-utils 4.5.0；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
     },
     {
       "docFile": "docs-site/index.md",
@@ -8494,8 +8494,8 @@
       "docFile": "README.md",
       "line": 26,
       "type": "version",
-      "value": "vue-i18n=11.4.19",
-      "context": "| vue-i18n             | 11.4.19 |"
+      "value": "vue-i18n=11.4.29",
+      "context": "| vue-i18n             | 11.4.29 |"
     },
     {
       "docFile": "README.md",
@@ -8522,8 +8522,8 @@
       "docFile": "README.md",
       "line": 30,
       "type": "version",
-      "value": "Vitest=4.1.11",
-      "context": "| Vitest               | 4.1.11  |"
+      "value": "Vitest=4.1.12",
+      "context": "| Vitest               | 4.1.12  |"
     },
     {
       "docFile": "README.md",

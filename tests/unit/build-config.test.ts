@@ -80,7 +80,7 @@ describe('build output budgets', () => {
       )
     ).toEqual([])
     expect(readFileSync(clientManifestFile, 'utf8')).not.toMatch(
-      /pages\/docs\/|workspace\/templates|features\/editor\//
+      /pages\/docs\/|workspace\/templates|features\/editor\/|katex\//
     )
   })
 })
