@@ -23,6 +23,7 @@
     readPersisted 的用例直接写 document.cookie：它存在的意义就是绕开 ref，
     用 ref 去断言等于没测到这一点。
 */
+import './support/stub-nuxt-fetch'
 import { flushPromises } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

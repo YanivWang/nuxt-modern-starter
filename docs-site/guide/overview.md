@@ -82,13 +82,13 @@ Nuxt 页面文件（`app/pages/*`）只做：
 
 | 类别   | 选型                                                                                                                                         |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| 框架   | Nuxt 4.4.8 + Vue 3.5 + TypeScript                                                                                                            |
+| 框架   | Nuxt 4.7.1 + Vue 3.5 + TypeScript                                                                                                            |
 | 包管理 | pnpm 11                                                                                                                                      |
 | 状态   | Pinia                                                                                                                                        |
 | UI     | Ant Design Vue 4                                                                                                                             |
 | 样式   | SCSS 分层 token（`tokens/` + `patterns/` + `--app-*`）                                                                                       |
 | i18n   | vue-i18n（自建路由，不用 @nuxtjs/i18n）                                                                                                      |
-| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts`（47 测试文件 / 331 用例） |
+| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.5.0；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts`（48 测试文件 / 341 用例） |
 | 部署   | Nitro node-server + Docker + Nginx 样例                                                                                                      |
 
 详见 [技术栈总览](/tech-stack/overview)。

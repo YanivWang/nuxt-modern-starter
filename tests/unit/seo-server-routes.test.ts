@@ -18,6 +18,7 @@
   【边界与注意】
     不覆盖 GET /sitemap.xml handler；断言不含 workspace/docs/sign-in。
 */
+import './support/stub-nuxt-fetch'
 import { DEFAULT_SITE_URL } from '../../config/site'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {

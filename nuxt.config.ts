@@ -27,6 +27,8 @@ import { defineNuxtConfig } from 'nuxt/config'
 import { enabledPageFile, csrRouteRules, prerenderRoutes, swrRouteRules } from './config/routes'
 import { resolveCacheStorage } from './config/cache'
 
+const enableDevTools =
+  process.env.NUXT_DEVTOOLS === 'true' && process.env.NODE_ENV === 'development'
 const isTest = process.env.NODE_ENV === 'test' || process.env.VITEST
 
 const resolveVendorChunk = (id: string) => {
@@ -75,7 +77,7 @@ export default defineNuxtConfig({
     }
   },
   compatibilityDate: '2026-07-04',
-  devtools: { enabled: true },
+  devtools: { enabled: enableDevTools },
   modules: [
     '@pinia/nuxt',
     '@ant-design-vue/nuxt',
@@ -85,6 +87,8 @@ export default defineNuxtConfig({
   components: [{ path: '~/components', pathPrefix: false }],
   css: ['~/assets/styles/main.scss'],
   vite: {
+    // DevTools 的虚拟入口在启动后才引入此模块，会触发 Vite 重载并中断入口脚本。
+    ...(enableDevTools ? { optimizeDeps: { include: ['@vue/devtools-core'] } } : {}),
     build: {
       // 沿用全局单块 JS 预算，实际产物由构建测试校验。
       chunkSizeWarningLimit: 3000,

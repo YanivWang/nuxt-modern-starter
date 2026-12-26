@@ -1,11 +1,12 @@
 // 【文件职责】读取真实构建结果，验证公共分包、单块预算和母版的依赖边界。
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const outputDir = join(process.cwd(), '.output')
 const nuxtAssetsDir = join(outputDir, 'public/_nuxt')
-const clientManifestFile = join(outputDir, 'server/chunks/build/client.precomputed.mjs')
+const clientManifestFile = join(outputDir, 'server/chunks/virtual/precomputed.mjs')
 
 const maxJavaScriptChunkBytes = 3_000_000
 // nuxt.config.ts::resolveVendorChunk 显式声明的分包，每一个都必须在产物中真实出现
@@ -15,27 +16,41 @@ const readAssets = () =>
     .filter((name) => name.endsWith('.js') || name.endsWith('.css'))
     .map((name) => ({ name, bytes: statSync(join(nuxtAssetsDir, name)).size }))
 
-// JS 产物文件名只有 hash，chunk 名仅存在于 client manifest 的 name 字段
-const readEmittedChunkNames = () => {
-  const source = readFileSync(clientManifestFile, 'utf8')
-  return new Set([...source.matchAll(/name:\s*"([^"]+)"/g)].map((match) => match[1]))
+// Nuxt 4.7 将资源映射预计算到各入口的 scripts / styles / preload / prefetch 组。
+type Resource = { name?: string; file: string }
+type ClientManifest = { dependencies: Record<string, Record<string, Record<string, Resource>>> }
+const readEmittedChunkNames = async () => {
+  const { default: manifest }: { default: ClientManifest } = await import(
+    pathToFileURL(clientManifestFile).href
+  )
+  const names = new Set<string>()
+  for (const groups of Object.values(manifest.dependencies)) {
+    for (const resources of Object.values(groups)) {
+      for (const { name, file } of Object.values(resources)) {
+        if (!name?.startsWith('vendor-') || !file.endsWith('.js')) continue
+        expect(statSync(join(nuxtAssetsDir, file)).size, name).toBeGreaterThan(0)
+        names.add(name)
+      }
+    }
+  }
+  return names
 }
 
 describe('build output budgets', () => {
-  it('emits every explicitly declared vendor chunk', (ctx) => {
-    if (!existsSync(clientManifestFile)) {
+  it('emits every explicitly declared vendor chunk', async (ctx) => {
+    if (!existsSync(outputDir)) {
       ctx.skip()
       return
     }
 
-    const emitted = readEmittedChunkNames()
+    const emitted = await readEmittedChunkNames()
     const missing = requiredVendorChunks.filter((chunk) => !emitted.has(chunk))
 
     expect(missing, 'manualChunks 声明的分包未出现在产物中').toEqual([])
   })
 
   it('keeps emitted JavaScript chunks within the configured warning budget', (ctx) => {
-    if (!existsSync(nuxtAssetsDir)) {
+    if (!existsSync(outputDir)) {
       ctx.skip()
       return
     }
@@ -47,18 +62,18 @@ describe('build output budgets', () => {
     expect(oversizedChunks).toEqual([])
   })
 
-  it('excludes creator-only dependencies, stylesheets and workers', (ctx) => {
+  it('excludes creator-only dependencies, stylesheets and workers', async (ctx) => {
     for (const file of ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.npmrc']) {
       expect(readFileSync(file, 'utf8'), file).not.toMatch(
         /@yanivjs\/|@tiptap\/|spark-md5|verdaccio\./
       )
     }
-    if (!existsSync(clientManifestFile)) {
+    if (!existsSync(outputDir)) {
       ctx.skip()
       return
     }
-    expect([...readEmittedChunkNames()]).not.toContain('vendor-editor-document')
-    expect([...readEmittedChunkNames()]).not.toContain('vendor-upload')
+    expect([...(await readEmittedChunkNames())]).not.toContain('vendor-editor-document')
+    expect([...(await readEmittedChunkNames())]).not.toContain('vendor-upload')
     expect(
       readAssets().filter((a) =>
         /vendor-editor-document|compute-file-md5\.worker-|vendor-upload/.test(a.name)

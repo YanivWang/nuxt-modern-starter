@@ -282,3 +282,9 @@ Auth is implemented as an opt-in Bearer Token module for the current application
 Choose the default locale from the active set. Verify the initial HTML and the hydrated view, menu, FAQ content language, canonical URLs and social preview for each published language. Marketing translations use the siteName placeholder. Review the remaining example prose and images for product-specific references.
 
 Keep default product assertions and add an explicit expected route and menu order for the downstream app. Verify its landing URL, cookie namespace, language set, redirects and private response headers independently. Run the full quality command, then the product browser suite. Exercise one changed landing page and one missing authorization guard in an isolated copy to confirm the tests detect both regressions.
+
+## Local development and security updates
+
+Use HTTP on the local machine. The development gateway and HMR ports bind to loopback. Nuxt DevTools is off by default. Run `NUXT_DEVTOOLS=true pnpm dev` only on a trusted local machine. Production uses HTTPS and leaves DevTools disabled.
+
+The workspace limits compatibility overrides to three parent packages. VitePress 1.6.4 needs Vite 6 for the security fixes. The native packaging helper needs tar 8 and the HTML parser used by style checks needs domutils 4. Remove each override when its parent accepts a patched line. Reinstall from a fresh lockfile resolution for that parent and check both application and documentation builds, preview, the dependency security tests and the audit. Never grant deployment credentials or writable release caches to untrusted changes.

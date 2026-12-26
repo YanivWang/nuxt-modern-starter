@@ -22,8 +22,8 @@ The quick-start target is `pnpm install && pnpm dev`: a new project should be ab
 | -------------------- | ------- |
 | Node                 | 22.22.3 |
 | pnpm                 | 11.25.0 |
-| Nuxt                 | 4.4.8   |
-| vue-i18n             | 11.4.6  |
+| Nuxt                 | 4.7.1   |
+| vue-i18n             | 11.4.19 |
 | @pinia/nuxt          | 0.11.3  |
 | ant-design-vue       | 4.2.6   |
 | @ant-design-vue/nuxt | 1.4.6   |

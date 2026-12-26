@@ -86,7 +86,7 @@
     background 0.2s ease,
     color 0.2s ease;
 
-  :deep(.anticon) {
+  .anticon {
     font-size: var(--app-text-xl);
   }
 

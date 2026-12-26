@@ -27,6 +27,7 @@ import {
   getApiErrorMessage,
   isUnauthorizedError,
   normalizeApiError,
+  throwPublicPageError,
   resolveUpstreamPageStatus
 } from '../../app/lib/http/error'
 import { createApiClient } from '../../app/lib/http/client'
@@ -222,6 +223,25 @@ describe('lib/http', () => {
 })
 
 describe('resolveUpstreamPageStatus', () => {
+  it.each([
+    [404, 404],
+    [401, 503],
+    [500, 503]
+  ])('only exposes a safe public status for upstream %i', (statusCode, expected) => {
+    const upstream = createApiError({
+      statusCode,
+      message: 'internal-only',
+      cause: { request: 'private-endpoint' }
+    })
+    try {
+      throwPublicPageError(upstream)
+    } catch (error) {
+      expect(error).toMatchObject({ statusCode: expected })
+      expect(JSON.stringify(error)).not.toMatch(/internal-only|private-endpoint/)
+      return
+    }
+    expect.fail('expected a page error')
+  })
   it('keeps a genuine 404 as 404', () => {
     expect(resolveUpstreamPageStatus(createApiError({ statusCode: 404 }))).toBe(404)
     // useAsyncData 会把原始错误包一层，真实状态码在 cause 上

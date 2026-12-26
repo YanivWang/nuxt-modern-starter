@@ -393,7 +393,7 @@
     {
       "id": "guide-ov-001",
       "docFile": "docs-site/guide/overview.md",
-      "claim": "Vitest 47 个测试文件、331 个用例",
+      "claim": "Vitest 48 个测试文件、341 个用例",
       "symbols": ["include"],
       "sourceFiles": ["vitest.config.ts"],
       "evidenceHint": "vitest.config.ts:4 (include)"
@@ -697,7 +697,7 @@
     {
       "id": "readme-001",
       "docFile": "README.md",
-      "claim": "Verified Nuxt 4.4.8 Node 22.22.3",
+      "claim": "Verified Nuxt 4.7.1 Node 22.22.3",
       "symbols": ["nuxt"],
       "sourceFiles": ["package.json", "README.md"],
       "evidenceHint": "package.json:2 (nuxt)"

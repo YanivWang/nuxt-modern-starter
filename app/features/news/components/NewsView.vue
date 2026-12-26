@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { SITE_NAME } from '~~/config/site'
 import NewsArticleList from './NewsArticleList.vue'
-import { resolveUpstreamPageStatus } from '~/lib/http/error'
+import { resolveUpstreamPageStatus, throwPublicPageError } from '~/lib/http/error'
 import { useI18n } from 'vue-i18n'
 import { fetchNewsArticles } from '~/api/public'
 import { NEWS_PAGE_SIZE } from '~~/config/routes'
@@ -17,7 +17,9 @@ const { data: newsList, error } = await useAsyncData(
     fetchNewsArticles(languageStore.currentLanguage, {
       limit: NEWS_PAGE_SIZE,
       offset: 0
-    }).then((response) => response.data),
+    })
+      .catch(throwPublicPageError)
+      .then((response) => response.data),
   {
     watch: [() => languageStore.currentLanguage],
     // 列表页走 SWR 1h；客户端导航复用 SSR payload

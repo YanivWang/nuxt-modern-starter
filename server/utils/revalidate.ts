@@ -112,9 +112,17 @@ export async function purgeRouteCache(path: string) {
   }
 
   const storage = useStorage('cache')
-  const cacheKey = buildRouteCacheKey(normalizedPath)
-  const existed = (await storage.hasItem(cacheKey)) ?? false
-  await storage.removeItem(cacheKey)
+  // Nuxt 4.7 为 SWR 页面和 _payload.json 注册独立缓存。Nitro 还为 HEAD 加独立后缀。
+  const urls = [normalizedPath, normalizedPath.replace(/\/$/, '') + '/_payload.json']
+  const keys = urls.flatMap((url) => {
+    const key = buildRouteCacheKey(url)
+    return [key, key.replace(/\.json$/, ':HEAD.json')]
+  })
+  let existed = false
+  for (const key of keys) {
+    if (await storage.hasItem(key)) existed = true
+    await storage.removeItem(key)
+  }
   return existed
 }
 
@@ -139,7 +147,14 @@ async function invalidateNewsVariants(paths: readonly string[]) {
     const normalized = key.replaceAll('/', ':')
     if (!normalized.startsWith(prefix)) continue
     const name = normalized.slice(prefix.length)
-    if (archives.some((base) => name.startsWith(base) && /^\d+\./.test(name.slice(base.length))))
+    // Nitro 只保留可读路径的前 16 个字符，分页的 _payloadjson 后缀可能被截断。
+    if (
+      archives.some((base) => {
+        if (!name.startsWith(base)) return false
+        const match = /^\d+(\w*?)\./.exec(name.slice(base.length))
+        return !!match && '_payloadjson'.startsWith(match[1] ?? '')
+      })
+    )
       await storage.removeItem(key)
   }
 }

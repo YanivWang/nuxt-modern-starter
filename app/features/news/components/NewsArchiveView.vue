@@ -3,7 +3,7 @@
 import NewsArticleList from './NewsArticleList.vue'
 import { useI18n } from 'vue-i18n'
 import { fetchNewsArticles } from '~/api/public'
-import { resolveUpstreamPageStatus } from '~/lib/http/error'
+import { resolveUpstreamPageStatus, throwPublicPageError } from '~/lib/http/error'
 import { NEWS_PAGE_SIZE, newsArchivePath, newsTotalPages } from '~~/config/routes'
 
 const route = useRoute()
@@ -28,7 +28,9 @@ const { data: newsList, error } = await useAsyncData(
     fetchNewsArticles(languageStore.currentLanguage, {
       limit: NEWS_PAGE_SIZE,
       offset: (currentPage - 1) * NEWS_PAGE_SIZE
-    }).then((response) => response.data),
+    })
+      .catch(throwPublicPageError)
+      .then((response) => response.data),
   {
     watch: [() => languageStore.currentLanguage, () => currentPage],
     getCachedData(key) {

@@ -5,6 +5,7 @@
   【架构位置】
     tests/unit — server/utils/revalidate.ts 纯函数。
 */
+import './support/stub-nuxt-fetch'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fetchNewsSlugs, resetNewsSlugsCacheForTests } from '../../server/utils/seo'
 import { SUPPORTED_LOCALES } from '../../config/site'
@@ -107,7 +108,12 @@ describe('revalidate helpers', () => {
     const untouched = buildRouteCacheKey('/other')
     const store = createCacheStorage(
       [...paths, '/news/page/2', '/en/news/page/20', '/de/news', '/de/news/old']
-        .map(buildRouteCacheKey)
+        .flatMap((path) =>
+          [path, path + '/_payload.json'].flatMap((url) => {
+            const key = buildRouteCacheKey(url)
+            return [key, key.replace(/\.json$/, ':HEAD.json')]
+          })
+        )
         .concat(untouched)
     )
     vi.stubGlobal('useStorage', () => store)
@@ -117,6 +123,14 @@ describe('revalidate helpers', () => {
     expect((await fetchNewsSlugs('local')).slugs).toEqual(['new'])
     resetNewsSlugsCacheForTests()
   })
+  it('counts a payload-only cache hit even before the HTML route is visited', async () => {
+    const path = '/news/only-data'
+    const storage = createCacheStorage([buildRouteCacheKey(path + '/_payload.json')])
+    vi.stubGlobal('useStorage', () => storage)
+    await expect(purgeRouteCaches([path])).resolves.toEqual({ purged: [path], missed: [] })
+    expect(storage.keys()).toEqual([])
+  })
+
   it('reports purged and missed cache paths explicitly', async () => {
     const existingPath = '/news/starter-release'
     const missedPath = '/news/missing'

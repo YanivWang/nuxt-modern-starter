@@ -3,7 +3,7 @@
 import { ArrowRightOutlined } from '~/utils/antdIcon'
 import { isNewsSlug } from '~~/config/routes'
 import { fetchLocalizedNewsArticle } from '~/api/public'
-import { resolveUpstreamPageStatus } from '~/lib/http/error'
+import { resolveUpstreamPageStatus, throwPublicPageError } from '~/lib/http/error'
 import { formatPublishedDate } from '~/utils/formatDate'
 
 const route = useRoute()
@@ -17,9 +17,9 @@ if (!isNewsSlug(slug)) throw createError({ statusCode: 404, statusMessage: 'news
 const { data: article, error } = await useAsyncData(
   () => `news-article:${slug}:${languageStore.currentLanguage}`,
   () =>
-    fetchLocalizedNewsArticle(slug, languageStore.currentLanguage).then(
-      (response) => response.data.article
-    ),
+    fetchLocalizedNewsArticle(slug, languageStore.currentLanguage)
+      .catch(throwPublicPageError)
+      .then((response) => response.data.article),
   {
     watch: [() => languageStore.currentLanguage, () => slug],
     getCachedData(key) {

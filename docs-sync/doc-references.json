@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T08:54:44.992Z",
+  "generatedAt": "2026-12-26T09:42:28.788Z",
   "docFileCount": 34,
-  "referenceCount": 1224,
+  "referenceCount": 1226,
   "pathAllowlist": [
     "app/features/my-feature/",
     "app/features/my-feature/components/",
@@ -3574,14 +3574,14 @@
       "line": 91,
       "type": "file-path",
       "value": "vitest.config.ts",
-      "context": "| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
+      "context": "| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.5.0；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
     },
     {
       "docFile": "docs-site/guide/overview.md",
       "line": 91,
       "type": "test-count",
-      "value": "47/331",
-      "context": "| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.0.3；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
+      "value": "48/341",
+      "context": "| 测试   | Vitest 4.1.11 + @nuxt/test-utils 4.5.0；`vitest.config.ts` 用 `defineVitestConfig` + `include: tests/**/*.test.ts"
     },
     {
       "docFile": "docs-site/index.md",
@@ -4777,8 +4777,8 @@
       "docFile": "docs-site/tech-stack/overview.md",
       "line": 7,
       "type": "version",
-      "value": "Nuxt=4.4.8",
-      "context": "| [Nuxt](https://nuxt.com/)                     | 4.4.8 | 全栈 Vue 框架、文件路由、Nitro 服务端 |"
+      "value": "Nuxt=4.7.1",
+      "context": "| [Nuxt](https://nuxt.com/)                     | 4.7.1 | 全栈 Vue 框架、文件路由、Nitro 服务端 |"
     },
     {
       "docFile": "docs-site/tech-stack/overview.md",
@@ -8442,6 +8442,20 @@
       "context": "- Login redirect targets must stay on same-origin relative paths. Use `resolveSafeRedirectPath()` from `app/utils/safe-r"
     },
     {
+      "docFile": "docs/usage.md",
+      "line": 288,
+      "type": "env-var",
+      "value": "NUXT_DEVTOOLS",
+      "context": "Use HTTP on the local machine. The development gateway and HMR ports bind to loopback. Nuxt DevTools is off by default. "
+    },
+    {
+      "docFile": "docs/usage.md",
+      "line": 288,
+      "type": "script",
+      "value": "dev",
+      "context": "Use HTTP on the local machine. The development gateway and HMR ports bind to loopback. Nuxt DevTools is off by default. "
+    },
+    {
       "docFile": "README.md",
       "line": 11,
       "type": "external-script",
@@ -8473,15 +8487,15 @@
       "docFile": "README.md",
       "line": 25,
       "type": "version",
-      "value": "Nuxt=4.4.8",
-      "context": "| Nuxt                 | 4.4.8   |"
+      "value": "Nuxt=4.7.1",
+      "context": "| Nuxt                 | 4.7.1   |"
     },
     {
       "docFile": "README.md",
       "line": 26,
       "type": "version",
-      "value": "vue-i18n=11.4.6",
-      "context": "| vue-i18n             | 11.4.6  |"
+      "value": "vue-i18n=11.4.19",
+      "context": "| vue-i18n             | 11.4.19 |"
     },
     {
       "docFile": "README.md",

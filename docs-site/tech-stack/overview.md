@@ -4,7 +4,7 @@
 
 | 包                                            | 版本  | 角色                                  |
 | --------------------------------------------- | ----- | ------------------------------------- |
-| [Nuxt](https://nuxt.com/)                     | 4.4.8 | 全栈 Vue 框架、文件路由、Nitro 服务端 |
+| [Nuxt](https://nuxt.com/)                     | 4.7.1 | 全栈 Vue 框架、文件路由、Nitro 服务端 |
 | [Vue](https://vuejs.org/)                     | 3.5.x | UI 运行时                             |
 | [TypeScript](https://www.typescriptlang.org/) | 5.9   | 类型安全，`strict: true`              |
 | [Pinia](https://pinia.vuejs.org/)             | 3.x   | 客户端状态                            |

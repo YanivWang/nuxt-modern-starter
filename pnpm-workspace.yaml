@@ -11,3 +11,9 @@ allowBuilds:
   core-js: true
   esbuild: true
   unrs-resolver: true
+
+# 这些父包仍锁定未修复的主版本。上游支持后逐项移除并复验。
+overrides:
+  'vitepress@1.6.4>vite': 6.4.6
+  '@mapbox/node-pre-gyp@2>tar': 8.2.1
+  'htmlparser2@8>domutils': 4.1.0

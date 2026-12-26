@@ -1,4 +1,5 @@
 // 【文件职责】将 16 种模块组合与导航、产品鉴权及实际源码对照。
+import './support/stub-nuxt-fetch'
 import { readFileSync, readdirSync } from 'node:fs'
 import { fetchNewsSlugs, buildRobotsTxt } from '../../server/utils/seo'
 import { getNewsRevalidatePaths } from '../../server/utils/revalidate'

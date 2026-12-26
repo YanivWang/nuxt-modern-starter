@@ -1,7 +1,7 @@
 <!-- 【文件职责】PricingView 内容渲染与数据相关的页面状态。 -->
 <script setup lang="ts">
 import { OPTIONAL_PAGES } from '~~/config/site'
-import { resolveUpstreamPageStatus } from '~/lib/http/error'
+import { resolveUpstreamPageStatus, throwPublicPageError } from '~/lib/http/error'
 import { CheckOutlined } from '~/utils/antdIcon'
 import { fetchPricingPage } from '~/api/public'
 
@@ -11,7 +11,10 @@ const nuxtApp = useNuxtApp()
 
 const { data: pricing, error } = await useAsyncData(
   () => `pricing-page:${languageStore.currentLanguage}`,
-  () => fetchPricingPage(languageStore.currentLanguage).then((response) => response.data.pricing),
+  () =>
+    fetchPricingPage(languageStore.currentLanguage)
+      .catch(throwPublicPageError)
+      .then((response) => response.data.pricing),
   {
     watch: [() => languageStore.currentLanguage],
     // SSR payload 水合复用，避免客户端重复请求 /content/pricing

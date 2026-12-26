@@ -114,6 +114,16 @@ export const resolveUpstreamPageStatus = (error: unknown): 404 | 503 => {
   return (cause as { statusCode?: number } | null)?.statusCode === 404 ? 404 : 503
 }
 
+// Nuxt 4.7 在生产 SSR 中会掩码普通异常。在进入 useAsyncData 前只转发安全的页面状态，
+// 不将上游 message、cause、响应体或请求信息写进 HTML 和 payload。
+export function throwPublicPageError(error: unknown): never {
+  const statusCode = resolveUpstreamPageStatus(error)
+  throw createError({
+    statusCode,
+    statusMessage: statusCode === 404 ? 'Not Found' : 'Service Unavailable'
+  })
+}
+
 export const failureMessageKey = (error: unknown) => {
   const cause = isRecord(error) && isRecord(error.cause) ? error.cause : {}
   const status = readNumber(isRecord(error) && error.statusCode, cause.statusCode)

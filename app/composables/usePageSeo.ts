@@ -162,7 +162,7 @@ export const buildPageSeoLinks = (input: PageSeoLinkInput) => {
   const locale = seoLocale(input.path, input.locale || DEFAULT_LOCALE)
   // canonical 对应当前 locale 的本地化 path（zh-CN 无前缀，en-US 为 /en/...，产品 path 不加前缀）
   const canonical = absoluteUrl(input.siteUrl, localizedPath(input.path, locale))
-  const canonicalLink = { rel: 'canonical', href: canonical }
+  const canonicalLink = { rel: 'canonical' as const, href: canonical }
 
   // noindex 页（产品区、404、sign-in 等）不输出 hreflang，避免搜索引擎索引多语言变体
   if (input.noindex) {
@@ -173,13 +173,13 @@ export const buildPageSeoLinks = (input: PageSeoLinkInput) => {
     canonicalLink,
     // 为正文可用语言各生成一条 alternate hreflang
     ...localesFor(input.path).map((targetLocale) => ({
-      rel: 'alternate',
+      rel: 'alternate' as const,
       hreflang: SITE_HREFLANG_MAP[targetLocale],
       href: absoluteUrl(input.siteUrl, localizedPath(input.path, targetLocale))
     })),
     // x-default 指向默认语言 canonical（zh-CN 无前缀 path）
     {
-      rel: 'alternate',
+      rel: 'alternate' as const,
       hreflang: 'x-default',
       href: absoluteUrl(
         input.siteUrl,
@@ -194,7 +194,7 @@ export const buildPageSeoMeta = (input: PageSeoMetaInput) => {
   // 有 article 入参时为 article，否则 website（影响社交平台预览类型，非 HTTP Content-Type）
   const ogType = input.article ? 'article' : 'website'
 
-  const meta: Array<Record<string, string>> = [
+  const meta: Array<{ name: string; content: string } | { property: string; content: string }> = [
     { name: 'description', content: input.description },
     { property: 'og:title', content: input.title },
     { property: 'og:description', content: input.description },
@@ -228,7 +228,7 @@ export const buildPageSeoMeta = (input: PageSeoMetaInput) => {
 
 /** 按页面类型输出 JSON-LD script；无 opt-in 时返回空数组 */
 export const buildPageSeoScripts = (input: PageSeoScriptsInput) => {
-  const scripts: Array<{ type: string; innerHTML: string }> = []
+  const scripts: Array<{ type: 'application/ld+json'; innerHTML: string }> = []
 
   if (input.article) {
     scripts.push({
