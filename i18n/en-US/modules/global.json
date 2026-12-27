@@ -17,7 +17,6 @@
     "switchTheme": "Switch theme",
     "readMore": "Read more",
     "backHome": "Back home",
-    "error": "Something went wrong. Please try again.",
     "loadFailed": "Failed to load data. Please try again.",
     "retry": "Retry",
     "rateLimit": "Too many requests. Try again later.",

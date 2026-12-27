@@ -853,7 +853,7 @@
     {
       "path": "playwright.config.ts",
       "type": "ts",
-      "module": "app-root",
+      "module": "config",
       "batch": 8,
       "hasHeaderComment": true
     },

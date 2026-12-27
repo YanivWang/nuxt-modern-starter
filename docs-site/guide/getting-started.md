@@ -75,7 +75,7 @@ pnpm docs:dev     # 预览本文档站
 
 ## 30 分钟上手路径
 
-1. **跑起来** — `pnpm install && pnpm dev`，浏览首页、价格、关于、帮助、新闻
+1. **跑起来** — `pnpm install && pnpm dev`，浏览默认开放的首页、注册、登录（如需浏览价格、关于、帮助、新闻，请先在 `config/site.ts` 开启 `OPTIONAL_PAGES`）
 2. **看架构** — 阅读 [项目概览](/guide/overview) 与 [架构总览](/architecture/overview)
 3. 验证注册、登录、工作台、编辑昵称、退出及再次登录。
 4. **接一个小需求** — 按 [添加公开页面](/development/add-page) 或 [添加功能模块](/development/add-feature) 动手

@@ -17,7 +17,6 @@
     "switchTheme": "切換主題",
     "readMore": "閱讀更多",
     "backHome": "返回首頁",
-    "error": "操作失敗，請稍後重試",
     "loadFailed": "載入失敗，請稍後重試",
     "retry": "重試",
     "rateLimit": "請求過於頻繁，請稍後再試",

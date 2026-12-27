@@ -329,8 +329,7 @@ const HEADER_SKIP = new Set([
   'defineModel',
   'defineSlots',
   'defineOptions',
-  'BasePictureProps',
-  'EditorWorkspaceProps'
+  'BasePictureProps'
 ])
 
 for (const { path: rel } of manifest.sourceFiles) {

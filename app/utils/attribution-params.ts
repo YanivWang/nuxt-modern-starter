@@ -4,15 +4,15 @@
     纯客户端能力：本模块只负责采集与保存，不往任何请求里注入字段。
 
   【架构位置】
-    共享层 — app/utils，被 app/plugins/attribution.client.ts、app/api/auth.ts 消费。
+    共享层 — app/utils，被 app/plugins/attribution.client.ts、app/stores/auth.ts 消费。
 
   【主要导出 / 路由】
     saveAttributionParams、getAttributionParams、clearAttributionParams、
-    ATTRIBUTION_STORAGE_KEY、ATTRIBUTION_KEY_PATTERNS
+    ATTRIBUTION_STORAGE_KEY、ATTRIBUTION_TTL、ATTRIBUTION_KEY_PATTERNS
 
   【依赖关系】
-    - 依赖：无（client-only localStorage）
-    - 被引用：app/plugins/attribution.client.ts
+    - 依赖：config/site.ts（PROJECT_ID）；浏览器 localStorage（client-only）
+    - 被引用：app/plugins/attribution.client.ts、app/stores/auth.ts
 
   【渲染 / 数据】
     仅客户端；SSR 时 read/write 均为 no-op；无渠道 key 时不写 storage。

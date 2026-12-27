@@ -16,7 +16,7 @@
     无
 
   【边界与注意】
-    不覆盖 formatWorkspaceDateTime；非法 ISO 边界不测全时区。
+    非法 ISO 边界不测全时区。
     publishedAt 带时间部分的用例是回归测试：修复前会拼出 Invalid Date 并让 Intl 抛 RangeError，
     在 SSR 的 /news 上表现为整页 500。
 */

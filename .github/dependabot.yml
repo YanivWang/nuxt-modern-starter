@@ -15,9 +15,6 @@ updates:
       nuxt-ecosystem:
         patterns: ['nuxt', '@nuxt/*', 'vue', 'vue-router', '@pinia/nuxt', 'pinia']
         update-types: ['major']
-    ignore:
-      # 编辑器是私有包，升级须与后端上传契约一起验证，不走自动 PR
-      - dependency-name: '@yanivjs/yaniv-editor'
 
   - package-ecosystem: github-actions
     directory: '/'

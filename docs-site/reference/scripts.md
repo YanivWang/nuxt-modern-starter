@@ -17,19 +17,30 @@
 | `pnpm build:dev`  | `.env.dev`  |
 | `pnpm build:test` | `.env.test` |
 | `pnpm build:prod` | `.env.prod` |
+| `pnpm build:e2e`  | `.env.e2e`  |
 
 ## 质量
 
-| 命令                | 说明                                                                    |
-| ------------------- | ----------------------------------------------------------------------- |
-| `pnpm lint`         | ESLint，`--max-warnings 0`                                              |
-| `pnpm format`       | Prettier 写入                                                           |
-| `pnpm format:check` | Prettier 检查                                                           |
-| `pnpm stylelint`    | SCSS/Vue 样式                                                           |
-| `pnpm typecheck`    | Nuxt + vue-tsc                                                          |
-| `pnpm test`         | Vitest                                                                  |
-| `pnpm test:watch`   | Vitest 监听                                                             |
-| `pnpm quality`      | lint + format:check + stylelint + typecheck + i18n:check + build + test |
+| 命令                  | 说明                                                                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm lint`           | ESLint，`--max-warnings 0`                                                                                                              |
+| `pnpm check:registry` | 校验 `pnpm-lock.yaml` 私有依赖与 `package.json` 白名单一致                                                                              |
+| `pnpm format`         | Prettier 写入                                                                                                                           |
+| `pnpm format:check`   | Prettier 检查                                                                                                                           |
+| `pnpm stylelint`      | SCSS/Vue 样式                                                                                                                           |
+| `pnpm typecheck`      | Nuxt + vue-tsc                                                                                                                          |
+| `pnpm commitlint`     | 校验提交信息符合 Conventional Commits                                                                                                   |
+| `pnpm depcruise`      | dependency-cruiser 依赖图架构边界检查                                                                                                   |
+| `pnpm contract:check` | 校验 `contracts/openapi.yaml` 摘要并与上游契约比对                                                                                      |
+| `pnpm contract:sync`  | 从后端仓库同步 `contracts/openapi.yaml` 与 `contracts/SOURCE.json`                                                                      |
+| `pnpm test`           | Vitest 全量单测与组件测试                                                                                                               |
+| `pnpm test:unit`      | 仅跑 `tests/unit`                                                                                                                       |
+| `pnpm test:component` | 仅跑 `tests/component` 与 `tests/nuxt`                                                                                                  |
+| `pnpm test:coverage`  | Vitest 覆盖率采集与阈值校验                                                                                                             |
+| `pnpm test:watch`     | Vitest 监听                                                                                                                             |
+| `pnpm test:e2e`       | 经 `scripts/run-e2e.mjs` 执行 `build:e2e` + Playwright（可加 `--with-latency` 复测延迟场景）                                            |
+| `pnpm test:e2e:only`  | 复用已有 `.output` 直接运行 Playwright                                                                                                  |
+| `pnpm quality`        | lint + check:registry + format:check + stylelint + typecheck + i18n:check + depcruise + contract:check + docs:sync:check + build + test |
 
 ## Docker
 
@@ -50,7 +61,7 @@
 | `pnpm docs:build`         | 构建静态文档（CI 会注入 `VITEPRESS_BASE=/<repo>/`）        |
 | `pnpm docs:preview`       | 预览文档 build                                             |
 | `pnpm docs:sync:check`    | 校验 manifest / 头注释 / doc-claims 与源码一致             |
-| `pnpm docs:sync:enrich`   | 为 doc-claims 生成 evidenceHint 行号并验证 33 文档覆盖     |
+| `pnpm docs:sync:enrich`   | 为 doc-claims 生成 evidenceHint 行号并验证 34 文档覆盖     |
 | `pnpm docs:sync:reports`  | 从 batches + doc-claims 生成 8 份带行号证据的 batch report |
 | `pnpm docs:sync:manifest` | 新增/删除源文件后重新生成 manifest、batches 与 COVERAGE    |
 | `pnpm docs:sync:extract`  | 改动文档后重新生成 doc-references 快照                     |

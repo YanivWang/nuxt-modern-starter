@@ -105,6 +105,7 @@ describe('i18n manager helpers', () => {
     tempDirs.push(root)
 
     fs.mkdirSync(path.join(root, 'app', 'pages'), { recursive: true })
+    fs.mkdirSync(path.join(root, 'config'), { recursive: true })
     fs.writeFileSync(
       path.join(root, 'app', 'pages', 'about.vue'),
       [
@@ -114,26 +115,45 @@ describe('i18n manager helpers', () => {
         "<template>{{ $t('common.retry') }}</template>"
       ].join('\n')
     )
+    fs.writeFileSync(
+      path.join(root, 'config', 'routes.ts'),
+      [
+        "const rules = [{ path: '/', module: 'core' }, { path: '/pricing', module: 'pricing' }]",
+        "const navItems = rules.map((r) => ({ labelKey: r.path === '/' ? 'nav.home' : 'nav.' + r.module }))",
+        "export const failureMessageKey = (code: number) => { switch (code) { case 429: return 'common.rateLimit'; default: return 'common.timeout' } }",
+        "export const unrelatedHelper = () => { return 'unused.key' }"
+      ].join('\n')
+    )
 
     const rows = [
       { key: 'about.values.items.focus', 'en-US': 'Focus' },
       { key: 'about.values.items.quality', 'en-US': 'Quality' },
       { key: 'nav.home', 'en-US': 'Home' },
+      { key: 'nav.pricing', 'en-US': 'Pricing' },
       { key: 'common.retry', 'en-US': 'Retry' },
+      { key: 'common.rateLimit', 'en-US': 'Too many requests' },
+      { key: 'common.timeout', 'en-US': 'Timed out' },
       { key: 'unused.key', 'en-US': 'Unused' }
     ]
 
     expect([...collectUsedI18nKeys(root)].sort()).toEqual([
       'about.values.items.focus',
       'about.values.items.quality',
+      'common.rateLimit',
       'common.retry',
-      'nav.home'
+      'common.timeout',
+      'nav.core',
+      'nav.home',
+      'nav.pricing'
     ])
     expect(scanUsedDiffRows(rows, root).map((row) => row.key)).toEqual([
       'about.values.items.focus',
       'about.values.items.quality',
       'nav.home',
-      'common.retry'
+      'nav.pricing',
+      'common.retry',
+      'common.rateLimit',
+      'common.timeout'
     ])
     expect(scanUnusedDiffRows(rows, root).map((row) => row.key)).toEqual(['unused.key'])
   })

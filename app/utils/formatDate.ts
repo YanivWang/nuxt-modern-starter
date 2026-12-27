@@ -1,17 +1,17 @@
 /*
   【文件职责】
-    日期格式化 helper：ISO 日期截断、按 locale 的发布日期与工作台日期时间展示。
-    formatPublishedDate 固定 UTC；formatWorkspaceDateTime 用本地时区。
+    日期格式化 helper：ISO 日期截断与按 locale 的发布日期展示。
+    formatPublishedDate 固定 UTC，避免用户时区导致同一篇内容显示成不同日期。
 
   【架构位置】
-    共享层 — app/utils，被新闻页、工作台组件消费。
+    共享层 — app/utils，被新闻列表与详情组件消费。
 
   【主要导出 / 路由】
-    formatDateOnly、formatPublishedDate、formatWorkspaceDateTime
+    formatDateOnly、formatPublishedDate
 
   【依赖关系】
     - 依赖：config/site.ts（SupportedLocale、SITE_INTL_LOCALE_MAP）
-    - 被引用：news 页面、WorkspaceProjectCard 等
+    - 被引用：NewsArticleList.vue、NewsDetailView.vue
 
   【渲染 / 数据】
     无 — 纯展示函数。
@@ -59,21 +59,5 @@ export const formatPublishedDate = (isoDate: string, locale: SupportedLocale) =>
     month: 'long',
     day: 'numeric',
     timeZone: 'UTC'
-  }).format(date)
-}
-
-export const formatWorkspaceDateTime = (isoDate: string, locale: SupportedLocale) => {
-  const date = new Date(isoDate)
-  if (Number.isNaN(date.getTime())) {
-    return isoDate
-  }
-
-  return new Intl.DateTimeFormat(intlLocale(locale), {
-    year: 'numeric',
-    month: locale === 'zh-CN' ? 'long' : 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false
   }).format(date)
 }

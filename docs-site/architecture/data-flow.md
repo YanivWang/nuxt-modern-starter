@@ -28,7 +28,7 @@ Page / Store / Feature Component
         ↓
   createApiClient（app/lib/http/client.ts）
         ↓
-  $fetch → runtimeConfig.public.apiBase（`nuxt.config.ts` 默认 `apiBase`，已含 `/api` 前缀）+ path
+  $fetch → runtimeConfig.public.apiBase（`nuxt.config.ts` 默认 `apiBase`，已含 `/api/v1` 前缀）+ path
 ```
 
 ## 三类客户端对比
@@ -75,12 +75,14 @@ export const loginApi = (payload) => sendAuthApiRequest('/login', { method: 'POS
 
 ### Product 客户端
 
-登录后业务 API 统一使用：
+登录后业务 API 统一使用 `createProductApiClient()`（自动读 cookie 令牌并在 401 时单飞刷新），例如在 `app/api/` 中编写适配器：
 
 ```ts
-export const fetchProfileApi = () =>
-  createProductApiClient().request('/me/profile', { method: 'GET' })
+export const fetchOrdersApi = () =>
+  createProductApiClient().request<ApiResponse<{ orders: Order[] }>>('/orders', { method: 'GET' })
 ```
+
+鉴权扩展资料读取 `fetchProfileApi(accessToken)` 也在 `app/api/auth.ts` 中通过 `retryOnUnauthorized: true` 复用同一产品客户端。
 
 ## 401 单飞刷新
 
@@ -114,8 +116,7 @@ server/utils/revalidate.ts → purgeRouteCaches()
 清除 nitro/routes 缓存条目 → 下次请求重新 SSR
 ```
 
-`slug` 快捷方式会展开为 **全部 `SUPPORTED_LOCALES`（15 种）的新闻列表 + 详情，共 30 条路径**
-（`getNewsRevalidatePaths()`，见 `tests/unit/revalidate.test.ts` 的 `SUPPORTED_LOCALES.length * 2` 断言）。
+`slug` 快捷方式在开启 `OPTIONAL_PAGES.news` 后按当前 `ACTIVE_LOCALES` 展开对应语言的新闻列表与详情路径（全开 15 种语言时为 30 条，见 `getNewsRevalidatePaths()`），同时联动清除语言别名、已缓存的分页归档页（`/news/page/N`）和进程本地新闻索引。
 未配置 `revalidateSecret`（`NUXT_REVALIDATE_SECRET`）时返回 503。
 
 ## API 端点地图
@@ -153,7 +154,7 @@ import { getApiErrorMessage } from '~/lib/http/error'
 try {
   await loginApi(form)
 } catch (error) {
-  message.error(getApiErrorMessage(error, t('auth.login.failed')))
+  message.error(getApiErrorMessage(error, t('auth.errors.loginFailed')))
 }
 ```
 

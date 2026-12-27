@@ -11,8 +11,9 @@ app/assets/styles/
 │   └── index.scss        # 统一入口
 ├── patterns/
 │   ├── _page.scss        # 公开页 UI 模式（.page-panel、.page-faq 等）
-│   ├── _home.scss        # 营销首页（.hero）
-│   └── index.scss        # @use 上述四个
+│   ├── _home.scss        # 营销首页（.home-page、.hero）
+│   ├── _product.scss     # 产品区 UI 模式（.app-product-*、.app-data-* 等）
+│   └── index.scss        # @use 上述三个
 ├── tokens.ts             # cssVarTokens + getCssVar / setCssVar
 └── main.scss             # 全局入口（body、.app-shell、.page-title 等）
 ```
@@ -29,7 +30,7 @@ app/assets/styles/
 | Sass 构建期变量       | `tokens/_variables.scss`           | SCSS 编译期 `$color-primary` 等（由 palette 生成）   |
 | 运行时 JS API         | `app/assets/styles/tokens.ts`      | 图表、Canvas 等读取 `cssVarTokens`                   |
 | 公开页模式类          | `patterns/_page.scss`              | 可复用 `.page-*`、`.auth-page` 等                    |
-| 首页模式类            | `patterns/_home.scss`              | `.hero`、`.feature-card`、`.workflow-panel` 等       |
+| 首页模式类            | `patterns/_home.scss`              | `.home-page`、`.hero`、`.hero__actions` 等           |
 | 产品区模式类          | `patterns/_product.scss`           | 工作台、账户、侧栏等 `.app-*`                        |
 
 ## 命名约定
@@ -175,6 +176,7 @@ pnpm generate:theme   # 生成 tokens/_variables.scss 与 _dark.scss
 | Token                        | 语义                   | 建议使用场景                  |
 | ---------------------------- | ---------------------- | ----------------------------- |
 | `--app-shadow-elevation-1`   | 最低抬升               | 侧栏、数据面板、静态卡片      |
+| `--app-shadow-elevation-2`   | 中等抬升               | 悬浮卡片、二级浮层            |
 | `--app-shadow-elevation-3`   | 最高抬升               | 浮层、重要弹层                |
 | `--app-shadow-surface`       | 品牌调性表面阴影       | 营销卡片默认                  |
 | `--app-shadow-surface-hover` | 表面 hover 加深        | 卡片 hover、`--app-shadow-sm` |
@@ -207,7 +209,6 @@ pnpm generate:theme   # 生成 tokens/_variables.scss 与 _dark.scss
 | `--app-header-blur` / `--app-header-bg-scrolled`     | 滚动后 Header 毛玻璃                           |
 | `--app-theme-switch-*`                               | 主题切换开关尺寸                               |
 | `--app-lang-panel-*` / `--app-lang-item-*`           | 语言面板                                       |
-| `--app-home-cta-*`                                   | 首页 CTA 区块                                  |
 
 ### 产品区布局
 

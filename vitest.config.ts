@@ -30,7 +30,7 @@ import { defineVitestConfig } from '@nuxt/test-utils/config'
 export default defineVitestConfig({
   test: {
     // 绝大多数用例是纯函数 / Vue 响应式 / 读盘断言，不需要整个 Nuxt 运行时。
-    // 需要的文件用 `// @vitest-environment nuxt` 逐个 opt-in，避免 38 个文件都付启动成本。
+    // 需要的文件用 `// @vitest-environment nuxt` 逐个 opt-in，避免全部测试文件都付启动成本。
     environment: 'happy-dom',
     globals: true,
     // 仅扫描 tests/；E2E 由 Playwright 跑，见 playwright.config.ts

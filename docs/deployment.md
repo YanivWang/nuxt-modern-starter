@@ -22,9 +22,10 @@ pnpm build      # .env.prod
 pnpm build:dev  # .env.dev
 pnpm build:test # .env.test
 pnpm build:prod # .env.prod
+pnpm build:e2e  # .env.e2e
 ```
 
-The three env files are intentionally committed as starter baselines. Keep them limited to non-secret defaults; production secrets must still be supplied by the deployment platform, container runtime, or process manager.
+The four env files are intentionally committed as starter baselines. Keep them limited to non-secret defaults; production secrets must still be supplied by the deployment platform, container runtime, or process manager.
 
 ### Runtime variables
 
@@ -44,8 +45,9 @@ The three env files are intentionally committed as starter baselines. Keep them 
 | `NUXT_CACHE_FS_BASE`                   | Storage directory for the `fs` driver                                                               | `./.data/cache`                                                          |
 | `NUXT_LOG_LEVEL`                       | Server log level: `debug`, `info`, `warn`, `error`                                                  | `info` (`debug` in `.env.dev`)                                           |
 | `NUXT_PUBLIC_ERROR_REPORTING_ENABLED`  | Set to `false` to disable client error reporting                                                    | `true`                                                                   |
+| `NUXT_DEVTOOLS`                        | Set to `true` in development to opt into Nuxt DevTools                                              | unset (disabled)                                                         |
 
-Production auth cookies are marked `secure` when `NUXT_PUBLIC_APP_ENV=production`, so real login flows must be served over HTTPS.
+Auth cookies are marked `secure` when `NUXT_PUBLIC_APP_ENV=production` **or** `NUXT_PUBLIC_SITE_URL` starts with `https://`, so real production and HTTPS staging login flows must be served over HTTPS.
 
 `NUXT_REVALIDATE_SECRET` is not exposed to the client (`runtimeConfig.revalidateSecret`). If it is unset, `/api/revalidate` returns 503 so unauthenticated cache purge is not available in production.
 
@@ -99,7 +101,7 @@ Run the full release gate:
 pnpm quality
 ```
 
-`pnpm quality` runs lint, format:check, stylelint, typecheck, i18n:check, build, and test. Build runs before test so output-budget tests inspect the latest `.output` assets. Husky pre-commit runs `lint-staged` only; the full gate runs in CI (`.github/workflows/quality.yml`).
+`pnpm quality` runs lint, check:registry, format:check, stylelint, typecheck, i18n:check, depcruise, contract:check, docs:sync:check, build, and test. Build runs before test so output-budget tests inspect the latest `.output` assets. Husky pre-commit runs `lint-staged` only; the full gate runs in CI (`.github/workflows/quality.yml`).
 
 ## Docker Verification
 

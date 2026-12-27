@@ -88,7 +88,6 @@
     "@nuxt/eslint": "1.17.0",
     "@nuxt/test-utils": "4.5.0",
     "@playwright/test": "^1.62.1",
-    "@types/js-yaml": "^4.0.9",
     "@vitest/coverage-v8": "4.1.12",
     "@vue/test-utils": "^2.5.0",
     "ajv": "^8.20.0",

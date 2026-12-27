@@ -328,7 +328,7 @@ function addStaticKeys(source, keys) {
   const patterns = [
     /\$t\s*\(\s*['"]([^'"]+)['"]/g,
     /(?:^|[^\w$])(?:t|te)\s*\(\s*['"]([^'"]+)['"]/g,
-    /\b(?:labelKey|titleKey|descriptionKey|statusMessage)\s*:\s*['"]([^'"]+)['"]/g,
+    /\b(?:labelKey|titleKey|descriptionKey|statusMessage)\s*:\s*(?:[^,\n?]*\?\s*)?['"]([^'"]+)['"]/g,
     /\bgetLocaleMessage\s*\([^,]+,\s*['"]([^'"]+)['"]/g
   ]
 
@@ -340,6 +340,19 @@ function addStaticKeys(source, keys) {
       }
     }
   })
+
+  // 识别专门返回 i18n 键的辅助函数（如 failureMessageKey）内的字符串字面量返回
+  const keyFnPattern =
+    /(?:function\s+\w*(?:MessageKey|I18nKey)\b|\b(?:const|let|var)\s+\w*(?:MessageKey|I18nKey)\s*=)[^{]*\{/g
+  for (const match of source.matchAll(keyFnPattern)) {
+    const body = readBalancedBlock(source, match.index + match[0].length - 1)
+    for (const ret of body.matchAll(/\breturn\s+['"]([^'"]+)['"]/g)) {
+      const key = ret[1]
+      if (/^[a-z][\w-]*(?:\.[\w-]+)+$/i.test(key)) {
+        keys.add(key)
+      }
+    }
+  }
 }
 
 function extractConstStringArrays(source) {
@@ -369,6 +382,17 @@ function addDynamicKeys(source, keys) {
     values.forEach((value) => {
       keys.add(template.replace(new RegExp(`\\$\\{\\s*${itemName}\\s*\\}`), value))
     })
+  }
+
+  // 识别基于规则对象字段的动态前缀拼接（如 config/routes.ts 中的 'nav.' + r.module）
+  const concatPattern =
+    /\b(?:labelKey|titleKey|descriptionKey)\s*:[^,\n}]*?['"]([a-z][\w-]*\.)['"]\s*\+\s*\w+\.(\w+)/g
+  for (const match of source.matchAll(concatPattern)) {
+    const [, prefix, propName] = match
+    const propPattern = new RegExp(`\\b${propName}\\s*:\\s*['"]([a-z][\\w-]*)['"]`, 'g')
+    for (const propMatch of source.matchAll(propPattern)) {
+      keys.add(`${prefix}${propMatch[1]}`)
+    }
   }
 }
 

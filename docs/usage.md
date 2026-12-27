@@ -89,7 +89,7 @@ Choose the request entrypoint by page and data ownership:
 
 - Do not add a generic catch-all request composable. Add a named public, auth, product, or feature client when a new request scenario appears.
 
-All request helpers use `runtimeConfig.public.apiBase` in both SSR and browser code, so `NUXT_PUBLIC_API_BASE` should point directly to the real backend API origin, for example `https://api.example.com/api`.
+All request helpers use `runtimeConfig.public.apiBase` in both SSR and browser code, so `NUXT_PUBLIC_API_BASE` should point directly to the real backend API origin including the version prefix, for example `https://api.example.com/api/v1`.
 
 Local full-stack development with `nuxt-modern-starter-api` Docker defaults to:
 
@@ -105,7 +105,7 @@ Public adapters must stay free of token cookies and refresh behavior. This keeps
 
 ## Add SEO
 
-Use `usePageSeo({ path, title, description })`. The composable adds title, description, canonical, Open Graph metadata, Twitter Card metadata, and alternate links for every locale in `SUPPORTED_LOCALES`.
+Use `usePageSeo({ path, title, description })`. The composable adds title, description, canonical, Open Graph metadata, Twitter Card metadata, and alternate links for every locale returned by `localesFor(path)` (`ACTIVE_LOCALES` for UI pages and `CONTENT_LOCALES` for content pages).
 
 Automatic enhancements (no extra page props required):
 
@@ -225,7 +225,7 @@ The style system is split into Ant Design component tokens and page-level CSS va
 | Sass build-time | `app/assets/styles/tokens/_variables.scss`           | `$spacing-*`, `$color-*` for SCSS (generated)            |
 | Runtime JS      | `app/assets/styles/tokens.ts`                        | `cssVarTokens`, `getCssVar`, `setCssVar`                 |
 | Public patterns | `app/assets/styles/patterns/_page.scss`              | `.page-panel`, `.page-faq`, etc.                         |
-| Home patterns   | `app/assets/styles/patterns/_home.scss`              | `.hero`, `.feature-card`, `.workflow-panel`, etc.        |
+| Home patterns   | `app/assets/styles/patterns/_home.scss`              | `.home-page`, `.hero`, `.hero__actions`, etc.            |
 
 When changing colors, edit `config/theme-palette.json` and run `pnpm generate:theme`. Do not hand-edit `_variables.scss` or `_dark.scss`. Add derived tokens (gradients, alpha, typography) in `_root.scss` when needed. CSS variables are the preferred page styling API; pages should not hardcode brand colors, background colors, body text colors, or borders. `stylelint` enforces `color-no-hex` under `app/components`, `app/features`, `app/pages`, and `app/layouts`.
 
@@ -237,7 +237,7 @@ To disable dark mode, remove dark overrides from `tokens/index.scss`, set `DEFAU
 
 ## Environment Variables
 
-Committed dotenv layers (`.env.dev`, `.env.test`, `.env.prod`) provide non-secret defaults. Runtime platforms should override them with `NUXT_*` values.
+Committed dotenv layers (`.env.dev`, `.env.test`, `.env.prod`, `.env.e2e`) provide non-secret defaults. Runtime platforms should override them with `NUXT_*` values.
 
 | Variable                               | Purpose                                                                               |
 | -------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -249,9 +249,13 @@ Committed dotenv layers (`.env.dev`, `.env.test`, `.env.prod`) provide non-secre
 | `NUXT_PUBLIC_ANALYTICS_SCRIPT_SRC`     | Single deferred third-party script URL                                                |
 | `NUXT_PUBLIC_ANALYTICS_DEFER_MS`       | Client defer before loading analytics script                                          |
 | `NUXT_PUBLIC_APP_ENV`                  | Controls auth cookie `secure` flag; Docker Compose sets `production` or `development` |
+| `NUXT_PUBLIC_ERROR_REPORTING_ENABLED`  | Set to `false` to disable first-party client error reporting (defaults to `true`)     |
 | `NUXT_REVALIDATE_SECRET`               | Server-only secret for `POST /api/revalidate`; unset means the endpoint returns 503   |
+| `NUXT_TRUSTED_PROXY_DEPTH`             | Trusted reverse-proxy hop count for rate-limit client IP extraction (default `0`)     |
+| `NUXT_LOG_LEVEL`                       | Server structured log level: `debug`, `info`, `warn`, or `error`                      |
 | `NUXT_CACHE_DRIVER`                    | SWR page-cache driver, `memory` (default) or `fs`; read at **build** time             |
 | `NUXT_CACHE_FS_BASE`                   | Storage directory for the `fs` driver (default `./.data/cache`)                       |
+| `NUXT_DEVTOOLS`                        | Set to `true` locally in development to enable Nuxt DevTools (off by default)         |
 
 See `docs/deployment.md` for deployment-specific notes and full-stack pairing defaults.
 
@@ -287,4 +291,4 @@ Keep default product assertions and add an explicit expected route and menu orde
 
 Use HTTP on the local machine. The development gateway and HMR ports bind to loopback. Nuxt DevTools is off by default. Run `NUXT_DEVTOOLS=true pnpm dev` only on a trusted local machine. Production uses HTTPS and leaves DevTools disabled.
 
-The workspace limits compatibility overrides to three parent packages. VitePress 1.6.4 needs Vite 6 for the security fixes. The native packaging helper needs tar 8 and the HTML parser used by style checks needs domutils 4. Remove each override when its parent accepts a patched line. Reinstall from a fresh lockfile resolution for that parent and check both application and documentation builds, preview, the dependency security tests and the audit. Never grant deployment credentials or writable release caches to untrusted changes.
+The workspace limits compatibility overrides in `pnpm-workspace.yaml` to constrained parent packages: VitePress 1.6.4 pins Vite 6, the native packaging helper (`@mapbox/node-pre-gyp`) pins tar 8, the HTML parser used by style checks pins domutils 4, the formatter dependency pins glob 14, and the config/archive globbing helpers pin minimatch 11. Remove each override when its parent accepts a patched line. Reinstall from a fresh lockfile resolution for that parent and check both application and documentation builds, preview, the dependency security tests and the audit. Never grant deployment credentials or writable release caches to untrusted changes.

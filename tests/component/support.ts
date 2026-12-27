@@ -22,7 +22,7 @@
     因此必须 clearNuxtData()，否则第二个用例读到的是第一个用例的响应。
 
     仅 clearNuxtData() 还不够，必须同时自动卸载组件：useAsyncData 按 key 共享同一次执行，
-    而 composable 常在处理器里写实例级 ref（如 useWorkspaceProjects 的 pagination）。
+    而组件或 composable 常在处理器里写实例级 ref。
     上一个用例的组件若仍挂载，那次共享执行的副作用会落在它身上，
     新实例的 ref 便一直是初始值 —— 表现为「单独跑通过、连着跑失败」。
 */

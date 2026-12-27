@@ -13,16 +13,19 @@
 
 ## 开发工具链
 
-| 工具                  | 用途          |
-| --------------------- | ------------- |
-| pnpm 11               | 包管理        |
-| ESLint + @nuxt/eslint | 代码质量      |
-| Prettier              | 格式化        |
-| Stylelint             | SCSS/Vue 样式 |
-| Vitest + happy-dom    | 单元测试      |
-| @nuxt/test-utils      | Nuxt 环境测试 |
-| Husky + lint-staged   | Git 提交门禁  |
-| vue-tsc               | 类型检查      |
+| 工具                             | 用途                        |
+| -------------------------------- | --------------------------- |
+| pnpm 11                          | 包管理                      |
+| ESLint + @nuxt/eslint            | 代码质量                    |
+| Prettier                         | 格式化                      |
+| Stylelint                        | SCSS/Vue 样式               |
+| Vitest + happy-dom               | 单元测试                    |
+| @nuxt/test-utils                 | Nuxt 环境与组件测试         |
+| Playwright                       | 真实浏览器端到端测试        |
+| dependency-cruiser               | 模块依赖图架构边界守卫      |
+| ajv                              | E2E 桩后端 OpenAPI 契约校验 |
+| Husky + lint-staged + commitlint | Git 提交与消息门禁          |
+| vue-tsc                          | 类型检查                    |
 
 ## 架构相关选型理由
 

@@ -44,8 +44,6 @@ const rateLimiter = createRateLimiter({
   max: CLIENT_ERROR_MAX_PER_MINUTE
 })
 
-export const resetTelemetryRateLimitForTests = () => rateLimiter.reset()
-
 const KINDS = new Set(['vue', 'window', 'unhandledrejection'])
 
 /**

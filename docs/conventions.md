@@ -4,9 +4,9 @@
 
 - `runtimeConfig`: deployment-time values such as API hosts, environment (`appEnv`), and public site URL.
 - `app/app.config.ts`: UI-level app defaults such as brand text, layout switches, and default theme mode.
-- `config/site.ts`: site metadata, supported locales, navigation, and public page base paths.
+- `config/site.ts`: site metadata, supported and active locales, optional page toggles, legal links, and login destination.
 - `config/auth.ts`: auth endpoint paths, cookie keys, token max ages, and auth route meta types.
-- `config/routes.ts`: public/product path helpers and route rule sources for prerender, SWR, and CSR.
+- `config/routes.ts`: page rules, derived `PUBLIC_PAGE_PATHS` and `NAV_ITEMS`, public/product path helpers, and route rule sources for prerender, SWR, and CSR.
 - `config/cache.ts`: SWR page-cache storage driver (`NUXT_CACHE_DRIVER`), evaluated at build time and consumed by `nitro.storage`.
 - `config/theme.ts`: TypeScript design tokens and Ant Design Vue token mapping.
 - `app/assets/styles/tokens/`: layered design tokens (`_variables.scss` for Sass build-time values, `_root.scss` for light `--app-*` CSS variables, `_dark.scss` for dark overrides).
@@ -123,13 +123,13 @@ Architecture boundaries are enforced by `pnpm depcruise` on the real dependency 
 
 Formatting and lint responsibilities are split on purpose:
 
-| Tool           | Role                                                                                                         |
-| -------------- | ------------------------------------------------------------------------------------------------------------ |
-| Prettier       | Source of truth for JS/TS/Vue/Markdown/JSON/CSS/SCSS formatting                                              |
-| ESLint         | Code quality and Vue semantics; markup self-closing rules are aligned with Prettier output                   |
-| Stylelint      | SCSS/CSS/Vue style blocks only; does not format script or template markup                                    |
-| Husky          | `lint-staged` on commit only; the full gate runs in CI (`.github/workflows/quality.yml`)                     |
-| `pnpm quality` | Release gate: adds `format:check`, `i18n:check`, and `build` before `test` so tests can inspect build output |
+| Tool           | Role                                                                                                                                                                                                                              |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prettier       | Source of truth for JS/TS/Vue/Markdown/JSON/CSS/SCSS formatting                                                                                                                                                                   |
+| ESLint         | Code quality and Vue semantics; markup self-closing rules are aligned with Prettier output                                                                                                                                        |
+| Stylelint      | SCSS/CSS/Vue style blocks only; does not format script or template markup                                                                                                                                                         |
+| Husky          | `lint-staged` on commit only; the full gate runs in CI (`.github/workflows/quality.yml`)                                                                                                                                          |
+| `pnpm quality` | Release gate: runs `lint`, `check:registry`, `format:check`, `stylelint`, `typecheck`, `i18n:check`, `depcruise`, `contract:check`, `docs:sync:check`, `build`, and `test` (build runs before test so tests inspect build output) |
 
 Commit messages use Conventional Commits by meaning, not only by syntax: use `fix` for bug/security fixes, `docs` for documentation-only changes, `chore` for dependency/tooling maintenance, `test` for test-only changes, and `feat` only for user-visible product capability.
 
@@ -152,7 +152,7 @@ Third-party analytics scripts should stay behind explicit env toggles. The start
 
 The global CSP currently keeps `script-src 'unsafe-inline'` because prerendered and SWR-cached HTML includes executable inline scripts for `theme-init` and Nuxt runtime config. Do not switch to per-response nonces while keeping prerender/SWR caches; nonce reuse in cached HTML defeats the model. Removing `unsafe-inline` requires a separate build-time hash injection implementation and validation against generated HTML.
 
-Channel attribution uses client-side `localStorage` only, and stays there: no request body carries these fields. It does not affect SSR, prerender, SWR, or CDN cache safety. Clear attribution only on explicit logout; do not tie attribution cleanup to generic auth reset paths. Adding server-side attribution means a new feature with its own contract and storage, not extra keys appended to an existing endpoint.
+Channel attribution uses client-side `localStorage` only, and stays there: no request body carries these fields. It does not affect SSR, prerender, SWR, or CDN cache safety. Clear attribution only when `ATTRIBUTION_CONSUMER` reports consumption or on explicit logout; do not tie attribution cleanup to generic auth reset paths. Adding server-side attribution means a new feature with its own contract and storage, not extra keys appended to an existing endpoint.
 
 Fork projects targeting EU or other consent-regulated regions must add their own cookie or consent banner (CMP). The starter does not ship a CMP.
 

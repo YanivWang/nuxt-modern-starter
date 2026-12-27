@@ -1,22 +1,22 @@
 /*
   【文件职责】
-    站点级常量单一来源：品牌名、默认 locale、支持语言、公开页路径、导航与默认 SEO。
-    PUBLIC_PAGE_PATHS 决定 sitemap / hreflang 的公开页集合；不含 /sign-in、/sign-up（noindex 鉴权页）。
-    NAV_ITEMS 供 AppHeader 渲染主导航；DEFAULT_SEO、SITE_ORG 供 usePageSeo 与 Organization JSON-LD。
+    站点级常量单一来源：品牌名、项目标识、默认 locale、支持与发布语言、可选页面开关、默认 SEO 与组织信息。
+    ACTIVE_LOCALES 与 OPTIONAL_PAGES 供 config/routes.ts 派生 PUBLIC_PAGE_PATHS、NAV_ITEMS 及渲染规则；
+    DEFAULT_SEO、SITE_ORG 供 usePageSeo 与 Organization JSON-LD。
 
   【架构位置】
     config 层 — 全站 i18n、SEO、公开导航的底层配置，无运行时副作用。
 
   【主要导出 / 路由】
     SITE_NAME、SITE_DESCRIPTION、DEFAULT_SITE_URL、DEFAULT_LOCALE、SUPPORTED_LOCALES、
-    SITE_LOCALE_PREFIX_MAP、SITE_HREFLANG_MAP、SITE_INTL_LOCALE_MAP、SITE_CONTENT_LOCALE_MAP、
-    SITE_LOCALE_OPTIONS、PUBLIC_PAGE_PATHS、NAV_ITEMS、
-    DEFAULT_SEO、SITE_ORG、SupportedLocale
+    ACTIVE_LOCALES、CONTENT_LOCALES、SITE_LOCALE_PREFIX_MAP、SITE_HREFLANG_MAP、
+    SITE_INTL_LOCALE_MAP、SITE_CONTENT_LOCALE_MAP、SITE_LOCALE_OPTIONS、PROJECT_ID、
+    SITE_LOGO、SITE_LAYOUT、LEGAL_LINKS、LOGIN_DESTINATION、OPTIONAL_PAGES、preferenceKey、
+    DEFAULT_SEO、SITE_ORG、ATTRIBUTION_CONSUMER、SupportedLocale
 
   【依赖关系】
     - 依赖：无（纯常量）
-    - 被引用：config/routes.ts（PUBLIC_PAGE_PATHS 展开多语言路径）、i18n/index.ts、
-      usePageSeo、AppHeader、server/utils/seo.ts、language store 等
+    - 被引用：config/routes.ts、i18n/index.ts、usePageSeo、AppHeader、server/utils/seo.ts、language store 等
 
   【渲染 / 数据】
     无 — 编译期 / 构建期常量；DEFAULT_SITE_URL 作 sitemap / robots 占位域名 fallback。
@@ -24,7 +24,7 @@
   【边界与注意】
     修改 SUPPORTED_LOCALES / SITE_LOCALE_PREFIX_MAP 需同步 i18n 文案、app/middleware/locale.global.ts
     与 tests/unit/locale-routing.test.ts、tests/unit/seo-routes.test.ts、tests/unit/page-seo.test.ts。
-    新增公开 SEO 页须登记页面规则 并更新 config/routes.ts 的 prerender / SWR 规则。
+    新增公开 SEO 页须登记页面规则并更新 config/routes.ts 的 prerender / SWR 规则。
 */
 export const SITE_NAME = 'Nuxt Modern Starter'
 

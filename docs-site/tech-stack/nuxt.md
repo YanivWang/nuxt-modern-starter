@@ -36,6 +36,7 @@ components: [{ path: '~/components', pathPrefix: false }]
 | `analyticsEnabled`       | `NUXT_PUBLIC_ANALYTICS_ENABLED`        |
 | `analyticsScriptSrc`     | `NUXT_PUBLIC_ANALYTICS_SCRIPT_SRC`     |
 | `analyticsDeferMs`       | `NUXT_PUBLIC_ANALYTICS_DEFER_MS`       |
+| `errorReportingEnabled`  | `NUXT_PUBLIC_ERROR_REPORTING_ENABLED`  |
 
 客户端和服务端均可 `useRuntimeConfig().public` 访问。
 

@@ -19,6 +19,7 @@ features:
     details: 公开 SEO 站与登录产品区分离：路由、渲染、数据、模块边界清晰，新人可按图索骥写代码。
   - icon: ⚡
     title: 混合渲染
+    details: 由 config/routes.ts 统一驱动 prerender、SSR、SWR 3600s 与 CSR，并支持 POST /api/revalidate 按需失效。
   - icon: 🔌
     title: 分层请求
     details: public / auth / product 三类 API 客户端，统一 { code, message, data } 信封与 401 单飞刷新。

@@ -12,9 +12,9 @@
     REGISTER_PASSWORD_MIN_LENGTH、AuthUser、AuthRouteMeta、Role、Permission
 
   【依赖关系】
-    - 依赖：无（纯常量与类型）
+    - 依赖：config/site.ts（preferenceKey）
     - 被引用：app/stores/auth.ts、app/middleware/auth.ts、app/utils/auth-session.ts、app/api/auth.ts、
-      app/pages/[[language]]/sign-up.vue
+      app/features/auth/components/SignUpView.vue
 
   【渲染 / 数据】
     无 — AUTH_REDIRECTS.login 指向 /sign-in；logout 默认 /（实际跳转由 UI 层 router.push 处理）。

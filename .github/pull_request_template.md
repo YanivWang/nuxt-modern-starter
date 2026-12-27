@@ -8,7 +8,7 @@
 
 ## 自检清单
 
-- [ ] `pnpm quality` 本地通过（lint / format / stylelint / typecheck / i18n / depcruise / build / test）
+- [ ] `pnpm quality` 本地通过（lint / check:registry / format / stylelint / typecheck / i18n / depcruise / contract / docs-sync / build / test）
 - [ ] 改动涉及的源文件头注释（【文件职责】等）已同步，`pnpm docs:sync:check` 通过
 - [ ] 新增或修改行为有对应测试；修 bug 的话，先有一个能复现的失败用例
 - [ ] 改了 `config/`、`nuxt.config.ts`、`server/` 或路由规则时，已确认渲染策略（prerender / SWR / CSR）与 SEO 影响

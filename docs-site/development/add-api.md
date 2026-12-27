@@ -8,7 +8,7 @@ flowchart TD
     B -->|是| C[app/api/public.ts]
     B -->|否| D{鉴权端点?}
     D -->|是| E[app/api/auth.ts]
-    D -->|否| F[app/features/xxx/api.ts]
+    D -->|否| F[app/api/xxx.ts 实现 + 可选 app/features/xxx/api.ts 门面]
     C --> G[createPublicApiClient]
     E --> H[createAuthApiClient 或 sendAuthApiRequest]
     F --> I[createProductApiClient]
@@ -27,9 +27,11 @@ flowchart TD
 key 必须包含请求依赖的全部输入（slug、locale、id）。优先用函数形式的 key 以便响应式重算，
 并在这些输入可能不随路由变化时配合 `watch`。
 
-## 示例：Feature 私有 API
+## 示例：业务 API 与 Feature 门面
 
-`app/features/exports/api.ts`：
+请求实现与响应类型统一放在 `app/api/`；feature 内只保留薄门面 `api.ts`（`index.ts` barrel 只放视图级入口，不导出内部 API 函数）：
+
+`app/api/<name>.ts`（例如 `exports.ts`）：
 
 ```ts
 import type { ApiResponse } from '~/lib/http/types'
@@ -43,19 +45,26 @@ export const fetchExportTasks = () =>
   })
 ```
 
-`app/features/exports/index.ts`：
+`app/features/exports/api.ts`（可选门面，仅转发）：
 
 ```ts
-export * from './api'
+export { fetchExportTasks, type ExportTask } from '~/api/exports'
+```
+
+`app/features/exports/index.ts`（对外唯一出口，仅视图级入口）：
+
+```ts
 export { default as ExportTasksPanel } from './components/ExportTasksPanel.vue'
 ```
 
-组件中使用：
+域内组件中使用：
 
 ```ts
-import { fetchExportTasks } from '~/features/exports'
+import { fetchExportTasks } from '../api'
 
-const { data, error, refresh } = await useAsyncData('export-tasks', () => fetchExportTasks())
+const { data, error, refresh } = await useAsyncData('private:export-tasks', () =>
+  fetchExportTasks()
+)
 ```
 
 ## 示例：公开内容 API
@@ -79,7 +88,7 @@ try {
 }
 ```
 
-产品页推荐 pattern：`a-alert` + 重试按钮（参考 `WorkspaceDashboard`、`AccountPage`）。
+产品页推荐 pattern：`a-alert` + 重试按钮（参考 `AccountPage`）。
 
 ## 路径约定
 

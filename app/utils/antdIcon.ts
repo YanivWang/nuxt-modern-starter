@@ -7,6 +7,9 @@
     共享层 — app/utils，替代全局 icons 注册。
 
   【主要导出 / 路由】
+    createAntdIcon、ArrowRightOutlined、CheckOutlined、FolderOutlined、GlobalOutlined、
+    LogoutOutlined、MoonOutlined、RightOutlined、SunOutlined、TagOutlined、
+    TranslationOutlined、UserOutlined
 
   【依赖关系】
     - 依赖：@ant-design/icons-vue、@ant-design/icons-svg

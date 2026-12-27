@@ -44,7 +44,7 @@ const response = await client.request<MeResponse>('/me')
 新接口属于哪个域？
 ├── 公开 SEO 内容 → app/api/public.ts + createPublicApiClient
 ├── 登录/用户 → app/api/auth.ts + createAuthApiClient
-└── 某 feature 私有 → app/features/<name>/api.ts + createProductApiClient
+└── 业务产品接口 → app/api/<domain>.ts + createProductApiClient（可选 app/features/<name>/api.ts 门面）
 ```
 
 **禁止**：

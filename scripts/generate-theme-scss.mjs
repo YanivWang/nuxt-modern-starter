@@ -137,8 +137,6 @@ $color-info: ${light.colorInfo};
 $color-avatar-fallback: ${light.colorAvatarFallback};
 $color-avatar-fallback-text: ${light.colorAvatarFallbackText};
 
-// Project accents
-
 // Layout
 $container-max: ${layoutTokens.containerMax};
 $container-padding: ${layoutTokens.containerPadding};
@@ -280,13 +278,6 @@ ${darkColorLines}
   --app-header-border-scrolled: rgb(248 250 252 / 10%);
   --app-shadow-sm: var(--app-shadow-surface-hover);
   --app-shadow-dropdown: 0 8px 20px rgb(0 0 0 / 35%);
-  --app-home-cta-bg: var(--app-color-elevated);
-  --app-home-cta-border: 1px solid var(--app-color-border);
-  --app-home-cta-text: var(--app-color-text);
-  --app-home-cta-shadow: none;
-  --app-home-cta-btn-bg: var(--app-color-primary);
-  --app-home-cta-btn-text: var(--app-color-brand-contrast);
-  --app-home-cta-btn-border: transparent;
   --app-color-nav-hover-bg: color-mix(in srgb, var(--app-color-brand) 4%, transparent);
   --app-color-nav-active-bg: color-mix(in srgb, var(--app-color-primary) 10%, transparent);
   --app-color-surface-muted: color-mix(in srgb, var(--app-color-fill-secondary) 88%, transparent);

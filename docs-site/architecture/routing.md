@@ -76,7 +76,7 @@ Nitro 升级导致算法漂移时会红 —— 这条风险由该测试在 CI �
 
 ## 各页面渲染方式
 
-当前预置的 **13 个页面文件**，按路由分区与 `routeRules` 对应如下。
+当前预置的 **12 个页面文件**，按路由分区与 `routeRules` 对应如下。
 
 ### 公开 SEO 区（`app/pages/[[language]]/`）
 
@@ -89,6 +89,9 @@ Nitro 升级导致算法漂移时会红 —— 这条风险由该测试在 CI �
 | 新闻列表 | `/news`、`/en/news`             | `news/index.vue`       | **SWR 3600s**   | 摘要来自 API（分页第 1 页）；基础 SEO meta；支持按需 revalidate |
 | 新闻归档 | `/news/page/:page`（第 2 页起） | `news/page/[page].vue` | **SWR 3600s**   | 服务端渲染的编号分页页，自指 canonical；落在 `/news/**` 规则内  |
 | 新闻详情 | `/news/:slug`、`/en/news/:slug` | `news/[slug].vue`      | **SWR 3600s**   | 正文来自 API；Article JSON-LD；支持按需 revalidate              |
+| 登录     | `/sign-in`、`/en/sign-in`       | `sign-in.vue`          | **SSR**（默认） | noindex，不在 `PUBLIC_PAGE_PATHS`                               |
+| 注册     | `/sign-up`、`/en/sign-up`       | `sign-up.vue`          | **SSR**（默认） | noindex，不在 `PUBLIC_PAGE_PATHS`                               |
+| 404 兜底 | 未匹配的公开路径（如 `/foo`）   | `[...slug].vue`        | **SSR**（默认） | HTTP 404 + noindex                                              |
 
 ### 新闻归档分页
 
@@ -101,9 +104,6 @@ Nitro 升级导致算法漂移时会红 —— 这条风险由该测试在 CI �
 - 非法页码（`0`、负数、`01`、小数、超出总页数）一律 404，不夹到最近一页 ——
   夹取会让任意 `/news/page/9999` 都返回 200，等于给爬虫制造无限份重复内容。
 - 每页条数由 `config/routes.ts` 的 `NEWS_PAGE_SIZE` 决定，页面与 sitemap 共用同一个值。
-  | 登录 | `/sign-in`、`/en/sign-in` | `sign-in.vue` | **SSR**（默认） | noindex，不在 `PUBLIC_PAGE_PATHS` |
-  | 注册 | `/sign-up`、`/en/sign-up` | `sign-up.vue` | **SSR**（默认） | noindex，不在 `PUBLIC_PAGE_PATHS` |
-  | 404 兜底 | 未匹配的公开路径（如 `/foo`） | `[...slug].vue` | **SSR**（默认） | HTTP 404 + noindex |
 
 ### 登录产品区（语言中性 URL，不带 `/en` 前缀）
 
@@ -122,14 +122,14 @@ Nitro 升级导致算法漂移时会红 —— 这条风险由该测试在 CI �
 
 | 页面     | 亮点                                                                                                                                                                  |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 首页     | Hero（定位 + 主/次 CTA）/ Stats / Features / Workflow / Closing CTA；主 CTA → `/sign-up`，次 CTA → `/pricing`；`usePageSeo` 含 WebPage + Organization JSON-LD         |
+| 首页     | 简洁 Hero 欢迎区（站点定位 + 匿名入口或已登录进工作台）；匿名主 CTA → `/sign-up`，次 CTA → `/sign-in`；`usePageSeo` 含 WebPage + Organization JSON-LD                 |
 | 关于     | 使命说明 + 三项价值观清单 + 项目背景段落；纯 i18n；完整 canonical / hreflang                                                                                          |
 | 帮助     | 4 步快速上手 + 4 项文档资源推荐 + FAQ 折叠面板；Growth 定价方案 CTA 跳转至此                                                                                          |
 | 定价     | 三档方案卡片（Starter / Growth / Custom）；Growth featured 高亮；Includes 双列能力清单；Starter/Custom CTA → `/sign-up`，Growth → `/help`；title/description 来自 API |
 | 新闻列表 | 卡片网格（日期、标题、摘要、「阅读更多」）；完整 hreflang                                                                                                             |
 | 新闻详情 | 正文段落渲染；slug 不存在 → 404；Article JSON-LD + `og:type=article`                                                                                                  |
 | 登录     | 居中 auth-card；`?redirect=` 安全回跳（`resolveSafeRedirectPath`），默认 `/workspace`；支持 `?username=` 预填                                                         |
-| 注册     | 密码最少 6 位 + 确认密码校验；注册 **不自动登录**；成功后跳转 `/sign-in?username=`                                                                                    |
+| 注册     | 密码最少 8 位（`REGISTER_PASSWORD_MIN_LENGTH`）+ 确认密码校验；注册 **不自动登录**；成功后跳转 `/sign-in?username=`                                                   |
 | 404 兜底 | 友好 404 文案 + 回首页链接；HTTP 404；noindex、无 hreflang                                                                                                            |
 
 ### 登录产品区
@@ -159,7 +159,7 @@ flowchart TD
 
 ## `PUBLIC_PAGE_PATHS`
 
-定义在 `config/site.ts`：
+定义在 `config/routes.ts`：
 
 ```ts
 export const PUBLIC_PAGE_PATHS = activeRules.filter((rule) => rule.indexed).map((rule) => rule.path)
@@ -185,7 +185,7 @@ export const PUBLIC_PAGE_PATHS = activeRules.filter((rule) => rule.indexed).map(
 
 ### 产品页
 
-- [ ] 文件放在 `workspace/`、`docs/` 或 top-level
+- [ ] 文件放在 `workspace/` 或 top-level（如 `account.vue`）
 - [ ] `definePageMeta({ layout, middleware: 'auth' })`
 - [ ] `usePageSeo({ noindex: true })`
 - [ ] 确认已在 `csrRouteRules` 覆盖（默认 product 模式已覆盖）

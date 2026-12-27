@@ -20,7 +20,7 @@ Husky 的 pre-commit 只跑 `lint-staged`（快）。完整门禁在 CI，本地
 pnpm quality
 ```
 
-它串联：lint → format:check → stylelint → typecheck → i18n:check → depcruise → contract:check → docs:sync:check → build → test。
+它串联：lint → check:registry → format:check → stylelint → typecheck → i18n:check → depcruise → contract:check → docs:sync:check → build → test。
 
 迭代期间用更快的子集：
 
@@ -72,7 +72,7 @@ pnpm docs:sync:extract    # 重新生成 doc-references 快照
 | `tests/e2e`       | Playwright | 真实浏览器跑生产构建；后端由 `tests/e2e/stub-api` 提供 |
 
 需要 Nuxt 运行时的文件，首行写 `// @vitest-environment nuxt`。
-**不要**把默认环境改回 `nuxt`：那会让 38 个文件各自构建一个 Nuxt 实例，
+**不要**把默认环境改回 `nuxt`：那会让全部测试文件（当前 50 个）各自构建一个 Nuxt 实例，
 既慢，又会因为 CPU 争抢让纯函数用例随机超时。
 
 修 bug 时先写一个能复现的失败用例，再修。
@@ -103,7 +103,7 @@ pnpm contract:check   # 校验副本完整性；有后端仓库时再比对上�
 
 - 每个消费端点的响应 `data` 在契约里真的描述了形状（不是等价于「任意值」的空 schema）
 - 每个消费端点 `data` 的顶层必填字段与登记的清单**精确相等**——加字段和删字段两个方向都会红
-- 前端领域类型（`WorkspaceProject`、`EditorDocument`、`PricingPageContent` 等）的每个字段
+- 前端领域类型（`UserProfile`、`BackendUser`、`PricingPageContent` 等）的每个字段
   都存在于契约中，且 JSON 类型与枚举取值一致
 
 **错误状态码层**
@@ -112,7 +112,7 @@ pnpm contract:check   # 校验副本完整性；有后端仓库时再比对上�
 - 需要鉴权的端点必须声明 401，否则 HTTP client 的「401 单飞 refresh 并重试一次」在契约上无依据
 
 前端对这些码有真实分支：401 触发 refresh，404 走空态，409 提示用户名已占用，
-410 意味着分片上传任务过期必须重新发起。后端增删一个状态码而前端不知道，
+429 走限流提示。后端增删一个状态码而前端不知道，
 表现就是线上偶发一个没人处理的错误。
 
 字段层靠 `Record<keyof T, FieldSpec>` 把两头焊死：领域类型增删字段而映射表没跟上是**编译错误**，
@@ -126,8 +126,8 @@ pnpm contract:check   # 校验副本完整性；有后端仓库时再比对上�
 整轮 E2E 就是在一份现实中不存在的响应上通过。覆盖面由桩自己的路由表反查：
 新增桩路由却没登记契约用例会直接失败。
 
-前端明知故犯不消费的后端必填字段（当前是 `status`、`slideCount`）登记在 `ignoredRequired` 里。
-这份清单也会被校验：后端新增或删除必填字段时它就不再准确，测试会要求人工复核一次。
+若某个消费端点存在「后端必填但前端刻意不消费」的字段，可登记在 `expectShape` 的 `ignoredRequired` 里；
+清单同样会被校验，后端增删必填字段时测试会要求人工复核一次。
 
 新增调用后端的 adapter 时，要在该测试里登记两处：`CONSUMED_ENDPOINTS` 的端点，
 和 `RESPONSE_DATA_KEYS` 的 `data` 形状。这是手工清单：adapter 里的路径字面量和前端路由字面量
@@ -157,7 +157,7 @@ await pushSafely(router, localePath('/'))
 两个例外**不**适用：
 
 - 路由 middleware 里的 `navigateTo` 是 return 给 Nuxt 的导航指令，由 Nuxt 接管
-- 调用方真的要对失败做点什么时（如 `WorkspaceDashboard` 跳转失败要复位 loading 态），
+- 调用方真的要对失败做点什么时（例如跳转失败需要复位页面 loading 态或给出提示），
   写自己的 `try/catch` 才对，那不是「吞掉」
 
 ### 6. 面向用户的文案一律走 i18n

@@ -44,7 +44,7 @@ Committed env 文件只放占位默认值，**真实密钥运行时注入**。
 单进程部署没问题；一旦横向扩容（pm2 cluster、多容器副本），每个进程各持一份缓存，
 而 `POST /api/revalidate` 只会打到其中一个进程 —— **其余进程继续发陈旧 HTML 直到 TTL 到期**。
 
-实测（Nuxt 4.4.8 / Nitro 2.13.4，两个进程）：
+实测（两个进程）：
 
 | 驱动                   | 向实例 A 发 revalidate 后          |
 | ---------------------- | ---------------------------------- |
@@ -86,7 +86,7 @@ pnpm docker:up       # 可选 Compose 栈
 | ---- | ----------------------- | ---------------------------------------------------------- |
 | 1    | `/sign-up` → `/sign-in` | 注册不自动登录；登录写 cookie 并 fetchMe                   |
 | 2    | `/workspace`            | 欢迎语、导航与账户入口                                     |
-| 5    | `/account`              | `fetchProfileApi` 展示扩展资料；UserAccountMenu 退出清归因 |
+| 3    | `/account`              | `fetchProfileApi` 展示扩展资料；UserAccountMenu 退出清归因 |
 
 ## 文档站（GitHub Pages）
 

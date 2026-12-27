@@ -45,6 +45,7 @@ test-results
 
 # TypeScript / build cache
 *.tsbuildinfo
+*.tgz
 
 # VitePress
 docs-site/.vitepress/cache

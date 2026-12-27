@@ -17,7 +17,6 @@
     "switchTheme": "切换主题",
     "readMore": "阅读更多",
     "backHome": "返回首页",
-    "error": "操作失败，请稍后重试",
     "loadFailed": "加载失败，请稍后重试",
     "retry": "重试",
     "rateLimit": "请求过于频繁，请稍后再试",

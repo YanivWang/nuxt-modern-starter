@@ -60,8 +60,6 @@
   --app-color-nav-hover-bg: color-mix(in srgb, var(--app-color-brand) 4%, transparent);
   --app-color-nav-active-bg: color-mix(in srgb, var(--app-color-primary) 10%, transparent);
 
-  /* Project card accents */
-
   /* Alpha helpers */
   --app-color-brand-a5: color-mix(in srgb, var(--app-color-brand) 5%, transparent);
   --app-color-brand-a6: color-mix(in srgb, var(--app-color-brand) 6%, transparent);
@@ -175,15 +173,6 @@
   --app-shadow-dropdown: 0 8px 20px var(--app-color-brand-a12);
   --app-radius-lg: #{$radius-lg};
   --app-shadow-sm: var(--app-shadow-surface-hover);
-  --app-home-cta-bg:
-    radial-gradient(circle at 90% 10%, rgb(255 255 255 / 28%), transparent 28%),
-    var(--app-color-primary);
-  --app-home-cta-border: 1px solid transparent;
-  --app-home-cta-text: var(--app-color-brand-contrast);
-  --app-home-cta-shadow: var(--app-shadow-primary);
-  --app-home-cta-btn-bg: var(--app-color-surface);
-  --app-home-cta-btn-text: var(--app-color-brand);
-  --app-home-cta-btn-border: var(--app-color-surface);
   --app-font-sans: #{$font-sans};
   --app-text-xs: #{$text-xs};
   --app-text-sm: #{$text-sm};

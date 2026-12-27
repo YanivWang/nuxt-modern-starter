@@ -61,10 +61,12 @@ feature 内部：`components/` `composables/` `utils/` `types/` `stores/`（都�
 
 ## 文档
 
-| 文档                     | 内容                                                                   |
-| ------------------------ | ---------------------------------------------------------------------- |
-| `docs/architecture.md`   | 目录职责、渲染策略、运行时流程（英文，权威）                           |
-| `docs/conventions.md`    | 命名、页面与 feature 边界、请求、测试、工具链（英文）                  |
-| `docs/code-placement.md` | **代码放哪儿**：归属判据、目录全图、依赖方向图（中文，与下游仓库同源） |
-| `docs/deployment.md`     | 部署                                                                   |
-| `docs/usage.md`          | 使用                                                                   |
+| 文档                     | 内容                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `docs/architecture.md`   | 目录职责、渲染策略、运行时流程（英文，权威）                                                      |
+| `docs/conventions.md`    | 命名、页面与 feature 边界、请求、测试、工具链（英文）                                             |
+| `docs/code-placement.md` | **代码放哪儿**：归属判据、目录全图、依赖方向图（中文，与下游仓库同源）                            |
+| `docs/deployment.md`     | 部署                                                                                              |
+| `docs/usage.md`          | 使用                                                                                              |
+| `docs-site/`             | VitePress 完整架构与开发手册（中文，修改源码/文档后同步校验）                                     |
+| `docs-sync/`             | 文档与代码一致性门禁（增删源文件跑 `pnpm docs:sync:manifest`，改文档跑 `pnpm docs:sync:extract`） |

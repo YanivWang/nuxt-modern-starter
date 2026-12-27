@@ -2,7 +2,7 @@
 
 ## 公开变量（committed 示例）
 
-`.env.dev` / `.env.test` / `.env.prod`：
+`.env.dev` / `.env.test` / `.env.prod` / `.env.e2e`：
 
 ```bash
 NUXT_PUBLIC_APP_ENV=development
@@ -19,7 +19,7 @@ NUXT_PUBLIC_ANALYTICS_DEFER_MS=3000
 
 ## 服务端变量（非 public）
 
-`.env.dev` / `.env.test` / `.env.prod` 示例：
+`.env.dev` / `.env.test` / `.env.prod` / `.env.e2e` 示例：
 
 ```bash
 NUXT_REVALIDATE_SECRET=replace_with_random_revalidate_secret
@@ -45,6 +45,7 @@ NUXT_REVALIDATE_SECRET=replace_with_random_revalidate_secret
 | `NUXT_TRUSTED_PROXY_DEPTH`             | —（运行时读）                   | 本服务前面的可信反向代理层数                    | `0`                             |
 | `NUXT_LOG_LEVEL`                       | —（进程启动时读）               | 服务端日志级别 `debug`\|`info`\|`warn`\|`error` | `info`（`.env.dev` 为 `debug`） |
 | `NUXT_PUBLIC_ERROR_REPORTING_ENABLED`  | `public.errorReportingEnabled`  | 客户端错误上报开关，设 `false` 关闭             | `true`                          |
+| `NUXT_DEVTOOLS`                        | —（开发构建期读）               | 开发环境设为 `true` 时启用 Nuxt DevTools        | 未设置（关闭）                  |
 
 `NUXT_CACHE_*` 不进 `runtimeConfig`：`nitro.storage` 是 **构建期** 配置，值在 `pnpm build` 时
 就写进 `.output`，运行时再改环境变量无效。多实例部署的取舍见

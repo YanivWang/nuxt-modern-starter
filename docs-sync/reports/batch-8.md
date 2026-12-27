@@ -17,8 +17,8 @@
 
 ## 文档声明（5）
 
-- **guide-ov-001** Vitest 47 个测试文件、331 个用例
-- **test-001** Vitest environment: nuxt，扫描 tests/**/*.test.ts
+- **guide-ov-001** Vitest 50 个测试文件、354 个用例
+- **test-001** Vitest 默认 happy-dom、按文件 opt-in nuxt，扫描 tests/**/*.test.ts
 - **nginx-001** Nginx 样例 gateway.docker.conf 代理 /_nuxt/ 长缓存
 - **nginx-002** gateway 反向代理至 Nuxt node-server 3000
 - **styles-001** 色值唯一源 config/theme-palette.json，pnpm generate:theme 生成 SCSS

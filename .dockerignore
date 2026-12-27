@@ -15,7 +15,14 @@ logs
 .DS_Store
 
 .pnpm-store
+.vitest
+.playwright
+*.tsbuildinfo
 test-results
 playwright-report
 docs-site/.vitepress/cache
 docs-site/.vitepress/dist
+archive
+docs-site
+docs-sync
+tests

@@ -228,21 +228,6 @@
   box-shadow: var(--app-shadow-brand);
 }
 
-.page-cta-btn--inverted.ant-btn {
-  border-color: var(--app-home-cta-btn-border) !important;
-  background: var(--app-home-cta-btn-bg) !important;
-  color: var(--app-home-cta-btn-text) !important;
-  box-shadow: none !important;
-
-  &:hover,
-  &:focus-visible {
-    border-color: var(--app-home-cta-btn-border) !important;
-    background: var(--app-home-cta-btn-bg) !important;
-    color: var(--app-home-cta-btn-text) !important;
-    opacity: 0.92;
-  }
-}
-
 .page-text-link {
   display: inline-flex;
   align-items: center;

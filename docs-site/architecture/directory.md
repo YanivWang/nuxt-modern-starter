@@ -42,7 +42,7 @@ nuxt-modern-starter/
 ::: tip 规则
 
 - **公开页** → `app/pages/[[language]]/`
-- **产品页** → `app/pages/workspace`、`docs`、`account.vue`（不要放在 `[[language]]` 下）
+- **产品页** → `app/pages/workspace`、`account.vue`（不要放在 `[[language]]` 下）
   :::
 
 ### 功能模块 `app/features/`
@@ -63,12 +63,14 @@ app/features/my-feature/
 
 **现有 feature：**
 
-| 目录             | 写什么代码                |
-| ---------------- | ------------------------- |
-| `product-shell/` | 产品区侧边栏、导航 config |
-| `account-shell/` | 账户区壳层、导航 config   |
-| `workspace/`     | 欢迎视图和业务插槽        |
-| `account/`       | 账户设置 UI               |
+| 目录                                                          | 写什么代码                      |
+| ------------------------------------------------------------- | ------------------------------- |
+| `product-shell/`                                              | 产品区侧边栏、导航 config       |
+| `account-shell/`                                              | 账户区壳层、导航 config         |
+| `workspace/`                                                  | 欢迎视图和业务插槽              |
+| `account/`                                                    | 账户设置与昵称编辑 UI           |
+| `auth/`                                                       | 登录与注册视图、登录回跳 helper |
+| `home/`、`about/`、`help/`、`news/`、`pricing/`、`not-found/` | 公开营销/内容页与 404 视图      |
 
 ::: warning 跨 feature 引用
 页面只能 `import from '~/features/xxx'`，不要深入 `~/features/xxx/components/...`。feature 之间不要互相 import；共享 API / 类型上移到 `app/api/*` 或 `app/types/*`。
@@ -76,17 +78,17 @@ app/features/my-feature/
 
 ### 共享层（框架级）
 
-| 目录                     | 放什么                                                                                                                              | 不放什么                |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| `app/assets/styles/`     | `main.scss` 全局入口；`tokens/` 设计 token；`patterns/` 公开页模式；`tokens.ts` 运行时 API                                          | feature 私有样式        |
-| `app/components/base/`   | AppContainer、PageContainer、BaseButton、BaseLogo、BasePicture 等通用组件                                                           | 业务页面块              |
-| `app/components/layout/` | AppHeader、AppHeaderSignedOutActions、AppFooter、AppShellHeader、LanguageSwitcher、LanguageOptionList、ThemeSwitch、UserAccountMenu | feature 专属 UI         |
-| `app/composables/`       | useAuth、usePageSeo、useLocalePath、useTheme、useLanguageSwitch、useUserAvatar、useCoarsePointer                                    | feature 专属 composable |
-| `app/stores/`            | auth、language、theme                                                                                                               | feature 专属 store      |
-| `app/utils/`             | auth-session、safe-redirect、attribution-params、formatDate、antdIcon、load-script                                                  | 业务逻辑                |
-| `app/layouts/`           | default、product、account、empty                                                                                                    | —                       |
-| `app/middleware/`        | locale.global、auth                                                                                                                 | —                       |
-| `app/plugins/`           | i18n、auth.client（仅客户端）、attribution、analytics                                                                               | —                       |
+| 目录                     | 放什么                                                                                                                                              | 不放什么                |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `app/assets/styles/`     | `main.scss` 全局入口；`tokens/` 设计 token；`patterns/` 公开页模式；`tokens.ts` 运行时 API                                                          | feature 私有样式        |
+| `app/components/base/`   | AppContainer、PageContainer、BaseButton、BaseLogo、BasePicture 等通用组件                                                                           | 业务页面块              |
+| `app/components/layout/` | AppHeader、AppHeaderSignedOutActions、AppFooter、AppShellHeader、WorkspacePanel、LanguageSwitcher、LanguageOptionList、ThemeSwitch、UserAccountMenu | feature 专属 UI         |
+| `app/composables/`       | useAuth、usePageSeo、useLocalePath、useTheme、useLanguageSwitch、useUserAvatar、useCoarsePointer                                                    | feature 专属 composable |
+| `app/stores/`            | auth、language、theme                                                                                                                               | feature 专属 store      |
+| `app/utils/`             | auth-session、safe-redirect、attribution-params、error-report、formatDate、language-preference、navigate-safely、antdIcon、load-script              | 业务逻辑                |
+| `app/layouts/`           | default、product、account、empty                                                                                                                    | —                       |
+| `app/middleware/`        | locale.global、auth                                                                                                                                 | —                       |
+| `app/plugins/`           | i18n、auth.client（仅客户端）、attribution.client、error-reporter.client、analytics.client                                                          | —                       |
 
 ### API 与 HTTP
 
@@ -105,27 +107,37 @@ app/
 
 ## `config/` — 静态配置
 
-| 文件                 | 内容                                                           |
-| -------------------- | -------------------------------------------------------------- |
-| `site.ts`            | 站点名、语言列表、`PUBLIC_PAGE_PATHS`、导航                    |
-| `routes.ts`          | prerender/SWR/CSR 规则、路径 helper                            |
-| `auth.ts`            | 鉴权端点、cookie 键、token 过期时间                            |
-| `antd-locale.ts`     | Ant Design Vue locale 动态加载；`ph-PH` 回退 `en_US`           |
-| `theme.ts`           | Ant Design token 映射；与 `app/assets/styles/tokens/` 色板对齐 |
-| `theme-palette.json` | 色值唯一编辑源；`pnpm generate:theme` 生成 SCSS                |
-| `cache.ts`           | SWR 页面缓存驱动（`NUXT_CACHE_DRIVER`，构建期求值）            |
-| `content/faq.ts`     | 帮助页 FAQ 本地数据                                            |
+| 文件                 | 内容                                                                        |
+| -------------------- | --------------------------------------------------------------------------- |
+| `site.ts`            | 站点名、项目标识、语言列表、`ACTIVE_LOCALES`、`OPTIONAL_PAGES`、默认 SEO    |
+| `routes.ts`          | `pageRules`、派生 `PUBLIC_PAGE_PATHS` 与 `NAV_ITEMS`、渲染规则与路径 helper |
+| `auth.ts`            | 鉴权端点、cookie 键、token 过期时间、注册长度校验常量                       |
+| `antd-locale.ts`     | Ant Design Vue locale 动态加载；`ph-PH` 回退 `en_US`                        |
+| `theme.ts`           | Ant Design token 映射；与 `app/assets/styles/tokens/` 色板对齐              |
+| `theme-palette.json` | 色值唯一编辑源；`pnpm generate:theme` 生成 SCSS                             |
+| `cache.ts`           | SWR 页面缓存驱动（`NUXT_CACHE_DRIVER`，构建期求值）                         |
+| `observability.ts`   | 日志级别、敏感字段脱敏清单、代理深度、客户端错误上报预算                    |
+| `content/faq.ts`     | 帮助页 FAQ 本地数据                                                         |
 
 ## `server/` — 服务端
 
-| 文件                           | 作用                                                  |
-| ------------------------------ | ----------------------------------------------------- |
-| `api/revalidate.post.ts`       | `POST /api/revalidate`，按 paths/slug 清除 SWR        |
-| `routes/sitemap.xml.ts`        | 动态 sitemap                                          |
-| `routes/robots.txt.ts`         | robots 规则                                           |
-| `middleware/canonical-path.ts` | 尾斜杠 / `/zh` 前缀 / `/en/workspace` → canonical 301 |
-| `utils/seo.ts`                 | sitemap/robots 生成逻辑                               |
-| `utils/revalidate.ts`          | Nitro SWR cache key 与 `purgeRouteCaches`             |
+| 文件                           | 作用                                                       |
+| ------------------------------ | ---------------------------------------------------------- |
+| `api/revalidate.post.ts`       | `POST /api/revalidate`，按 paths/slug 清除 SWR 与分页缓存  |
+| `api/telemetry/errors.post.ts` | `POST /api/telemetry/errors`，客户端错误上报接收与限流     |
+| `routes/healthz.get.ts`        | `GET /healthz`，进程存活探针                               |
+| `routes/readyz.get.ts`         | `GET /readyz`，运行期配置就绪探针                          |
+| `routes/sitemap.xml.ts`        | 动态 sitemap                                               |
+| `routes/robots.txt.ts`         | robots 规则                                                |
+| `middleware/canonical-path.ts` | 尾斜杠 / `/zh` 前缀 / `/en/workspace` / `/news/page/1` 301 |
+| `middleware/request-id.ts`     | 沿用或生成 `x-request-id` 并回写响应头                     |
+| `plugins/error-capture.ts`     | 捕获 Nitro 未处理异常写入结构化日志                        |
+| `utils/client-ip.ts`           | 按 `NUXT_TRUSTED_PROXY_DEPTH` 解析限流客户端 IP            |
+| `utils/logger.ts`              | 单行 JSON 结构化日志与递归脱敏                             |
+| `utils/rate-limit.ts`          | 单实例内存滑动窗口限流器                                   |
+| `utils/readiness.ts`           | 生产环境公开地址与运行期配置校验逻辑                       |
+| `utils/seo.ts`                 | sitemap/robots 生成与新闻索引缓存                          |
+| `utils/revalidate.ts`          | Nitro SWR cache key 与 `purgeRouteCaches`                  |
 
 ## `i18n/` — 国际化
 
@@ -139,26 +151,28 @@ app/
 
 ```
 tests/
-├── unit/           # 纯逻辑、middleware、API 适配器
-└── nuxt/           # Nuxt 环境 smoke
+├── unit/           # 纯逻辑、middleware、API 适配器、契约与静态扫描
+├── component/      # Nuxt 运行时组件与页面挂载测试
+├── nuxt/           # Nuxt 环境 smoke
+└── e2e/            # Playwright 真实浏览器端到端与 stub-api
 ```
 
 ## 新人「代码写哪」速查
 
-| 我要做…                 | 写在这里                                                |
-| ----------------------- | ------------------------------------------------------- |
-| 新的营销/SEO 页         | `app/pages/[[language]]/` + 更新 `config/site.ts`       |
-| 新的登录后功能页        | `app/pages/workspace/` 或新 top-level + `app/features/` |
-| 复杂业务 UI             | `app/features/<name>/components/`                       |
-| 跨页面复用的小组件      | `app/components/base/` 或 `layout/`                     |
-| 公开内容 API            | `app/api/public.ts`                                     |
-| 鉴权相关 API            | `app/api/auth.ts`                                       |
-| 某 feature 内部请求门面 | `app/features/<name>/api.ts`                            |
-| 共享 composable         | `app/composables/`                                      |
-| 全局状态                | `app/stores/` 或 `app/features/<name>/stores/`          |
-| 站点级常量              | `config/`                                               |
-| SEO 服务端逻辑          | `server/`                                               |
-| 文案                    | `i18n/<locale>/index.ts`                                |
+| 我要做…                 | 写在这里                                                           |
+| ----------------------- | ------------------------------------------------------------------ |
+| 新的营销/SEO 页         | `app/pages/[[language]]/` + 在 `config/routes.ts` 登记 `pageRules` |
+| 新的登录后功能页        | `app/pages/workspace/` 或新 top-level + `app/features/`            |
+| 复杂业务 UI             | `app/features/<name>/components/`                                  |
+| 跨页面复用的小组件      | `app/components/base/` 或 `layout/`                                |
+| 公开内容 API            | `app/api/public.ts`                                                |
+| 鉴权相关 API            | `app/api/auth.ts`                                                  |
+| 某 feature 内部请求门面 | `app/api/` 写实现 + `app/features/<name>/api.ts` 门面              |
+| 共享 composable         | `app/composables/`                                                 |
+| 全局状态                | `app/stores/` 或 `app/features/<name>/stores/`                     |
+| 站点级常量              | `config/`                                                          |
+| SEO 服务端逻辑          | `server/`                                                          |
+| 文案                    | `i18n/<locale>/modules/*.json`                                     |
 
 ## 下一步
 

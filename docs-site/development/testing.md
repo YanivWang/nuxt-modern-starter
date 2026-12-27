@@ -85,7 +85,7 @@ pnpm quality         # 发布全量门禁
 ## quality 门禁内容
 
 ```
-lint → format:check → stylelint → typecheck → i18n:check → depcruise → contract:check → docs:sync:check → build → test
+lint → check:registry → format:check → stylelint → typecheck → i18n:check → depcruise → contract:check → docs:sync:check → build → test
 ```
 
 CI（`.github/workflows/quality.yml`）把它拆成并行 job：`static` / `typecheck` / `test` /
@@ -116,7 +116,8 @@ Husky pre-commit 只跑 `lint-staged`。全量门禁属于 CI —— 在提交�
 ```bash
 pnpm quality
 pnpm test:e2e
-pnpm docker:build   # 若涉及部署
+pnpm test:e2e --with-latency   # 复用构建结果，对 5 条 @auth-latency 用例加 690ms 登录延迟复测
+pnpm docker:build              # 若涉及部署
 ```
 
 ### 端口被占用时

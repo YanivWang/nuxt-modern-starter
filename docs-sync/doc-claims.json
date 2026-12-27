@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T08:04:21.241Z",
+  "generatedAt": "2026-12-27T07:03:57.043Z",
   "description": "Verifiable documentation claims mapped to source symbols and files.",
   "claims": [
     {
@@ -47,16 +47,16 @@
       "docFile": "docs-site/architecture/routing.md",
       "claim": "启用后 /pricing 走默认 SSR，不在 prerender 或 SWR 列表中",
       "symbols": ["PUBLIC_PAGE_PATHS", "prerenderRoutes", "swrRouteRules"],
-      "sourceFiles": ["config/site.ts", "config/routes.ts", "nuxt.config.ts"],
-      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:10 (prerenderRoutes); config/routes.ts:10 (swrRouteRules)"
+      "sourceFiles": ["config/routes.ts", "nuxt.config.ts"],
+      "evidenceHint": "config/routes.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:10 (prerenderRoutes); config/routes.ts:10 (swrRouteRules)"
     },
     {
       "id": "routing-007",
       "docFile": "docs-site/architecture/routing.md",
       "claim": "PUBLIC_PAGE_PATHS 不含 /sign-in、/sign-up",
       "symbols": ["PUBLIC_PAGE_PATHS"],
-      "sourceFiles": ["config/site.ts", "config/routes.ts"],
-      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS)"
+      "sourceFiles": ["config/routes.ts"],
+      "evidenceHint": "config/routes.ts:4 (PUBLIC_PAGE_PATHS)"
     },
     {
       "id": "routing-008",
@@ -133,10 +133,10 @@
     {
       "id": "dataflow-007",
       "docFile": "docs-site/architecture/data-flow.md",
-      "claim": "NUXT_PUBLIC_API_BASE 已含 /api 前缀",
+      "claim": "NUXT_PUBLIC_API_BASE 已含 /api/v1 前缀",
       "symbols": ["apiBase"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:59 (apiBase)"
+      "evidenceHint": "nuxt.config.ts:61 (apiBase)"
     },
     {
       "id": "dataflow-008",
@@ -200,7 +200,7 @@
       "claim": "站点集中维护项目标识和偏好键",
       "symbols": ["PROJECT_ID", "preferenceKey"],
       "sourceFiles": ["config/site.ts"],
-      "evidenceHint": "config/site.ts:223 (PROJECT_ID); config/site.ts:229 (preferenceKey)"
+      "evidenceHint": "config/site.ts:13 (PROJECT_ID); config/site.ts:14 (preferenceKey)"
     },
     {
       "id": "arch-002",
@@ -208,7 +208,7 @@
       "claim": "公开内容模块按构建配置启用",
       "symbols": ["OPTIONAL_PAGES"],
       "sourceFiles": ["config/site.ts"],
-      "evidenceHint": "config/site.ts:228 (OPTIONAL_PAGES)"
+      "evidenceHint": "config/site.ts:4 (OPTIONAL_PAGES)"
     },
     {
       "id": "arch-003",
@@ -229,10 +229,10 @@
     {
       "id": "deploy-001",
       "docFile": "docs-site/deployment/overview.md",
-      "claim": "默认 Node server 端口 3000，API base http://localhost:2027/api",
+      "claim": "默认 Node server 端口 3000，API base http://localhost:2027/api/v1",
       "symbols": ["apiBase", "siteUrl"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:59 (apiBase); nuxt.config.ts:60 (siteUrl)"
+      "evidenceHint": "nuxt.config.ts:61 (apiBase); nuxt.config.ts:62 (siteUrl)"
     },
     {
       "id": "config-001",
@@ -255,8 +255,8 @@
       "docFile": "docs-site/architecture/seo.md",
       "claim": "sitemap 含公开页，排除 sign-in/sign-up 与产品路由",
       "symbols": ["PUBLIC_PAGE_PATHS", "isProductPath"],
-      "sourceFiles": ["config/site.ts", "config/routes.ts", "server/routes/sitemap.xml.ts"],
-      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)"
+      "sourceFiles": ["config/routes.ts", "server/routes/sitemap.xml.ts"],
+      "evidenceHint": "config/routes.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)"
     },
     {
       "id": "config-002",
@@ -277,10 +277,10 @@
     {
       "id": "config-004",
       "docFile": "docs-site/reference/config.md",
-      "claim": "runtimeConfig.public.apiBase 默认 http://localhost:2027/api",
+      "claim": "runtimeConfig.public.apiBase 默认 http://localhost:2027/api/v1",
       "symbols": ["apiBase"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:59 (apiBase)"
+      "evidenceHint": "nuxt.config.ts:61 (apiBase)"
     },
     {
       "id": "i18n-001",
@@ -320,7 +320,7 @@
       "claim": "登录后默认落点在站点配置中声明",
       "symbols": ["LOGIN_DESTINATION"],
       "sourceFiles": ["config/site.ts"],
-      "evidenceHint": "config/site.ts:227 (LOGIN_DESTINATION)"
+      "evidenceHint": "config/site.ts:14 (LOGIN_DESTINATION)"
     },
     {
       "id": "overview-001",
@@ -385,10 +385,10 @@
     {
       "id": "guide-gs-002",
       "docFile": "docs-site/guide/getting-started.md",
-      "claim": "联调默认 NUXT_PUBLIC_API_BASE=http://localhost:2027/api",
+      "claim": "联调默认 NUXT_PUBLIC_API_BASE=http://localhost:2027/api/v1",
       "symbols": ["apiBase"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:59 (apiBase)"
+      "evidenceHint": "nuxt.config.ts:61 (apiBase)"
     },
     {
       "id": "guide-ov-001",
@@ -409,10 +409,10 @@
     {
       "id": "addpage-001",
       "docFile": "docs-site/development/add-page.md",
-      "claim": "新公开页须加入 PUBLIC_PAGE_PATHS",
+      "claim": "新公开页须在 config/routes.ts 的 pageRules 登记以派生 PUBLIC_PAGE_PATHS",
       "symbols": ["PUBLIC_PAGE_PATHS"],
-      "sourceFiles": ["config/site.ts", "config/routes.ts"],
-      "evidenceHint": "config/site.ts:4 (PUBLIC_PAGE_PATHS)"
+      "sourceFiles": ["config/routes.ts"],
+      "evidenceHint": "config/routes.ts:4 (PUBLIC_PAGE_PATHS)"
     },
     {
       "id": "addpage-002",
@@ -473,7 +473,7 @@
     {
       "id": "test-001",
       "docFile": "docs-site/development/testing.md",
-      "claim": "Vitest environment: nuxt，扫描 tests/**/*.test.ts",
+      "claim": "Vitest 默认 happy-dom、按文件 opt-in nuxt，扫描 tests/**/*.test.ts",
       "symbols": ["defineVitestConfig", "environment"],
       "sourceFiles": ["vitest.config.ts"],
       "evidenceHint": "vitest.config.ts:10 (defineVitestConfig); vitest.config.ts:18 (environment)"
@@ -481,7 +481,7 @@
     {
       "id": "test-002",
       "docFile": "docs-site/development/testing.md",
-      "claim": "quality 门禁：lint → format:check → stylelint → typecheck → i18n:check → build → test",
+      "claim": "quality 门禁：lint → check:registry → format:check → stylelint → typecheck → i18n:check → depcruise → contract:check → docs:sync:check → build → test",
       "symbols": ["quality"],
       "sourceFiles": ["package.json"],
       "evidenceHint": "package.json:54 (quality)"
@@ -564,7 +564,7 @@
       "claim": "SFC 自动注入 tokens/_variables.scss",
       "symbols": ["additionalData"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:100 (additionalData)"
+      "evidenceHint": "nuxt.config.ts:104 (additionalData)"
     },
     {
       "id": "pinia-001",
@@ -636,7 +636,7 @@
       "claim": "antd extractStyle: true 用于 SSR",
       "symbols": ["extractStyle"],
       "sourceFiles": ["nuxt.config.ts"],
-      "evidenceHint": "nuxt.config.ts:125 (extractStyle)"
+      "evidenceHint": "nuxt.config.ts:129 (extractStyle)"
     },
     {
       "id": "antd-doc-002",

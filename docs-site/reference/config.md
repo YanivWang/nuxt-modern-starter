@@ -27,6 +27,7 @@
 | `analyticsEnabled`       | `false`                        | 启用第三方脚本需同步放宽 CSP `script-src`                               |
 | `analyticsScriptSrc`     | 空                             | 为空时 analytics 插件静默跳过                                           |
 | `analyticsDeferMs`       | `3000`                         | 无效或非数字时回退 3000                                                 |
+| `errorReportingEnabled`  | `true`                         | 第一方客户端错误上报开关，设为 `'false'` 时关闭                         |
 
 `routeRules` 由 `config/routes.ts` 展开：`prerenderRoutes`（默认 2 条，全部开启时为 6 条）、`swrRouteRules`（`swr: 3600`）、`csrRouteRules`（`ssr: false`）。
 
@@ -75,11 +76,6 @@ REFRESH_TOKEN_MAX_AGE // 2_592_000s（30 天）
 AuthUser / AuthRouteMeta // 类型
 ```
 
-## Feature 常量
-
-| 位置 | 导出 | 说明 |
-| ---- | ---- | ---- |
-
 ## config/cache.ts
 
 SWR / ISR 页面缓存的存储驱动，由 `nuxt.config.ts` 的 `nitro.storage` 消费。**构建期求值**，
@@ -99,6 +95,21 @@ resolveCacheStorage(env?) // memory → {}；fs → { cache: { driver: 'fsLite',
 
 默认 `memory` 时缓存按进程隔离，`POST /api/revalidate` 只清得掉收到请求的那个进程。
 多进程 / 多容器部署见[部署概览 — SWR 页面缓存与多实例](/deployment/overview#swr-页面缓存与多实例)。
+
+## config/observability.ts
+
+日志级别、脱敏字段清单、代理深度与客户端错误上报预算的单一来源：
+
+```ts
+LOG_LEVELS // ['debug', 'info', 'warn', 'error']
+resolveLogLevel(env?) // 默认 'info'
+SENSITIVE_KEY_PATTERNS // 递归日志脱敏键名
+REQUEST_ID_HEADER // 'x-request-id'
+resolveTrustedProxyDepth(env?) // 默认 0
+CLIENT_ERROR_ENDPOINT // '/api/telemetry/errors'
+CLIENT_ERROR_MAX_PER_MINUTE // 30
+CLIENT_ERROR_MAX_BODY_BYTES // 32 * 1024
+```
 
 ## config/antd-locale.ts
 
@@ -135,16 +146,16 @@ Ant Design Vue `theme.token` 映射（`getAntdThemeToken`），从 `theme-palett
 
 ## app/assets/styles/
 
-| 路径                     | 作用                                             |
-| ------------------------ | ------------------------------------------------ |
-| `main.scss`              | 全局样式入口                                     |
-| `tokens/_variables.scss` | Sass 构建期变量（自动生成）                      |
-| `tokens/_root.scss`      | 亮色 `--app-*` CSS 变量与派生 token（手写）      |
-| `tokens/_dark.scss`      | 暗色覆盖（自动生成）                             |
-| `tokens.ts`              | `cssVarTokens`、`getCssVar`、`setCssVar`         |
-| `patterns/_page.scss`    | 公开页 `.page-*` 模式类                          |
-| `patterns/_home.scss`    | 营销首页 `.hero`、`.feature-card`、`.workflow-*` |
-| `patterns/_product.scss` | 产品区 `.app-*` 模式类                           |
+| 路径                     | 作用                                        |
+| ------------------------ | ------------------------------------------- |
+| `main.scss`              | 全局样式入口                                |
+| `tokens/_variables.scss` | Sass 构建期变量（自动生成）                 |
+| `tokens/_root.scss`      | 亮色 `--app-*` CSS 变量与派生 token（手写） |
+| `tokens/_dark.scss`      | 暗色覆盖（自动生成）                        |
+| `tokens.ts`              | `cssVarTokens`、`getCssVar`、`setCssVar`    |
+| `patterns/_page.scss`    | 公开页 `.page-*` 模式类                     |
+| `patterns/_home.scss`    | 营销首页 `.home-page`、`.hero` 等           |
+| `patterns/_product.scss` | 产品区 `.app-*` 模式类                      |
 
 详见 [样式体系](/tech-stack/styles)（含完整 token 目录与 pattern 用法）。
 
@@ -161,14 +172,23 @@ UI 级默认（品牌、layout 开关等）。
 
 ## `server/` — 服务端路由与工具
 
-| 文件                           | 作用                                                  |
-| ------------------------------ | ----------------------------------------------------- |
-| `api/revalidate.post.ts`       | `POST /api/revalidate`，按 paths/slug 清除 SWR        |
-| `routes/sitemap.xml.ts`        | 动态 sitemap                                          |
-| `routes/robots.txt.ts`         | robots 规则                                           |
-| `middleware/canonical-path.ts` | 尾斜杠 / `/zh` 前缀 / `/en/workspace` → canonical 301 |
-| `utils/seo.ts`                 | sitemap/robots 生成逻辑                               |
-| `utils/revalidate.ts`          | Nitro cache key 计算与 `purgeRouteCaches`             |
+| 文件                           | 作用                                                       |
+| ------------------------------ | ---------------------------------------------------------- |
+| `api/revalidate.post.ts`       | `POST /api/revalidate`，按 paths/slug 清除 SWR 与分页缓存  |
+| `api/telemetry/errors.post.ts` | `POST /api/telemetry/errors`，客户端错误上报接收与限流     |
+| `routes/healthz.get.ts`        | `GET /healthz`，进程存活探针                               |
+| `routes/readyz.get.ts`         | `GET /readyz`，运行期配置就绪探针                          |
+| `routes/sitemap.xml.ts`        | 动态 sitemap                                               |
+| `routes/robots.txt.ts`         | robots 规则                                                |
+| `middleware/canonical-path.ts` | 尾斜杠 / `/zh` 前缀 / `/en/workspace` / `/news/page/1` 301 |
+| `middleware/request-id.ts`     | 沿用或生成 `x-request-id` 并回写响应头                     |
+| `plugins/error-capture.ts`     | 捕获 Nitro 未处理异常写入结构化日志                        |
+| `utils/client-ip.ts`           | 按 `NUXT_TRUSTED_PROXY_DEPTH` 解析限流客户端 IP            |
+| `utils/logger.ts`              | 单行 JSON 结构化日志与递归脱敏                             |
+| `utils/rate-limit.ts`          | 单实例内存滑动窗口限流器                                   |
+| `utils/readiness.ts`           | 生产环境公开地址与运行期配置校验逻辑                       |
+| `utils/seo.ts`                 | sitemap/robots 生成与新闻索引缓存                          |
+| `utils/revalidate.ts`          | Nitro cache key 计算与 `purgeRouteCaches`                  |
 
 ### `POST /api/revalidate`
 
@@ -190,15 +210,14 @@ Body 支持：
 响应：`{ requested: string[], purged: string[], missed: string[] }` —— `missed` 是算出 cache key
 但存储里没有对应条目的路径（该页尚未被缓存过）。
 
-| 状态码 | 场景                                              |
-| ------ | ------------------------------------------------- |
-| `200`  | 全部命中并清除                                    |
-| `207`  | 部分命中（`missed` 非空但不是全部）               |
-| `400`  | 未提供 `paths`/`slug`，或路径不在 `swrRouteRules` |
-| `401`  | `x-revalidate-secret` 缺失或不匹配                |
-| `429`  | 超出单实例内存限流（10 次 / 分钟 / IP）           |
-| `500`  | 全部路径都没有匹配的缓存条目                      |
-| `503`  | 未配置 `NUXT_REVALIDATE_SECRET`                   |
+| 状态码 | 场景                                                                     |
+| ------ | ------------------------------------------------------------------------ |
+| `200`  | 全部命中并清除                                                           |
+| `207`  | 存在未命中路径（含全部未命中；清缓存幂等，未命中不作失败，明细在响应体） |
+| `400`  | 未提供 `paths`/`slug`，或路径不在 `swrRouteRules`                        |
+| `401`  | `x-revalidate-secret` 缺失或不匹配                                       |
+| `429`  | 超出单实例内存限流（10 次 / 分钟 / IP）                                  |
+| `503`  | 未配置 `NUXT_REVALIDATE_SECRET`                                          |
 
 ## 下一步
 

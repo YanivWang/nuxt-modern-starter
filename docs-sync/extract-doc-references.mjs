@@ -457,7 +457,7 @@ const extractFromDoc = (docFile, content) => {
     )) {
       addRef(docFile, lineNum, 'file-path', m[1], stripped)
     }
-    for (const m of stripped.matchAll(/`((?:\[\[language\]\]|workspace|docs)\/[^`]+\.vue)`/g)) {
+    for (const m of stripped.matchAll(/`((?:\[\[language\]\]|workspace)\/[^`]+\.vue)`/g)) {
       addRef(docFile, lineNum, 'file-path', `app/pages/${m[1]}`, stripped)
     }
     for (const m of stripped.matchAll(/`(account\.vue)`/g)) {
@@ -481,7 +481,7 @@ const extractFromDoc = (docFile, content) => {
 
     // Routes (backtick or table) — skip .vue paths and template literals
     for (const m of stripped.matchAll(
-      /`(\/(?:workspace|docs|account|news|pricing|about|help|sign-in|sign-up|en)(?:\/[^`\s]*)?)`/g
+      /`(\/(?:workspace|account|news|pricing|about|help|sign-in|sign-up|en)(?:\/[^`\s]*)?)`/g
     )) {
       const route = m[1].replace(/\/\*\*$/, '')
       if (route.includes('.vue') || route.includes('[')) continue
@@ -502,14 +502,9 @@ const extractFromDoc = (docFile, content) => {
     for (const m of stripped.matchAll(/`(--app-[a-z0-9-]+)`/g)) {
       addRef(docFile, lineNum, 'css-var', m[1], stripped)
     }
-    for (const m of stripped.matchAll(/`(--app-[a-z0-9-]+)`/g)) {
-      addRef(docFile, lineNum, 'css-var', m[1], stripped)
-    }
 
     // CSS classes
-    for (const m of stripped.matchAll(
-      /`(\.(?:app|page|workspace|auth|editor|product)-[a-z0-9-]+)`/g
-    )) {
+    for (const m of stripped.matchAll(/`(\.(?:app|page|workspace|auth|product)-[a-z0-9-]+)`/g)) {
       addRef(docFile, lineNum, 'css-class', m[1], stripped)
     }
     for (const m of stripped.matchAll(
@@ -559,7 +554,6 @@ const extractFromDoc = (docFile, content) => {
         'ant-design-vue',
         '@pinia/nuxt',
         '@ant-design-vue/nuxt',
-        '@yanivjs/yaniv-editor',
         '@nuxt/test-utils'
       ])
       if (versionNames.has(name) && /^[\dx.]+(?:\.[\dx]+)*$/.test(ver)) {

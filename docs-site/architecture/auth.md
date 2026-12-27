@@ -7,7 +7,7 @@
 当前默认值偏向更严格的前端安全基线：
 
 - token cookie 使用 `sameSite: 'strict'`
-- 生产环境 cookie `secure: true`（`NUXT_PUBLIC_APP_ENV=production`）
+- 生产环境或 HTTPS 站点下 cookie `secure: true`（`NUXT_PUBLIC_APP_ENV=production` 或 `NUXT_PUBLIC_SITE_URL` 以 `https://` 开头，见 `requiresSecureCookie`）
 - 登录 redirect 只允许站内路径，避免开放重定向
 
 更高安全等级的生产系统建议改成后端托管会话：refresh token 由后端写入 `httpOnly + secure + sameSite` Cookie，前端只在内存中持有短期 access token，或通过 BFF 由同源服务代理所有敏感 API。这个基座不内置后端，因此不会伪装提供 `httpOnly` 能力。
@@ -61,7 +61,7 @@ sequenceDiagram
 - access token 默认 15 分钟（`ACCESS_TOKEN_MAX_AGE = 900`）
 - refresh token 默认 30 天（`REFRESH_TOKEN_MAX_AGE = 2_592_000`）
 - token cookie 默认 `sameSite: 'strict'`
-- 生产环境 token cookie `secure: true`（`NUXT_PUBLIC_APP_ENV=production`）
+- 生产或 HTTPS 站点下 token cookie `secure: true`（`requiresSecureCookie`：`appEnv === 'production' || siteUrl.startsWith('https://')`）
 
 ## 保护路由
 
@@ -112,8 +112,8 @@ sign-in 页使用 `resolveSafeRedirectPath()` 校验 redirect，拒绝 `//evil.c
 
 ## 登出
 
-2. 主动退出时尝试清理归因，存储异常不阻断退出。用原凭据发送 `POST /logout`。
-3. `AccountPage` 和 `UserAccountMenu` 通过 `useSignOut()` 立即回到本地化首页。远端失败会提示只确认了本地退出。再次登录后不显示旧回调的提示。
+1. 先清空本地会话状态并替换会话取消信号（阻断旧请求写回），再尝试清理归因（存储异常不阻断退出），最后用原凭据发送 `POST /logout`。
+2. `AccountPage` 和 `UserAccountMenu` 通过 `useSignOut()` 立即回到本地化首页。远端失败会提示只确认了本地退出。再次登录后不显示旧回调的提示。
 
 ## Session 恢复
 

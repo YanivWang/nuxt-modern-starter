@@ -49,6 +49,7 @@ flowchart TD
     Q1 -->|否| Q2{是否鉴权端点?}
     Q2 -->|是| Auth[~/api/auth + createAuthApiClient]
     Q2 -->|否| Q3{是否某 feature 私有?}
+    Q3 -->|是| Feat[app/api/* 实现 + app/features/xxx/api.ts 门面 + createProductApiClient]
     Q3 -->|否| New[新建场景客户端，不要 catch-all composable]
 
     Pub --> Client[app/lib/http/client.ts]
@@ -63,8 +64,8 @@ flowchart TD
    - `/about/` → 301 → `/about`（尾斜杠）
    - `/zh/pricing` → 301 → `/pricing`（默认语言前缀）
    - `/en/workspace` → 301 → `/workspace`（产品 URL 语言中性）
-   - 这一层不可省：prerender 产物（`/about` 对应的 index.html 静态文件）会被 Nitro 直接命中，
-     请求不进 Nuxt 应用，客户端 middleware 的规范化对首屏无效
+   - `/news/page/1` → 301 → `/news`（新闻归档首页折回）
+   - 这一层不可省：`nuxt.config.ts` 将 `nitro.prerender.autoSubfolderIndex` 设为 `false`，让预渲染产物生成为 `about.html` 而非 `about/index.html`，使 `/about/` 不会先被 Nitro 静态目录索引短路，从而交由本中间件完成首屏 301 规范化
 
 2. **`locale.global.ts`**（全局，每个路由）
    - 去尾斜杠、/zh 重定向、不支持语言 404、加载 i18n、更新 language store
@@ -85,20 +86,24 @@ flowchart TD
 
 ## Feature 模块地图
 
-| Feature         | 职责                 | `index.ts` 对外导出                                                          | 内部组件 / 配置（勿跨 feature 直接引用）     |
-| --------------- | -------------------- | ---------------------------------------------------------------------------- | -------------------------------------------- |
-| `product-shell` | 产品区侧边栏导航配置 | `ProductShell`、`productNavItems`、`productFooterNavItems`、`ProductNavItem` | `ProductShell.vue` 内的 `navIconMap`         |
-| `account-shell` | 账户区壳层           | `AccountShell`                                                               | `accountNavItems`（`config.ts`，壳层内部用） |
-| `account`       | 账户信息展示         | `AccountPage`                                                                | —                                            |
+| Feature                                                      | 职责                     | `index.ts` 对外导出                                                          | 内部组件 / 配置（勿跨 feature 直接引用）           |
+| ------------------------------------------------------------ | ------------------------ | ---------------------------------------------------------------------------- | -------------------------------------------------- |
+| `product-shell`                                              | 产品区侧边栏导航配置     | `ProductShell`、`productNavItems`、`productFooterNavItems`、`ProductNavItem` | `ProductShell.vue` 内的 `navIconMap`               |
+| `account-shell`                                              | 账户区壳层               | `AccountShell`                                                               | `accountNavItems`（`config.ts`，壳层内部用）       |
+| `workspace`                                                  | 工作台欢迎视图与业务插槽 | `WorkspaceDashboard`                                                         | —                                                  |
+| `account`                                                    | 账户信息展示与昵称编辑   | `AccountPage`                                                                | —                                                  |
+| `auth`                                                       | 登录/注册视图            | `SignInView`、`SignUpView`                                                   | `useLoginRedirect`                                 |
+| `home` / `about` / `help` / `news` / `pricing` / `not-found` | 公开站与 404 视图        | 各自视图组件（`HomeView`、`NewsView` 等）                                    | 域内子组件（如 `GuestActions`、`NewsArticleList`） |
 
 ## 插件启动链
 
-| 插件                    | 时机      | 作用                         |
-| ----------------------- | --------- | ---------------------------- |
-| `i18n.ts`               | universal | 按路由加载语言包             |
-| `auth.client.ts`        | client    | 有 cookie 时恢复 session     |
-| `attribution.client.ts` | client    | 启用后捕获 UTM 等归因参数    |
-| `analytics.client.ts`   | client    | 延迟加载统计脚本（默认关闭） |
+| 插件                       | 时机      | 作用                            |
+| -------------------------- | --------- | ------------------------------- |
+| `i18n.ts`                  | universal | 按路由加载语言包                |
+| `auth.client.ts`           | client    | 有 cookie 时恢复 session        |
+| `attribution.client.ts`    | client    | 配置消费方后捕获 UTM 等归因参数 |
+| `error-reporter.client.ts` | client    | 去重上报浏览器错误至第一方端点  |
+| `analytics.client.ts`      | client    | 延迟加载统计脚本（默认关闭）    |
 
 ## 配置单一来源
 
@@ -106,7 +111,7 @@ flowchart TD
 
 | 关注点                     | 单一来源                                   |
 | -------------------------- | ------------------------------------------ |
-| 公开页路径列表             | `config/site.ts` → `PUBLIC_PAGE_PATHS`     |
+| 公开页路径列表             | `config/routes.ts` → `PUBLIC_PAGE_PATHS`   |
 | prerender / SWR / CSR 规则 | `config/routes.ts`                         |
 | 产品 URL 是否语言中性      | `isProductPath()`                          |
 | 鉴权端点与 cookie 键       | `config/auth.ts`                           |

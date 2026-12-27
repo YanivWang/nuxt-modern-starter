@@ -55,7 +55,7 @@ usePageSeo({
   path: '/workspace',
   locale: languageStore.currentLanguage,
   title: t('productNav.workspace'),
-  description: t('workspace.lead'),
+  description: t('productNav.workspace'),
   noindex: true
 })
 ```
@@ -66,7 +66,7 @@ noindex 页仍输出 canonical/OG/Twitter，但 **不输出 hreflang**。
 
 新增公开页后：
 
-1. 加入 `PUBLIC_PAGE_PATHS`
+1. 在 `config/routes.ts` 的 `pageRules` 中登记（自动派生 `PUBLIC_PAGE_PATHS`）
 2. sitemap 通过 `publicLocalizedPaths()` 自动包含
 3. 新闻详情由 `server/utils/seo.ts` 从 API 拉 slug
 

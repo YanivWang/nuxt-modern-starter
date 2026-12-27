@@ -47,7 +47,7 @@ pnpm docker:down:dev
 
 - 源码 bind mount
 - `pnpm dev` 热更新
-- 额外暴露 24678（devtools）
+- 仅在回环地址暴露 24678（HMR，`127.0.0.1:24678:24678`）；DevTools 默认关闭，需 `NUXT_DEVTOOLS=true` 开启
 - `NUXT_PUBLIC_APP_ENV=development`
 
 ## 注意

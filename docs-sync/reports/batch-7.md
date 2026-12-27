@@ -41,7 +41,7 @@
 | claim           | 文档                                  | evidenceHint                                                                                                                         |
 | --------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | dataflow-008    | `docs-site/architecture/data-flow.md` | nuxt.config.ts:3 (revalidateSecret)                                                                                                  |
-| seo-001         | `docs-site/architecture/seo.md`       | config/site.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)                                                            |
+| seo-001         | `docs-site/architecture/seo.md`       | config/routes.ts:4 (PUBLIC_PAGE_PATHS); config/routes.ts:12 (isProductPath)                                                          |
 | overview-002    | `docs-site/architecture/overview.md`  | app/middleware/locale.global.ts:16 (localizedProductPathToCanonical); app/middleware/locale.global.ts:4 (resolveLocaleRouteDecision) |
 | env-002         | `docs-site/deployment/env.md`         | server/api/revalidate.post.ts:50 (revalidateSecret)                                                                                  |
 | docs-deploy-002 | `docs/deployment.md`                  | server/api/revalidate.post.ts:50 (revalidateSecret)                                                                                  |

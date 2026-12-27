@@ -20,7 +20,8 @@ const moduleOf = (p) => {
   if (p.startsWith('server/')) return 'server'
   if (p.startsWith('docker/')) return 'docker'
   if (p.startsWith('scripts/')) return 'scripts'
-  if (p === 'nuxt.config.ts' || p === 'vitest.config.ts') return 'config'
+  if (p === 'nuxt.config.ts' || p === 'vitest.config.ts' || p === 'playwright.config.ts')
+    return 'config'
   if (p.startsWith('app/lib/')) return 'lib-http'
   if (p.startsWith('app/api/')) return 'api'
   if (p.startsWith('app/middleware/')) return 'middleware'

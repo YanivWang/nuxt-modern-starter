@@ -86,14 +86,14 @@ const { data } = await useAsyncData(
 )
 ```
 
-现有 `pricing.vue`、`news/index.vue`、`news/[slug].vue` 都是这个形状，可直接照抄。
+现有 `PricingView.vue`、`NewsView.vue`、`NewsDetailView.vue`（由对应薄路由页挂载）都是这个形状，可直接照抄。
 边界说明见 [添加 API 请求 — `useAsyncData` 的边界](/development/add-api#useasyncdata-的边界)。
 
 ## 检查清单
 
 - [ ] 文件在 `app/pages/[[language]]/`
 - [ ] `usePageSeo` 已调用
-- [ ] `PUBLIC_PAGE_PATHS` 已更新（若需 sitemap）
+- [ ] 已在 `config/routes.ts` 的 `pageRules` 登记（自动派生 `PUBLIC_PAGE_PATHS` 与 sitemap）
 - [ ] prerender/SWR 已配置（若需要）
 - [ ] i18n 中英文已补
 - [ ] 内部链接用 `localePath()`
